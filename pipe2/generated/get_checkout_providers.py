@@ -18,7 +18,6 @@ class GetCheckoutProvidersResolvePaymentProviders(BaseModel):
     fee_bps: Optional[int]
     price_source: Optional[str]
     sort_order: Optional[int]
-    supports_recurring: Optional[bool]
 
 
 GetCheckoutProviders.model_rebuild()

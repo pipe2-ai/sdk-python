@@ -23,6 +23,7 @@ class GetPipelinesListPipelines(BaseModel):
     tags: list[str]
     hints: Any
     cancellable: bool
+    api_only: bool
 
 
 GetPipelinesList.model_rebuild()

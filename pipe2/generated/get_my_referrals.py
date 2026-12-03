@@ -20,8 +20,8 @@ class GetMyReferralsGetMyReferralsReferrals(BaseModel):
     email: str
     name: str
     signed_up_at: str
-    subscription_status: str
-    plan_name: str
+    purchases: int
+    credits_bought: float
     commission_cents: int
 
 

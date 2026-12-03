@@ -19,9 +19,11 @@ class GetUserAssetsAssets(BaseModel):
     url: str
     thumbnail_url: Optional[str]
     preview_frames: Optional[list[str]]
+    duration_sec: Optional[Any]
     metadata: Optional[Any]
     tags: list[str]
     created_at: Any
+    last_used_at: Any
     pipeline_run_id: Optional[Any]
 
 

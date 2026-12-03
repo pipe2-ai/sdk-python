@@ -12,7 +12,6 @@ class GetMyAffiliate(BaseModel):
 
 class GetMyAffiliateAffiliates(BaseModel):
     id: Any
-    whop_affiliate_id: Optional[str]
     commission_percent: Optional[int]
     is_active: Optional[bool]
     codes: list["GetMyAffiliateAffiliatesCodes"]

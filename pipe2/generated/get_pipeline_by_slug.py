@@ -23,12 +23,21 @@ class GetPipelineBySlugPipelines(BaseModel):
     providers: list[str]
     models: list[str]
     input_schema: Any
+    parameter_aliases: list["GetPipelineBySlugPipelinesParameterAliases"]
     ui_schema: Any
     output_schema: Any
     tags: list[str]
     hints: Any
     cancellable: bool
     translations: list["GetPipelineBySlugPipelinesTranslations"]
+
+
+class GetPipelineBySlugPipelinesParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
 
 
 class GetPipelineBySlugPipelinesTranslations(BaseModel):

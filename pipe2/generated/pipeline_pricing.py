@@ -15,6 +15,7 @@ class PipelinePricingPipelinePricing(BaseModel):
     from_mc: int
     to_mc: Optional[int]
     metered: bool
+    estimate_is_partial: bool
 
 
 PipelinePricing.model_rebuild()

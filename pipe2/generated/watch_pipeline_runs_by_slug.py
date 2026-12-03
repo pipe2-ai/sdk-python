@@ -20,11 +20,13 @@ class WatchPipelineRunsBySlugPipelineRuns(BaseModel):
     output: Optional[Any]
     error_message: Optional[str]
     credits_charged: Optional[int]
+    parent_run_id: Optional[Any]
+    agent_actual_credits_mc: Optional[int]
     created_at: Any
     completed_at: Optional[Any]
     share_token: Optional[Any]
     share_watermark: bool
-    assets: list["WatchPipelineRunsBySlugPipelineRunsAssets"]
+    assets: Optional[list["WatchPipelineRunsBySlugPipelineRunsAssets"]]
 
 
 class WatchPipelineRunsBySlugPipelineRunsPipeline(BaseModel):
@@ -32,8 +34,19 @@ class WatchPipelineRunsBySlugPipelineRunsPipeline(BaseModel):
     slug: str
     output_schema: Any
     input_schema: Any
+    parameter_aliases: list[
+        "WatchPipelineRunsBySlugPipelineRunsPipelineParameterAliases"
+    ]
     ui_schema: Any
     cancellable: bool
+
+
+class WatchPipelineRunsBySlugPipelineRunsPipelineParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
 
 
 class WatchPipelineRunsBySlugPipelineRunsAssets(BaseModel):
@@ -45,3 +58,4 @@ class WatchPipelineRunsBySlugPipelineRunsAssets(BaseModel):
 
 WatchPipelineRunsBySlug.model_rebuild()
 WatchPipelineRunsBySlugPipelineRuns.model_rebuild()
+WatchPipelineRunsBySlugPipelineRunsPipeline.model_rebuild()

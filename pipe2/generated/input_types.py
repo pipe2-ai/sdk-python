@@ -6,7 +6,19 @@ from typing import Any, Optional
 from pydantic import Field
 
 from .base_model import BaseModel
-from .enums import assets_select_column, cursor_ordering, order_by
+from .enums import (
+    asset_tags_select_column,
+    assistant_settings_constraint,
+    assistant_settings_update_column,
+    cursor_ordering,
+    message_ratings_constraint,
+    message_ratings_update_column,
+    messages_select_column,
+    order_by,
+    style_kits_constraint,
+    style_kits_update_column,
+    turns_select_column,
+)
 
 
 class Boolean_comparison_exp(BaseModel):
@@ -183,6 +195,40 @@ class affiliate_codes_updates(BaseModel):
     "filter the rows which have to be updated"
 
 
+class affiliate_terms_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "affiliate_terms". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["affiliate_terms_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["affiliate_terms_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["affiliate_terms_bool_exp"]] = Field(alias="_or", default=None)
+    commission_percent: Optional["Int_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
+
+
+class affiliate_terms_order_by(BaseModel):
+    """Ordering options when selecting data from "affiliate_terms"."""
+
+    commission_percent: Optional[order_by] = None
+    slug: Optional[order_by] = None
+
+
+class affiliate_terms_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "affiliate_terms"'''
+
+    initial_value: "affiliate_terms_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class affiliate_terms_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    commission_percent: Optional[int] = None
+    "The share of the price of every pack a referred person buys, in percent."
+    slug: Optional[str] = None
+
+
 class affiliates_bool_exp(BaseModel):
     """Boolean expression to filter rows from the table "affiliates". All fields are combined with a logical 'AND'."""
 
@@ -194,7 +240,6 @@ class affiliates_bool_exp(BaseModel):
     created_at: Optional["timestamptz_comparison_exp"] = None
     id: Optional["uuid_comparison_exp"] = None
     is_active: Optional["Boolean_comparison_exp"] = None
-    whop_affiliate_id: Optional["String_comparison_exp"] = None
 
 
 class affiliates_order_by(BaseModel):
@@ -205,7 +250,6 @@ class affiliates_order_by(BaseModel):
     created_at: Optional[order_by] = None
     id: Optional[order_by] = None
     is_active: Optional[order_by] = None
-    whop_affiliate_id: Optional[order_by] = None
 
 
 class affiliates_stream_cursor_input(BaseModel):
@@ -220,11 +264,9 @@ class affiliates_stream_cursor_input(BaseModel):
 class affiliates_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
-    commission_percent: Optional[int] = None
     created_at: Optional[Any] = None
     id: Optional[Any] = None
     is_active: Optional[bool] = None
-    whop_affiliate_id: Optional[str] = None
 
 
 class asset_imports_bool_exp(BaseModel):
@@ -313,15 +355,113 @@ class asset_imports_updates(BaseModel):
     "filter the rows which have to be updated"
 
 
-class assets_aggregate_bool_exp(BaseModel):
-    count: Optional["assets_aggregate_bool_exp_count"] = None
+class asset_tag_counts_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "asset_tag_counts". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["asset_tag_counts_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["asset_tag_counts_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["asset_tag_counts_bool_exp"]] = Field(alias="_or", default=None)
+    asset_count: Optional["Int_comparison_exp"] = None
+    tag: Optional["String_comparison_exp"] = None
+    type_: Optional["String_comparison_exp"] = Field(alias="type", default=None)
 
 
-class assets_aggregate_bool_exp_count(BaseModel):
-    arguments: Optional[list[assets_select_column]] = None
+class asset_tag_counts_order_by(BaseModel):
+    """Ordering options when selecting data from "asset_tag_counts"."""
+
+    asset_count: Optional[order_by] = None
+    tag: Optional[order_by] = None
+    type_: Optional[order_by] = Field(alias="type", default=None)
+
+
+class asset_tag_counts_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "asset_tag_counts"'''
+
+    initial_value: "asset_tag_counts_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class asset_tag_counts_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    asset_count: Optional[int] = None
+    tag: Optional[str] = None
+    type_: Optional[str] = Field(alias="type", default=None)
+
+
+class asset_tags_aggregate_bool_exp(BaseModel):
+    count: Optional["asset_tags_aggregate_bool_exp_count"] = None
+
+
+class asset_tags_aggregate_bool_exp_count(BaseModel):
+    arguments: Optional[list[asset_tags_select_column]] = None
     distinct: Optional[bool] = None
-    filter_: Optional["assets_bool_exp"] = Field(alias="filter", default=None)
+    filter_: Optional["asset_tags_bool_exp"] = Field(alias="filter", default=None)
     predicate: "Int_comparison_exp"
+
+
+class asset_tags_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "asset_tags"'''
+
+    count: Optional[order_by] = None
+    max: Optional["asset_tags_max_order_by"] = None
+    min: Optional["asset_tags_min_order_by"] = None
+
+
+class asset_tags_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "asset_tags". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["asset_tags_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["asset_tags_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["asset_tags_bool_exp"]] = Field(alias="_or", default=None)
+    asset_id: Optional["uuid_comparison_exp"] = None
+    tag: Optional["String_comparison_exp"] = None
+    type_: Optional["String_comparison_exp"] = Field(alias="type", default=None)
+
+
+class asset_tags_max_order_by(BaseModel):
+    '''order by max() on columns of table "asset_tags"'''
+
+    asset_id: Optional[order_by] = None
+    tag: Optional[order_by] = None
+    type_: Optional[order_by] = Field(alias="type", default=None)
+
+
+class asset_tags_min_order_by(BaseModel):
+    '''order by min() on columns of table "asset_tags"'''
+
+    asset_id: Optional[order_by] = None
+    tag: Optional[order_by] = None
+    type_: Optional[order_by] = Field(alias="type", default=None)
+
+
+class asset_tags_order_by(BaseModel):
+    """Ordering options when selecting data from "asset_tags"."""
+
+    asset_id: Optional[order_by] = None
+    tag: Optional[order_by] = None
+    type_: Optional[order_by] = Field(alias="type", default=None)
+
+
+class asset_tags_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "asset_tags"'''
+
+    initial_value: "asset_tags_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class asset_tags_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    asset_id: Optional[Any] = None
+    tag: Optional[str] = None
+    type_: Optional[str] = Field(alias="type", default=None)
 
 
 class assets_aggregate_order_by(BaseModel):
@@ -355,12 +495,16 @@ class assets_bool_exp(BaseModel):
     or_: Optional[list["assets_bool_exp"]] = Field(alias="_or", default=None)
     created_at: Optional["timestamptz_comparison_exp"] = None
     duration_sec: Optional["numeric_comparison_exp"] = None
+    hidden_in_library: Optional["Boolean_comparison_exp"] = None
     id: Optional["uuid_comparison_exp"] = None
+    last_used_at: Optional["timestamptz_comparison_exp"] = None
     metadata: Optional["jsonb_comparison_exp"] = None
     pipeline_run: Optional["pipeline_runs_bool_exp"] = None
     pipeline_run_id: Optional["uuid_comparison_exp"] = None
     preview_frames: Optional["String_array_comparison_exp"] = None
     size_bytes: Optional["bigint_comparison_exp"] = None
+    tag_rows: Optional["asset_tags_bool_exp"] = None
+    tag_rows_aggregate: Optional["asset_tags_aggregate_bool_exp"] = None
     tags: Optional["String_array_comparison_exp"] = None
     thumbnail_url: Optional["String_comparison_exp"] = None
     type_: Optional["String_comparison_exp"] = Field(alias="type", default=None)
@@ -374,6 +518,7 @@ class assets_max_order_by(BaseModel):
     created_at: Optional[order_by] = None
     duration_sec: Optional[order_by] = None
     id: Optional[order_by] = None
+    last_used_at: Optional[order_by] = None
     pipeline_run_id: Optional[order_by] = None
     preview_frames: Optional[order_by] = None
     size_bytes: Optional[order_by] = None
@@ -389,6 +534,7 @@ class assets_min_order_by(BaseModel):
     created_at: Optional[order_by] = None
     duration_sec: Optional[order_by] = None
     id: Optional[order_by] = None
+    last_used_at: Optional[order_by] = None
     pipeline_run_id: Optional[order_by] = None
     preview_frames: Optional[order_by] = None
     size_bytes: Optional[order_by] = None
@@ -403,12 +549,15 @@ class assets_order_by(BaseModel):
 
     created_at: Optional[order_by] = None
     duration_sec: Optional[order_by] = None
+    hidden_in_library: Optional[order_by] = None
     id: Optional[order_by] = None
+    last_used_at: Optional[order_by] = None
     metadata: Optional[order_by] = None
     pipeline_run: Optional["pipeline_runs_order_by"] = None
     pipeline_run_id: Optional[order_by] = None
     preview_frames: Optional[order_by] = None
     size_bytes: Optional[order_by] = None
+    tag_rows_aggregate: Optional["asset_tags_aggregate_order_by"] = None
     tags: Optional[order_by] = None
     thumbnail_url: Optional[order_by] = None
     type_: Optional[order_by] = Field(alias="type", default=None)
@@ -463,7 +612,9 @@ class assets_stream_cursor_value_input(BaseModel):
 
     created_at: Optional[Any] = None
     duration_sec: Optional[Any] = None
+    hidden_in_library: Optional[bool] = None
     id: Optional[Any] = None
+    last_used_at: Optional[Any] = None
     metadata: Optional[Any] = None
     pipeline_run_id: Optional[Any] = None
     preview_frames: Optional[list[str]] = None
@@ -509,6 +660,249 @@ class assets_variance_order_by(BaseModel):
     size_bytes: Optional[order_by] = None
 
 
+class assistant_memory_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "assistant_memory". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["assistant_memory_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["assistant_memory_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["assistant_memory_bool_exp"]] = Field(alias="_or", default=None)
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    source_message_id: Optional["uuid_comparison_exp"] = None
+    text: Optional["String_comparison_exp"] = None
+
+
+class assistant_memory_order_by(BaseModel):
+    """Ordering options when selecting data from "assistant_memory"."""
+
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    source_message_id: Optional[order_by] = None
+    text: Optional[order_by] = None
+
+
+class assistant_memory_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "assistant_memory"'''
+
+    initial_value: "assistant_memory_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class assistant_memory_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    created_at: Optional[Any] = None
+    id: Optional[Any] = None
+    source_message_id: Optional[Any] = None
+    text: Optional[str] = None
+
+
+class assistant_schedules_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "assistant_schedules". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["assistant_schedules_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["assistant_schedules_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["assistant_schedules_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    asset_ids: Optional["uuid_array_comparison_exp"] = None
+    at_time: Optional["String_comparison_exp"] = None
+    cadence: Optional["String_comparison_exp"] = None
+    conversation: Optional["conversations_bool_exp"] = None
+    conversation_id: Optional["uuid_comparison_exp"] = None
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    last_run_at: Optional["timestamptz_comparison_exp"] = None
+    last_status: Optional["String_comparison_exp"] = None
+    max_month_mc: Optional["bigint_comparison_exp"] = None
+    max_run_mc: Optional["bigint_comparison_exp"] = None
+    month_day: Optional["smallint_comparison_exp"] = None
+    month_spent_mc: Optional["bigint_comparison_exp"] = None
+    next_run_at: Optional["timestamptz_comparison_exp"] = None
+    paused_reason: Optional["String_comparison_exp"] = None
+    status: Optional["String_comparison_exp"] = None
+    task: Optional["String_comparison_exp"] = None
+    timezone: Optional["String_comparison_exp"] = None
+    title: Optional["String_comparison_exp"] = None
+    turns: Optional["turns_bool_exp"] = None
+    turns_aggregate: Optional["turns_aggregate_bool_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+    user: Optional["users_bool_exp"] = None
+    weekday: Optional["smallint_comparison_exp"] = None
+
+
+class assistant_schedules_order_by(BaseModel):
+    """Ordering options when selecting data from "assistant_schedules"."""
+
+    asset_ids: Optional[order_by] = None
+    at_time: Optional[order_by] = None
+    cadence: Optional[order_by] = None
+    conversation: Optional["conversations_order_by"] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    last_run_at: Optional[order_by] = None
+    last_status: Optional[order_by] = None
+    max_month_mc: Optional[order_by] = None
+    max_run_mc: Optional[order_by] = None
+    month_day: Optional[order_by] = None
+    month_spent_mc: Optional[order_by] = None
+    next_run_at: Optional[order_by] = None
+    paused_reason: Optional[order_by] = None
+    status: Optional[order_by] = None
+    task: Optional[order_by] = None
+    timezone: Optional[order_by] = None
+    title: Optional[order_by] = None
+    turns_aggregate: Optional["turns_aggregate_order_by"] = None
+    updated_at: Optional[order_by] = None
+    user: Optional["users_order_by"] = None
+    weekday: Optional[order_by] = None
+
+
+class assistant_schedules_pk_columns_input(BaseModel):
+    """primary key columns input for table: assistant_schedules"""
+
+    id: Any
+
+
+class assistant_schedules_set_input(BaseModel):
+    '''input type for updating data in table "assistant_schedules"'''
+
+    next_run_at: Optional[Any] = None
+    paused_reason: Optional[str] = None
+    status: Optional[str] = None
+
+
+class assistant_schedules_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "assistant_schedules"'''
+
+    initial_value: "assistant_schedules_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class assistant_schedules_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    asset_ids: Optional[list[Any]] = None
+    at_time: Optional[str] = None
+    cadence: Optional[str] = None
+    conversation_id: Optional[Any] = None
+    created_at: Optional[Any] = None
+    id: Optional[Any] = None
+    last_run_at: Optional[Any] = None
+    max_month_mc: Optional[Any] = None
+    max_run_mc: Optional[Any] = None
+    month_day: Optional[Any] = None
+    next_run_at: Optional[Any] = None
+    paused_reason: Optional[str] = None
+    status: Optional[str] = None
+    task: Optional[str] = None
+    timezone: Optional[str] = None
+    title: Optional[str] = None
+    updated_at: Optional[Any] = None
+    weekday: Optional[Any] = None
+
+
+class assistant_schedules_updates(BaseModel):
+    set_: Optional["assistant_schedules_set_input"] = Field(alias="_set", default=None)
+    "sets the columns of the filtered rows to the given values"
+    where: "assistant_schedules_bool_exp"
+    "filter the rows which have to be updated"
+
+
+class assistant_settings_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "assistant_settings". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["assistant_settings_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["assistant_settings_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["assistant_settings_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    memory_enabled: Optional["Boolean_comparison_exp"] = None
+    no_ask_mc: Optional["bigint_comparison_exp"] = None
+    plan_cap_mc: Optional["bigint_comparison_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+
+
+class assistant_settings_inc_input(BaseModel):
+    '''input type for incrementing numeric columns in table "assistant_settings"'''
+
+    no_ask_mc: Optional[Any] = None
+    plan_cap_mc: Optional[Any] = None
+
+
+class assistant_settings_insert_input(BaseModel):
+    '''input type for inserting data into table "assistant_settings"'''
+
+    memory_enabled: Optional[bool] = None
+    no_ask_mc: Optional[Any] = None
+    plan_cap_mc: Optional[Any] = None
+
+
+class assistant_settings_on_conflict(BaseModel):
+    '''on_conflict condition type for table "assistant_settings"'''
+
+    constraint: assistant_settings_constraint
+    update_columns: list[assistant_settings_update_column] = Field(
+        default_factory=lambda: []
+    )
+    where: Optional["assistant_settings_bool_exp"] = None
+
+
+class assistant_settings_order_by(BaseModel):
+    """Ordering options when selecting data from "assistant_settings"."""
+
+    memory_enabled: Optional[order_by] = None
+    no_ask_mc: Optional[order_by] = None
+    plan_cap_mc: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
+class assistant_settings_set_input(BaseModel):
+    '''input type for updating data in table "assistant_settings"'''
+
+    memory_enabled: Optional[bool] = None
+    no_ask_mc: Optional[Any] = None
+    plan_cap_mc: Optional[Any] = None
+
+
+class assistant_settings_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "assistant_settings"'''
+
+    initial_value: "assistant_settings_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class assistant_settings_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    memory_enabled: Optional[bool] = None
+    no_ask_mc: Optional[Any] = None
+    plan_cap_mc: Optional[Any] = None
+    updated_at: Optional[Any] = None
+
+
+class assistant_settings_updates(BaseModel):
+    inc: Optional["assistant_settings_inc_input"] = Field(alias="_inc", default=None)
+    "increments the numeric columns with given value of the filtered values"
+    set_: Optional["assistant_settings_set_input"] = Field(alias="_set", default=None)
+    "sets the columns of the filtered rows to the given values"
+    where: "assistant_settings_bool_exp"
+    "filter the rows which have to be updated"
+
+
 class bigint_comparison_exp(BaseModel):
     """Boolean expression to compare columns of type "bigint". All fields are combined with logical 'AND'."""
 
@@ -521,6 +915,130 @@ class bigint_comparison_exp(BaseModel):
     lte: Optional[Any] = Field(alias="_lte", default=None)
     neq: Optional[Any] = Field(alias="_neq", default=None)
     nin: Optional[list[Any]] = Field(alias="_nin", default=None)
+
+
+class content_restrictions_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "content_restrictions". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["content_restrictions_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["content_restrictions_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["content_restrictions_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    applies_to: Optional["String_comparison_exp"] = None
+    description: Optional["String_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
+
+
+class content_restrictions_order_by(BaseModel):
+    """Ordering options when selecting data from "content_restrictions"."""
+
+    applies_to: Optional[order_by] = None
+    description: Optional[order_by] = None
+    slug: Optional[order_by] = None
+
+
+class content_restrictions_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "content_restrictions"'''
+
+    initial_value: "content_restrictions_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class content_restrictions_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    applies_to: Optional[str] = None
+    description: Optional[str] = None
+    slug: Optional[str] = None
+
+
+class conversations_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "conversations". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["conversations_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["conversations_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["conversations_bool_exp"]] = Field(alias="_or", default=None)
+    archived_at: Optional["timestamptz_comparison_exp"] = None
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    credits_mc: Optional["bigint_comparison_exp"] = None
+    files: Optional["bigint_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    last_line: Optional["String_comparison_exp"] = None
+    last_message_at: Optional["timestamptz_comparison_exp"] = None
+    last_seen_at: Optional["timestamptz_comparison_exp"] = None
+    messages: Optional["messages_bool_exp"] = None
+    messages_aggregate: Optional["messages_aggregate_bool_exp"] = None
+    status: Optional["String_comparison_exp"] = None
+    title: Optional["String_comparison_exp"] = None
+    turns: Optional["turns_bool_exp"] = None
+    turns_aggregate: Optional["turns_aggregate_bool_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+
+
+class conversations_order_by(BaseModel):
+    """Ordering options when selecting data from "conversations"."""
+
+    archived_at: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    files: Optional[order_by] = None
+    id: Optional[order_by] = None
+    last_line: Optional[order_by] = None
+    last_message_at: Optional[order_by] = None
+    last_seen_at: Optional[order_by] = None
+    messages_aggregate: Optional["messages_aggregate_order_by"] = None
+    status: Optional[order_by] = None
+    title: Optional[order_by] = None
+    turns_aggregate: Optional["turns_aggregate_order_by"] = None
+    updated_at: Optional[order_by] = None
+
+
+class conversations_pk_columns_input(BaseModel):
+    """primary key columns input for table: conversations"""
+
+    id: Any
+
+
+class conversations_set_input(BaseModel):
+    '''input type for updating data in table "conversations"'''
+
+    archived_at: Optional[Any] = None
+    last_seen_at: Optional[Any] = None
+    title: Optional[str] = None
+
+
+class conversations_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "conversations"'''
+
+    initial_value: "conversations_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class conversations_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    archived_at: Optional[Any] = None
+    created_at: Optional[Any] = None
+    id: Optional[Any] = None
+    last_line: Optional[str] = None
+    last_message_at: Optional[Any] = None
+    last_seen_at: Optional[Any] = None
+    title: Optional[str] = None
+    updated_at: Optional[Any] = None
+
+
+class conversations_updates(BaseModel):
+    set_: Optional["conversations_set_input"] = Field(alias="_set", default=None)
+    "sets the columns of the filtered rows to the given values"
+    where: "conversations_bool_exp"
+    "filter the rows which have to be updated"
 
 
 class countries_bool_exp(BaseModel):
@@ -724,7 +1242,6 @@ class credit_pack_versions_bool_exp(BaseModel):
     is_current: Optional["Boolean_comparison_exp"] = None
     price_cents: Optional["Int_comparison_exp"] = None
     version: Optional["Int_comparison_exp"] = None
-    whop_plan_id: Optional["String_comparison_exp"] = None
 
 
 class credit_pack_versions_max_order_by(BaseModel):
@@ -737,7 +1254,6 @@ class credit_pack_versions_max_order_by(BaseModel):
     id: Optional[order_by] = None
     price_cents: Optional[order_by] = None
     version: Optional[order_by] = None
-    whop_plan_id: Optional[order_by] = None
 
 
 class credit_pack_versions_min_order_by(BaseModel):
@@ -750,7 +1266,6 @@ class credit_pack_versions_min_order_by(BaseModel):
     id: Optional[order_by] = None
     price_cents: Optional[order_by] = None
     version: Optional[order_by] = None
-    whop_plan_id: Optional[order_by] = None
 
 
 class credit_pack_versions_order_by(BaseModel):
@@ -765,7 +1280,6 @@ class credit_pack_versions_order_by(BaseModel):
     is_current: Optional[order_by] = None
     price_cents: Optional[order_by] = None
     version: Optional[order_by] = None
-    whop_plan_id: Optional[order_by] = None
 
 
 class credit_pack_versions_stddev_order_by(BaseModel):
@@ -812,7 +1326,6 @@ class credit_pack_versions_stream_cursor_value_input(BaseModel):
     is_current: Optional[bool] = None
     price_cents: Optional[int] = None
     version: Optional[int] = None
-    whop_plan_id: Optional[str] = None
 
 
 class credit_pack_versions_sum_order_by(BaseModel):
@@ -950,6 +1463,20 @@ class crypto_payment_currencies_stream_cursor_value_input(BaseModel):
     network: Optional[str] = None
     provider: Optional[str] = None
     sort_order: Optional[int] = None
+
+
+class date_comparison_exp(BaseModel):
+    """Boolean expression to compare columns of type "date". All fields are combined with logical 'AND'."""
+
+    eq: Optional[Any] = Field(alias="_eq", default=None)
+    gt: Optional[Any] = Field(alias="_gt", default=None)
+    gte: Optional[Any] = Field(alias="_gte", default=None)
+    in_: Optional[list[Any]] = Field(alias="_in", default=None)
+    is_null: Optional[bool] = Field(alias="_is_null", default=None)
+    lt: Optional[Any] = Field(alias="_lt", default=None)
+    lte: Optional[Any] = Field(alias="_lte", default=None)
+    neq: Optional[Any] = Field(alias="_neq", default=None)
+    nin: Optional[list[Any]] = Field(alias="_nin", default=None)
 
 
 class dispatch_blocks_bool_exp(BaseModel):
@@ -1158,6 +1685,278 @@ class localized_product_prices_stream_cursor_value_input(BaseModel):
     usd_price_cents: Optional[int] = None
 
 
+class message_chunks_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "message_chunks". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["message_chunks_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["message_chunks_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["message_chunks_bool_exp"]] = Field(alias="_or", default=None)
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    seq: Optional["Int_comparison_exp"] = None
+    text: Optional["String_comparison_exp"] = None
+    turn_id: Optional["uuid_comparison_exp"] = None
+
+
+class message_chunks_order_by(BaseModel):
+    """Ordering options when selecting data from "message_chunks"."""
+
+    created_at: Optional[order_by] = None
+    seq: Optional[order_by] = None
+    text: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
+
+
+class message_chunks_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "message_chunks"'''
+
+    initial_value: "message_chunks_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class message_chunks_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    created_at: Optional[Any] = None
+    seq: Optional[int] = None
+    text: Optional[str] = None
+    turn_id: Optional[Any] = None
+
+
+class message_ratings_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "message_ratings". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["message_ratings_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["message_ratings_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["message_ratings_bool_exp"]] = Field(alias="_or", default=None)
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    message: Optional["messages_bool_exp"] = None
+    message_id: Optional["uuid_comparison_exp"] = None
+    rating: Optional["String_comparison_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+
+
+class message_ratings_insert_input(BaseModel):
+    '''input type for inserting data into table "message_ratings"'''
+
+    message_id: Optional[Any] = None
+    rating: Optional[str] = None
+
+
+class message_ratings_on_conflict(BaseModel):
+    '''on_conflict condition type for table "message_ratings"'''
+
+    constraint: message_ratings_constraint
+    update_columns: list[message_ratings_update_column] = Field(
+        default_factory=lambda: []
+    )
+    where: Optional["message_ratings_bool_exp"] = None
+
+
+class message_ratings_order_by(BaseModel):
+    """Ordering options when selecting data from "message_ratings"."""
+
+    created_at: Optional[order_by] = None
+    message: Optional["messages_order_by"] = None
+    message_id: Optional[order_by] = None
+    rating: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
+class message_ratings_set_input(BaseModel):
+    '''input type for updating data in table "message_ratings"'''
+
+    rating: Optional[str] = None
+
+
+class message_ratings_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "message_ratings"'''
+
+    initial_value: "message_ratings_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class message_ratings_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    created_at: Optional[Any] = None
+    message_id: Optional[Any] = None
+    rating: Optional[str] = None
+    updated_at: Optional[Any] = None
+
+
+class message_ratings_updates(BaseModel):
+    set_: Optional["message_ratings_set_input"] = Field(alias="_set", default=None)
+    "sets the columns of the filtered rows to the given values"
+    where: "message_ratings_bool_exp"
+    "filter the rows which have to be updated"
+
+
+class messages_aggregate_bool_exp(BaseModel):
+    count: Optional["messages_aggregate_bool_exp_count"] = None
+
+
+class messages_aggregate_bool_exp_count(BaseModel):
+    arguments: Optional[list[messages_select_column]] = None
+    distinct: Optional[bool] = None
+    filter_: Optional["messages_bool_exp"] = Field(alias="filter", default=None)
+    predicate: "Int_comparison_exp"
+
+
+class messages_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "messages"'''
+
+    avg: Optional["messages_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["messages_max_order_by"] = None
+    min: Optional["messages_min_order_by"] = None
+    stddev: Optional["messages_stddev_order_by"] = None
+    stddev_pop: Optional["messages_stddev_pop_order_by"] = None
+    stddev_samp: Optional["messages_stddev_samp_order_by"] = None
+    sum: Optional["messages_sum_order_by"] = None
+    var_pop: Optional["messages_var_pop_order_by"] = None
+    var_samp: Optional["messages_var_samp_order_by"] = None
+    variance: Optional["messages_variance_order_by"] = None
+
+
+class messages_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "messages". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["messages_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["messages_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["messages_bool_exp"]] = Field(alias="_or", default=None)
+    conversation: Optional["conversations_bool_exp"] = None
+    conversation_id: Optional["uuid_comparison_exp"] = None
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    kind: Optional["String_comparison_exp"] = None
+    parts: Optional["jsonb_comparison_exp"] = None
+    role: Optional["String_comparison_exp"] = None
+    seq: Optional["bigint_comparison_exp"] = None
+    status: Optional["String_comparison_exp"] = None
+    text: Optional["String_comparison_exp"] = None
+    turn_id: Optional["uuid_comparison_exp"] = None
+
+
+class messages_max_order_by(BaseModel):
+    '''order by max() on columns of table "messages"'''
+
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    kind: Optional[order_by] = None
+    role: Optional[order_by] = None
+    seq: Optional[order_by] = None
+    status: Optional[order_by] = None
+    text: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
+
+
+class messages_min_order_by(BaseModel):
+    '''order by min() on columns of table "messages"'''
+
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    kind: Optional[order_by] = None
+    role: Optional[order_by] = None
+    seq: Optional[order_by] = None
+    status: Optional[order_by] = None
+    text: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
+
+
+class messages_order_by(BaseModel):
+    """Ordering options when selecting data from "messages"."""
+
+    conversation: Optional["conversations_order_by"] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    kind: Optional[order_by] = None
+    parts: Optional[order_by] = None
+    role: Optional[order_by] = None
+    seq: Optional[order_by] = None
+    status: Optional[order_by] = None
+    text: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
+
+
+class messages_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "messages"'''
+
+    initial_value: "messages_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class messages_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    conversation_id: Optional[Any] = None
+    created_at: Optional[Any] = None
+    id: Optional[Any] = None
+    kind: Optional[str] = None
+    parts: Optional[Any] = None
+    role: Optional[str] = None
+    seq: Optional[Any] = None
+    status: Optional[str] = None
+    text: Optional[str] = None
+    turn_id: Optional[Any] = None
+
+
+class messages_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
+class messages_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "messages"'''
+
+    seq: Optional[order_by] = None
+
+
 class model_capabilities_aggregate_order_by(BaseModel):
     '''order by aggregate values of table "model_capabilities"'''
 
@@ -1217,6 +2016,81 @@ class model_capabilities_stream_cursor_value_input(BaseModel):
 
     capability_slug: Optional[str] = None
     model_slug: Optional[str] = None
+
+
+class model_content_restrictions_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "model_content_restrictions"'''
+
+    count: Optional[order_by] = None
+    max: Optional["model_content_restrictions_max_order_by"] = None
+    min: Optional["model_content_restrictions_min_order_by"] = None
+
+
+class model_content_restrictions_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "model_content_restrictions". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["model_content_restrictions_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["model_content_restrictions_bool_exp"] = Field(
+        alias="_not", default=None
+    )
+    or_: Optional[list["model_content_restrictions_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    model: Optional["models_bool_exp"] = None
+    model_slug: Optional["String_comparison_exp"] = None
+    restriction: Optional["content_restrictions_bool_exp"] = None
+    restriction_slug: Optional["String_comparison_exp"] = None
+    source_url: Optional["String_comparison_exp"] = None
+    verified_at: Optional["date_comparison_exp"] = None
+
+
+class model_content_restrictions_max_order_by(BaseModel):
+    '''order by max() on columns of table "model_content_restrictions"'''
+
+    model_slug: Optional[order_by] = None
+    restriction_slug: Optional[order_by] = None
+    source_url: Optional[order_by] = None
+    verified_at: Optional[order_by] = None
+
+
+class model_content_restrictions_min_order_by(BaseModel):
+    '''order by min() on columns of table "model_content_restrictions"'''
+
+    model_slug: Optional[order_by] = None
+    restriction_slug: Optional[order_by] = None
+    source_url: Optional[order_by] = None
+    verified_at: Optional[order_by] = None
+
+
+class model_content_restrictions_order_by(BaseModel):
+    """Ordering options when selecting data from "model_content_restrictions"."""
+
+    model: Optional["models_order_by"] = None
+    model_slug: Optional[order_by] = None
+    restriction: Optional["content_restrictions_order_by"] = None
+    restriction_slug: Optional[order_by] = None
+    source_url: Optional[order_by] = None
+    verified_at: Optional[order_by] = None
+
+
+class model_content_restrictions_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "model_content_restrictions"'''
+
+    initial_value: "model_content_restrictions_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class model_content_restrictions_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    model_slug: Optional[str] = None
+    restriction_slug: Optional[str] = None
+    source_url: Optional[str] = None
+    verified_at: Optional[Any] = None
 
 
 class model_translations_aggregate_order_by(BaseModel):
@@ -1303,6 +2177,7 @@ class models_bool_exp(BaseModel):
     or_: Optional[list["models_bool_exp"]] = Field(alias="_or", default=None)
     aliases: Optional["String_array_comparison_exp"] = None
     capabilities: Optional["model_capabilities_bool_exp"] = None
+    content_restrictions: Optional["model_content_restrictions_bool_exp"] = None
     description: Optional["String_comparison_exp"] = None
     featured: Optional["Boolean_comparison_exp"] = None
     icon_url: Optional["String_comparison_exp"] = None
@@ -1326,6 +2201,9 @@ class models_order_by(BaseModel):
 
     aliases: Optional[order_by] = None
     capabilities_aggregate: Optional["model_capabilities_aggregate_order_by"] = None
+    content_restrictions_aggregate: Optional[
+        "model_content_restrictions_aggregate_order_by"
+    ] = None
     description: Optional[order_by] = None
     featured: Optional[order_by] = None
     icon_url: Optional[order_by] = None
@@ -1478,7 +2356,6 @@ class payment_provider_resolved_row_bool_exp(BaseModel):
     price_source: Optional["String_comparison_exp"] = None
     slug: Optional["String_comparison_exp"] = None
     sort_order: Optional["Int_comparison_exp"] = None
-    supports_recurring: Optional["Boolean_comparison_exp"] = None
 
 
 class payment_provider_resolved_row_order_by(BaseModel):
@@ -1491,7 +2368,6 @@ class payment_provider_resolved_row_order_by(BaseModel):
     price_source: Optional[order_by] = None
     slug: Optional[order_by] = None
     sort_order: Optional[order_by] = None
-    supports_recurring: Optional[order_by] = None
 
 
 class payment_provider_resolved_row_stream_cursor_input(BaseModel):
@@ -1513,7 +2389,6 @@ class payment_provider_resolved_row_stream_cursor_value_input(BaseModel):
     price_source: Optional[str] = None
     slug: Optional[str] = None
     sort_order: Optional[int] = None
-    supports_recurring: Optional[bool] = None
 
 
 class payment_providers_bool_exp(BaseModel):
@@ -1532,7 +2407,6 @@ class payment_providers_bool_exp(BaseModel):
     price_source: Optional["String_comparison_exp"] = None
     slug: Optional["String_comparison_exp"] = None
     sort_order: Optional["Int_comparison_exp"] = None
-    supports_recurring: Optional["Boolean_comparison_exp"] = None
 
 
 class payment_providers_order_by(BaseModel):
@@ -1546,7 +2420,6 @@ class payment_providers_order_by(BaseModel):
     price_source: Optional[order_by] = None
     slug: Optional[order_by] = None
     sort_order: Optional[order_by] = None
-    supports_recurring: Optional[order_by] = None
 
 
 class payment_providers_stream_cursor_input(BaseModel):
@@ -1570,8 +2443,6 @@ class payment_providers_stream_cursor_value_input(BaseModel):
     price_source: Optional[str] = None
     slug: Optional[str] = None
     sort_order: Optional[int] = None
-    supports_recurring: Optional[bool] = None
-    "Provider integration can automatically renew subscriptions. One-time packs do not require this capability."
 
 
 class personal_access_tokens_bool_exp(BaseModel):
@@ -1646,271 +2517,6 @@ class personal_access_tokens_stream_cursor_value_input(BaseModel):
     window_reserved_mc: Optional[Any] = None
     window_start: Optional[Any] = None
     window_used_mc: Optional[Any] = None
-
-
-class pipeline_examples_aggregate_order_by(BaseModel):
-    '''order by aggregate values of table "pipeline_examples"'''
-
-    avg: Optional["pipeline_examples_avg_order_by"] = None
-    count: Optional[order_by] = None
-    max: Optional["pipeline_examples_max_order_by"] = None
-    min: Optional["pipeline_examples_min_order_by"] = None
-    stddev: Optional["pipeline_examples_stddev_order_by"] = None
-    stddev_pop: Optional["pipeline_examples_stddev_pop_order_by"] = None
-    stddev_samp: Optional["pipeline_examples_stddev_samp_order_by"] = None
-    sum: Optional["pipeline_examples_sum_order_by"] = None
-    var_pop: Optional["pipeline_examples_var_pop_order_by"] = None
-    var_samp: Optional["pipeline_examples_var_samp_order_by"] = None
-    variance: Optional["pipeline_examples_variance_order_by"] = None
-
-
-class pipeline_examples_avg_order_by(BaseModel):
-    '''order by avg() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "pipeline_examples". All fields are combined with a logical 'AND'."""
-
-    and_: Optional[list["pipeline_examples_bool_exp"]] = Field(
-        alias="_and", default=None
-    )
-    not_: Optional["pipeline_examples_bool_exp"] = Field(alias="_not", default=None)
-    or_: Optional[list["pipeline_examples_bool_exp"]] = Field(alias="_or", default=None)
-    caption: Optional["String_comparison_exp"] = None
-    content: Optional["String_comparison_exp"] = None
-    created_at: Optional["timestamptz_comparison_exp"] = None
-    id: Optional["uuid_comparison_exp"] = None
-    input_kind: Optional["String_comparison_exp"] = None
-    input_url: Optional["String_comparison_exp"] = None
-    inputs: Optional["jsonb_comparison_exp"] = None
-    is_active: Optional["Boolean_comparison_exp"] = None
-    model: Optional["models_bool_exp"] = None
-    model_slug: Optional["String_comparison_exp"] = None
-    output_kind: Optional["String_comparison_exp"] = None
-    output_url: Optional["String_comparison_exp"] = None
-    pipeline: Optional["pipelines_bool_exp"] = None
-    pipeline_id: Optional["uuid_comparison_exp"] = None
-    sort_order: Optional["Int_comparison_exp"] = None
-    thumbnail_url: Optional["String_comparison_exp"] = None
-    title: Optional["String_comparison_exp"] = None
-    translations: Optional["pipeline_examples_translations_bool_exp"] = None
-    updated_at: Optional["timestamptz_comparison_exp"] = None
-
-
-class pipeline_examples_max_order_by(BaseModel):
-    '''order by max() on columns of table "pipeline_examples"'''
-
-    caption: Optional[order_by] = None
-    content: Optional[order_by] = None
-    created_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    input_kind: Optional[order_by] = None
-    input_url: Optional[order_by] = None
-    model_slug: Optional[order_by] = None
-    output_kind: Optional[order_by] = None
-    output_url: Optional[order_by] = None
-    pipeline_id: Optional[order_by] = None
-    sort_order: Optional[order_by] = None
-    thumbnail_url: Optional[order_by] = None
-    title: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class pipeline_examples_min_order_by(BaseModel):
-    '''order by min() on columns of table "pipeline_examples"'''
-
-    caption: Optional[order_by] = None
-    content: Optional[order_by] = None
-    created_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    input_kind: Optional[order_by] = None
-    input_url: Optional[order_by] = None
-    model_slug: Optional[order_by] = None
-    output_kind: Optional[order_by] = None
-    output_url: Optional[order_by] = None
-    pipeline_id: Optional[order_by] = None
-    sort_order: Optional[order_by] = None
-    thumbnail_url: Optional[order_by] = None
-    title: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class pipeline_examples_order_by(BaseModel):
-    """Ordering options when selecting data from "pipeline_examples"."""
-
-    caption: Optional[order_by] = None
-    content: Optional[order_by] = None
-    created_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    input_kind: Optional[order_by] = None
-    input_url: Optional[order_by] = None
-    inputs: Optional[order_by] = None
-    is_active: Optional[order_by] = None
-    model: Optional["models_order_by"] = None
-    model_slug: Optional[order_by] = None
-    output_kind: Optional[order_by] = None
-    output_url: Optional[order_by] = None
-    pipeline: Optional["pipelines_order_by"] = None
-    pipeline_id: Optional[order_by] = None
-    sort_order: Optional[order_by] = None
-    thumbnail_url: Optional[order_by] = None
-    title: Optional[order_by] = None
-    translations_aggregate: Optional[
-        "pipeline_examples_translations_aggregate_order_by"
-    ] = None
-    updated_at: Optional[order_by] = None
-
-
-class pipeline_examples_stddev_order_by(BaseModel):
-    '''order by stddev() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_stddev_pop_order_by(BaseModel):
-    '''order by stddev_pop() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_stddev_samp_order_by(BaseModel):
-    '''order by stddev_samp() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "pipeline_examples"'''
-
-    initial_value: "pipeline_examples_stream_cursor_value_input"
-    "Stream column input with initial value"
-    ordering: Optional[cursor_ordering] = None
-    "cursor ordering"
-
-
-class pipeline_examples_stream_cursor_value_input(BaseModel):
-    """Initial value of the column from where the streaming should start"""
-
-    caption: Optional[str] = None
-    content: Optional[str] = None
-    created_at: Optional[Any] = None
-    id: Optional[Any] = None
-    input_kind: Optional[str] = None
-    input_url: Optional[str] = None
-    inputs: Optional[Any] = None
-    is_active: Optional[bool] = None
-    model_slug: Optional[str] = None
-    output_kind: Optional[str] = None
-    output_url: Optional[str] = None
-    pipeline_id: Optional[Any] = None
-    sort_order: Optional[int] = None
-    thumbnail_url: Optional[str] = None
-    title: Optional[str] = None
-    updated_at: Optional[Any] = None
-
-
-class pipeline_examples_sum_order_by(BaseModel):
-    '''order by sum() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_translations_aggregate_order_by(BaseModel):
-    '''order by aggregate values of table "pipeline_examples_translations"'''
-
-    count: Optional[order_by] = None
-    max: Optional["pipeline_examples_translations_max_order_by"] = None
-    min: Optional["pipeline_examples_translations_min_order_by"] = None
-
-
-class pipeline_examples_translations_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "pipeline_examples_translations". All fields are combined with a logical 'AND'."""
-
-    and_: Optional[list["pipeline_examples_translations_bool_exp"]] = Field(
-        alias="_and", default=None
-    )
-    not_: Optional["pipeline_examples_translations_bool_exp"] = Field(
-        alias="_not", default=None
-    )
-    or_: Optional[list["pipeline_examples_translations_bool_exp"]] = Field(
-        alias="_or", default=None
-    )
-    caption: Optional["String_comparison_exp"] = None
-    example: Optional["pipeline_examples_bool_exp"] = None
-    example_id: Optional["uuid_comparison_exp"] = None
-    locale: Optional["String_comparison_exp"] = None
-    title: Optional["String_comparison_exp"] = None
-    updated_at: Optional["timestamptz_comparison_exp"] = None
-
-
-class pipeline_examples_translations_max_order_by(BaseModel):
-    '''order by max() on columns of table "pipeline_examples_translations"'''
-
-    caption: Optional[order_by] = None
-    example_id: Optional[order_by] = None
-    locale: Optional[order_by] = None
-    title: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class pipeline_examples_translations_min_order_by(BaseModel):
-    '''order by min() on columns of table "pipeline_examples_translations"'''
-
-    caption: Optional[order_by] = None
-    example_id: Optional[order_by] = None
-    locale: Optional[order_by] = None
-    title: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class pipeline_examples_translations_order_by(BaseModel):
-    """Ordering options when selecting data from "pipeline_examples_translations"."""
-
-    caption: Optional[order_by] = None
-    example: Optional["pipeline_examples_order_by"] = None
-    example_id: Optional[order_by] = None
-    locale: Optional[order_by] = None
-    title: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class pipeline_examples_translations_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "pipeline_examples_translations"'''
-
-    initial_value: "pipeline_examples_translations_stream_cursor_value_input"
-    "Stream column input with initial value"
-    ordering: Optional[cursor_ordering] = None
-    "cursor ordering"
-
-
-class pipeline_examples_translations_stream_cursor_value_input(BaseModel):
-    """Initial value of the column from where the streaming should start"""
-
-    caption: Optional[str] = None
-    example_id: Optional[Any] = None
-    locale: Optional[str] = None
-    title: Optional[str] = None
-    updated_at: Optional[Any] = None
-
-
-class pipeline_examples_var_pop_order_by(BaseModel):
-    '''order by var_pop() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_var_samp_order_by(BaseModel):
-    '''order by var_samp() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
-
-
-class pipeline_examples_variance_order_by(BaseModel):
-    '''order by variance() on columns of table "pipeline_examples"'''
-
-    sort_order: Optional[order_by] = None
 
 
 class pipeline_models_aggregate_order_by(BaseModel):
@@ -2049,6 +2655,146 @@ class pipeline_models_variance_order_by(BaseModel):
     sort_order: Optional[order_by] = None
 
 
+class pipeline_parameter_aliases_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "pipeline_parameter_aliases"'''
+
+    avg: Optional["pipeline_parameter_aliases_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["pipeline_parameter_aliases_max_order_by"] = None
+    min: Optional["pipeline_parameter_aliases_min_order_by"] = None
+    stddev: Optional["pipeline_parameter_aliases_stddev_order_by"] = None
+    stddev_pop: Optional["pipeline_parameter_aliases_stddev_pop_order_by"] = None
+    stddev_samp: Optional["pipeline_parameter_aliases_stddev_samp_order_by"] = None
+    sum: Optional["pipeline_parameter_aliases_sum_order_by"] = None
+    var_pop: Optional["pipeline_parameter_aliases_var_pop_order_by"] = None
+    var_samp: Optional["pipeline_parameter_aliases_var_samp_order_by"] = None
+    variance: Optional["pipeline_parameter_aliases_variance_order_by"] = None
+
+
+class pipeline_parameter_aliases_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "pipeline_parameter_aliases". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["pipeline_parameter_aliases_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["pipeline_parameter_aliases_bool_exp"] = Field(
+        alias="_not", default=None
+    )
+    or_: Optional[list["pipeline_parameter_aliases_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    alias: Optional["String_comparison_exp"] = None
+    name: Optional["String_comparison_exp"] = None
+    number_scale: Optional["numeric_comparison_exp"] = None
+    numeric_string: Optional["Boolean_comparison_exp"] = None
+    pipeline: Optional["pipelines_bool_exp"] = None
+    pipeline_slug: Optional["String_comparison_exp"] = None
+    side: Optional["String_comparison_exp"] = None
+    value_map: Optional["jsonb_comparison_exp"] = None
+
+
+class pipeline_parameter_aliases_max_order_by(BaseModel):
+    '''order by max() on columns of table "pipeline_parameter_aliases"'''
+
+    alias: Optional[order_by] = None
+    name: Optional[order_by] = None
+    number_scale: Optional[order_by] = None
+    pipeline_slug: Optional[order_by] = None
+    side: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_min_order_by(BaseModel):
+    '''order by min() on columns of table "pipeline_parameter_aliases"'''
+
+    alias: Optional[order_by] = None
+    name: Optional[order_by] = None
+    number_scale: Optional[order_by] = None
+    pipeline_slug: Optional[order_by] = None
+    side: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_order_by(BaseModel):
+    """Ordering options when selecting data from "pipeline_parameter_aliases"."""
+
+    alias: Optional[order_by] = None
+    name: Optional[order_by] = None
+    number_scale: Optional[order_by] = None
+    numeric_string: Optional[order_by] = None
+    pipeline: Optional["pipelines_order_by"] = None
+    pipeline_slug: Optional[order_by] = None
+    side: Optional[order_by] = None
+    value_map: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "pipeline_parameter_aliases"'''
+
+    initial_value: "pipeline_parameter_aliases_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class pipeline_parameter_aliases_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    alias: Optional[str] = None
+    name: Optional[str] = None
+    number_scale: Optional[Any] = None
+    numeric_string: Optional[bool] = None
+    pipeline_slug: Optional[str] = None
+    side: Optional[str] = None
+    value_map: Optional[Any] = None
+
+
+class pipeline_parameter_aliases_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
+class pipeline_parameter_aliases_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "pipeline_parameter_aliases"'''
+
+    number_scale: Optional[order_by] = None
+
+
 class pipeline_runs_bool_exp(BaseModel):
     """Boolean expression to filter rows from the table "pipeline_runs". All fields are combined with a logical 'AND'."""
 
@@ -2057,22 +2803,30 @@ class pipeline_runs_bool_exp(BaseModel):
     or_: Optional[list["pipeline_runs_bool_exp"]] = Field(alias="_or", default=None)
     agent_actual_credits_mc: Optional["Int_comparison_exp"] = None
     assets: Optional["assets_bool_exp"] = None
-    assets_aggregate: Optional["assets_aggregate_bool_exp"] = None
     completed_at: Optional["timestamptz_comparison_exp"] = None
+    conversation: Optional["conversations_bool_exp"] = None
+    conversation_id: Optional["uuid_comparison_exp"] = None
     created_at: Optional["timestamptz_comparison_exp"] = None
     credits_charged: Optional["Int_comparison_exp"] = None
+    envelope_breakdown: Optional["jsonb_comparison_exp"] = None
+    envelope_checkpoint_stage: Optional["String_comparison_exp"] = None
     error_message: Optional["String_comparison_exp"] = None
     id: Optional["uuid_comparison_exp"] = None
     input: Optional["jsonb_comparison_exp"] = None
+    internal: Optional["Boolean_comparison_exp"] = None
     output: Optional["jsonb_comparison_exp"] = None
     parent_run_id: Optional["uuid_comparison_exp"] = None
     pipeline: Optional["pipelines_bool_exp"] = None
     pipeline_id: Optional["uuid_comparison_exp"] = None
+    pipeline_name: Optional["String_comparison_exp"] = None
+    plan_message_id: Optional["uuid_comparison_exp"] = None
+    plan_step: Optional["String_comparison_exp"] = None
     share_token: Optional["uuid_comparison_exp"] = None
     share_watermark: Optional["Boolean_comparison_exp"] = None
     started_at: Optional["timestamptz_comparison_exp"] = None
     status: Optional["String_comparison_exp"] = None
     temporal_workflow_id: Optional["String_comparison_exp"] = None
+    turn_id: Optional["uuid_comparison_exp"] = None
     user: Optional["users_bool_exp"] = None
 
 
@@ -2082,20 +2836,29 @@ class pipeline_runs_order_by(BaseModel):
     agent_actual_credits_mc: Optional[order_by] = None
     assets_aggregate: Optional["assets_aggregate_order_by"] = None
     completed_at: Optional[order_by] = None
+    conversation: Optional["conversations_order_by"] = None
+    conversation_id: Optional[order_by] = None
     created_at: Optional[order_by] = None
     credits_charged: Optional[order_by] = None
+    envelope_breakdown: Optional[order_by] = None
+    envelope_checkpoint_stage: Optional[order_by] = None
     error_message: Optional[order_by] = None
     id: Optional[order_by] = None
     input: Optional[order_by] = None
+    internal: Optional[order_by] = None
     output: Optional[order_by] = None
     parent_run_id: Optional[order_by] = None
     pipeline: Optional["pipelines_order_by"] = None
     pipeline_id: Optional[order_by] = None
+    pipeline_name: Optional[order_by] = None
+    plan_message_id: Optional[order_by] = None
+    plan_step: Optional[order_by] = None
     share_token: Optional[order_by] = None
     share_watermark: Optional[order_by] = None
     started_at: Optional[order_by] = None
     status: Optional[order_by] = None
     temporal_workflow_id: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
     user: Optional["users_order_by"] = None
 
 
@@ -2126,19 +2889,25 @@ class pipeline_runs_stream_cursor_value_input(BaseModel):
 
     agent_actual_credits_mc: Optional[int] = None
     completed_at: Optional[Any] = None
+    conversation_id: Optional[Any] = None
     created_at: Optional[Any] = None
     credits_charged: Optional[int] = None
+    envelope_breakdown: Optional[Any] = None
+    envelope_checkpoint_stage: Optional[str] = None
     error_message: Optional[str] = None
     id: Optional[Any] = None
     input: Optional[Any] = None
     output: Optional[Any] = None
     parent_run_id: Optional[Any] = None
     pipeline_id: Optional[Any] = None
+    plan_message_id: Optional[Any] = None
+    plan_step: Optional[str] = None
     share_token: Optional[Any] = None
     share_watermark: Optional[bool] = None
     started_at: Optional[Any] = None
     status: Optional[str] = None
     temporal_workflow_id: Optional[str] = None
+    turn_id: Optional[Any] = None
 
 
 class pipeline_runs_updates(BaseModel):
@@ -2146,6 +2915,45 @@ class pipeline_runs_updates(BaseModel):
     "sets the columns of the filtered rows to the given values"
     where: "pipeline_runs_bool_exp"
     "filter the rows which have to be updated"
+
+
+class pipeline_slug_aliases_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "pipeline_slug_aliases". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["pipeline_slug_aliases_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["pipeline_slug_aliases_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["pipeline_slug_aliases_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    pipeline: Optional["pipelines_bool_exp"] = None
+    pipeline_slug: Optional["String_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
+
+
+class pipeline_slug_aliases_order_by(BaseModel):
+    """Ordering options when selecting data from "pipeline_slug_aliases"."""
+
+    pipeline: Optional["pipelines_order_by"] = None
+    pipeline_slug: Optional[order_by] = None
+    slug: Optional[order_by] = None
+
+
+class pipeline_slug_aliases_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "pipeline_slug_aliases"'''
+
+    initial_value: "pipeline_slug_aliases_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class pipeline_slug_aliases_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    pipeline_slug: Optional[str] = None
+    slug: Optional[str] = None
 
 
 class pipeline_translations_aggregate_order_by(BaseModel):
@@ -2246,23 +3054,26 @@ class pipelines_bool_exp(BaseModel):
     and_: Optional[list["pipelines_bool_exp"]] = Field(alias="_and", default=None)
     not_: Optional["pipelines_bool_exp"] = Field(alias="_not", default=None)
     or_: Optional[list["pipelines_bool_exp"]] = Field(alias="_or", default=None)
+    api_only: Optional["Boolean_comparison_exp"] = None
     cancellable: Optional["Boolean_comparison_exp"] = None
     category: Optional["String_comparison_exp"] = None
     description: Optional["String_comparison_exp"] = None
-    examples: Optional["pipeline_examples_bool_exp"] = None
     hints: Optional["jsonb_comparison_exp"] = None
     icon_url: Optional["String_comparison_exp"] = None
     id: Optional["uuid_comparison_exp"] = None
     input_schema: Optional["jsonb_comparison_exp"] = None
+    internal: Optional["Boolean_comparison_exp"] = None
     is_active: Optional["Boolean_comparison_exp"] = None
     models: Optional["String_array_comparison_exp"] = None
     name: Optional["String_comparison_exp"] = None
     output_schema: Optional["jsonb_comparison_exp"] = None
+    parameter_aliases: Optional["pipeline_parameter_aliases_bool_exp"] = None
     pipeline_models: Optional["pipeline_models_bool_exp"] = None
     preview_url: Optional["String_comparison_exp"] = None
     providers: Optional["String_array_comparison_exp"] = None
     seo_content: Optional["String_comparison_exp"] = None
     seo_faq: Optional["jsonb_comparison_exp"] = None
+    shares: Optional["shares_bool_exp"] = None
     slug: Optional["String_comparison_exp"] = None
     sort_order: Optional["Int_comparison_exp"] = None
     tags: Optional["String_array_comparison_exp"] = None
@@ -2273,23 +3084,28 @@ class pipelines_bool_exp(BaseModel):
 class pipelines_order_by(BaseModel):
     """Ordering options when selecting data from "pipelines"."""
 
+    api_only: Optional[order_by] = None
     cancellable: Optional[order_by] = None
     category: Optional[order_by] = None
     description: Optional[order_by] = None
-    examples_aggregate: Optional["pipeline_examples_aggregate_order_by"] = None
     hints: Optional[order_by] = None
     icon_url: Optional[order_by] = None
     id: Optional[order_by] = None
     input_schema: Optional[order_by] = None
+    internal: Optional[order_by] = None
     is_active: Optional[order_by] = None
     models: Optional[order_by] = None
     name: Optional[order_by] = None
     output_schema: Optional[order_by] = None
+    parameter_aliases_aggregate: Optional[
+        "pipeline_parameter_aliases_aggregate_order_by"
+    ] = None
     pipeline_models_aggregate: Optional["pipeline_models_aggregate_order_by"] = None
     preview_url: Optional[order_by] = None
     providers: Optional[order_by] = None
     seo_content: Optional[order_by] = None
     seo_faq: Optional[order_by] = None
+    shares_aggregate: Optional["shares_aggregate_order_by"] = None
     slug: Optional[order_by] = None
     sort_order: Optional[order_by] = None
     tags: Optional[order_by] = None
@@ -2309,6 +3125,7 @@ class pipelines_stream_cursor_input(BaseModel):
 class pipelines_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
+    api_only: Optional[bool] = None
     cancellable: Optional[bool] = None
     category: Optional[str] = None
     description: Optional[str] = None
@@ -2317,6 +3134,7 @@ class pipelines_stream_cursor_value_input(BaseModel):
     icon_url: Optional[str] = None
     id: Optional[Any] = None
     input_schema: Optional[Any] = None
+    internal: Optional[bool] = None
     is_active: Optional[bool] = None
     models: Optional[list[str]] = None
     name: Optional[str] = None
@@ -2331,320 +3149,51 @@ class pipelines_stream_cursor_value_input(BaseModel):
     ui_schema: Optional[Any] = None
 
 
-class plan_translations_aggregate_order_by(BaseModel):
-    '''order by aggregate values of table "plan_translations"'''
+class projects_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "projects". All fields are combined with a logical 'AND'."""
 
-    count: Optional[order_by] = None
-    max: Optional["plan_translations_max_order_by"] = None
-    min: Optional["plan_translations_min_order_by"] = None
-
-
-class plan_translations_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "plan_translations". All fields are combined with a logical 'AND'."""
-
-    and_: Optional[list["plan_translations_bool_exp"]] = Field(
-        alias="_and", default=None
-    )
-    not_: Optional["plan_translations_bool_exp"] = Field(alias="_not", default=None)
-    or_: Optional[list["plan_translations_bool_exp"]] = Field(alias="_or", default=None)
-    description: Optional["String_comparison_exp"] = None
-    features: Optional["jsonb_comparison_exp"] = None
-    locale: Optional["String_comparison_exp"] = None
-    name: Optional["String_comparison_exp"] = None
-    plan_id: Optional["uuid_comparison_exp"] = None
-    updated_at: Optional["timestamptz_comparison_exp"] = None
-
-
-class plan_translations_max_order_by(BaseModel):
-    '''order by max() on columns of table "plan_translations"'''
-
-    description: Optional[order_by] = None
-    locale: Optional[order_by] = None
-    name: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class plan_translations_min_order_by(BaseModel):
-    '''order by min() on columns of table "plan_translations"'''
-
-    description: Optional[order_by] = None
-    locale: Optional[order_by] = None
-    name: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class plan_translations_order_by(BaseModel):
-    """Ordering options when selecting data from "plan_translations"."""
-
-    description: Optional[order_by] = None
-    features: Optional[order_by] = None
-    locale: Optional[order_by] = None
-    name: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
-
-
-class plan_translations_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "plan_translations"'''
-
-    initial_value: "plan_translations_stream_cursor_value_input"
-    "Stream column input with initial value"
-    ordering: Optional[cursor_ordering] = None
-    "cursor ordering"
-
-
-class plan_translations_stream_cursor_value_input(BaseModel):
-    """Initial value of the column from where the streaming should start"""
-
-    description: Optional[str] = None
-    features: Optional[Any] = None
-    locale: Optional[str] = None
-    name: Optional[str] = None
-    plan_id: Optional[Any] = None
-    updated_at: Optional[Any] = None
-
-
-class plan_versions_aggregate_order_by(BaseModel):
-    '''order by aggregate values of table "plan_versions"'''
-
-    avg: Optional["plan_versions_avg_order_by"] = None
-    count: Optional[order_by] = None
-    max: Optional["plan_versions_max_order_by"] = None
-    min: Optional["plan_versions_min_order_by"] = None
-    stddev: Optional["plan_versions_stddev_order_by"] = None
-    stddev_pop: Optional["plan_versions_stddev_pop_order_by"] = None
-    stddev_samp: Optional["plan_versions_stddev_samp_order_by"] = None
-    sum: Optional["plan_versions_sum_order_by"] = None
-    var_pop: Optional["plan_versions_var_pop_order_by"] = None
-    var_samp: Optional["plan_versions_var_samp_order_by"] = None
-    variance: Optional["plan_versions_variance_order_by"] = None
-
-
-class plan_versions_avg_order_by(BaseModel):
-    '''order by avg() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "plan_versions". All fields are combined with a logical 'AND'."""
-
-    and_: Optional[list["plan_versions_bool_exp"]] = Field(alias="_and", default=None)
-    not_: Optional["plan_versions_bool_exp"] = Field(alias="_not", default=None)
-    or_: Optional[list["plan_versions_bool_exp"]] = Field(alias="_or", default=None)
+    and_: Optional[list["projects_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["projects_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["projects_bool_exp"]] = Field(alias="_or", default=None)
+    chat: Optional["conversations_bool_exp"] = None
+    chat_id: Optional["uuid_comparison_exp"] = None
     created_at: Optional["timestamptz_comparison_exp"] = None
-    deprecated_at: Optional["timestamptz_comparison_exp"] = None
     id: Optional["uuid_comparison_exp"] = None
-    is_current: Optional["Boolean_comparison_exp"] = None
-    max_storage_bytes: Optional["bigint_comparison_exp"] = None
-    max_upload_bytes: Optional["jsonb_comparison_exp"] = None
-    monthly_credits: Optional["Int_comparison_exp"] = None
-    plan: Optional["plans_bool_exp"] = None
-    plan_id: Optional["uuid_comparison_exp"] = None
-    price_cents: Optional["Int_comparison_exp"] = None
-    subscriptions: Optional["subscriptions_bool_exp"] = None
-    version: Optional["Int_comparison_exp"] = None
-    whop_plan_id: Optional["String_comparison_exp"] = None
+    size_bytes: Optional["bigint_comparison_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+    view: Optional["jsonb_comparison_exp"] = None
 
 
-class plan_versions_max_order_by(BaseModel):
-    '''order by max() on columns of table "plan_versions"'''
+class projects_order_by(BaseModel):
+    """Ordering options when selecting data from "projects"."""
 
+    chat: Optional["conversations_order_by"] = None
+    chat_id: Optional[order_by] = None
     created_at: Optional[order_by] = None
-    deprecated_at: Optional[order_by] = None
     id: Optional[order_by] = None
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-    whop_plan_id: Optional[order_by] = None
+    size_bytes: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+    view: Optional[order_by] = None
 
 
-class plan_versions_min_order_by(BaseModel):
-    '''order by min() on columns of table "plan_versions"'''
+class projects_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "projects"'''
 
-    created_at: Optional[order_by] = None
-    deprecated_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-    whop_plan_id: Optional[order_by] = None
-
-
-class plan_versions_order_by(BaseModel):
-    """Ordering options when selecting data from "plan_versions"."""
-
-    created_at: Optional[order_by] = None
-    deprecated_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    is_current: Optional[order_by] = None
-    max_storage_bytes: Optional[order_by] = None
-    max_upload_bytes: Optional[order_by] = None
-    monthly_credits: Optional[order_by] = None
-    plan: Optional["plans_order_by"] = None
-    plan_id: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    subscriptions_aggregate: Optional["subscriptions_aggregate_order_by"] = None
-    version: Optional[order_by] = None
-    whop_plan_id: Optional[order_by] = None
-
-
-class plan_versions_stddev_order_by(BaseModel):
-    '''order by stddev() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_stddev_pop_order_by(BaseModel):
-    '''order by stddev_pop() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_stddev_samp_order_by(BaseModel):
-    '''order by stddev_samp() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "plan_versions"'''
-
-    initial_value: "plan_versions_stream_cursor_value_input"
+    initial_value: "projects_stream_cursor_value_input"
     "Stream column input with initial value"
     ordering: Optional[cursor_ordering] = None
     "cursor ordering"
 
 
-class plan_versions_stream_cursor_value_input(BaseModel):
+class projects_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
+    chat_id: Optional[Any] = None
     created_at: Optional[Any] = None
-    deprecated_at: Optional[Any] = None
     id: Optional[Any] = None
-    is_current: Optional[bool] = None
-    max_storage_bytes: Optional[Any] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    max_upload_bytes: Optional[Any] = None
-    'Per-asset-type upload caps as JSON: {"image": <bytes>, "video": <bytes>, "audio": <bytes>}.'
-    monthly_credits: Optional[int] = None
-    plan_id: Optional[Any] = None
-    price_cents: Optional[int] = None
-    version: Optional[int] = None
-    whop_plan_id: Optional[str] = None
-
-
-class plan_versions_sum_order_by(BaseModel):
-    '''order by sum() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_var_pop_order_by(BaseModel):
-    '''order by var_pop() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_var_samp_order_by(BaseModel):
-    '''order by var_samp() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plan_versions_variance_order_by(BaseModel):
-    '''order by variance() on columns of table "plan_versions"'''
-
-    max_storage_bytes: Optional[order_by] = None
-    "Total library size cap in bytes. 0 means no quota seeded yet (treat as denied)."
-    monthly_credits: Optional[order_by] = None
-    price_cents: Optional[order_by] = None
-    version: Optional[order_by] = None
-
-
-class plans_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "plans". All fields are combined with a logical 'AND'."""
-
-    and_: Optional[list["plans_bool_exp"]] = Field(alias="_and", default=None)
-    not_: Optional["plans_bool_exp"] = Field(alias="_not", default=None)
-    or_: Optional[list["plans_bool_exp"]] = Field(alias="_or", default=None)
-    description: Optional["String_comparison_exp"] = None
-    features: Optional["jsonb_comparison_exp"] = None
-    id: Optional["uuid_comparison_exp"] = None
-    name: Optional["String_comparison_exp"] = None
-    slug: Optional["String_comparison_exp"] = None
-    sort_order: Optional["Int_comparison_exp"] = None
-    translations: Optional["plan_translations_bool_exp"] = None
-    versions: Optional["plan_versions_bool_exp"] = None
-
-
-class plans_order_by(BaseModel):
-    """Ordering options when selecting data from "plans"."""
-
-    description: Optional[order_by] = None
-    features: Optional[order_by] = None
-    id: Optional[order_by] = None
-    name: Optional[order_by] = None
-    slug: Optional[order_by] = None
-    sort_order: Optional[order_by] = None
-    translations_aggregate: Optional["plan_translations_aggregate_order_by"] = None
-    versions_aggregate: Optional["plan_versions_aggregate_order_by"] = None
-
-
-class plans_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "plans"'''
-
-    initial_value: "plans_stream_cursor_value_input"
-    "Stream column input with initial value"
-    ordering: Optional[cursor_ordering] = None
-    "cursor ordering"
-
-
-class plans_stream_cursor_value_input(BaseModel):
-    """Initial value of the column from where the streaming should start"""
-
-    description: Optional[str] = None
-    features: Optional[Any] = None
-    id: Optional[Any] = None
-    name: Optional[str] = None
-    slug: Optional[str] = None
-    sort_order: Optional[int] = None
+    size_bytes: Optional[Any] = None
+    "What the project's folder holds; it counts toward the owner's storage."
+    updated_at: Optional[Any] = None
 
 
 class providers_bool_exp(BaseModel):
@@ -2653,15 +3202,23 @@ class providers_bool_exp(BaseModel):
     and_: Optional[list["providers_bool_exp"]] = Field(alias="_and", default=None)
     not_: Optional["providers_bool_exp"] = Field(alias="_not", default=None)
     or_: Optional[list["providers_bool_exp"]] = Field(alias="_or", default=None)
+    acceptable_use_url: Optional["String_comparison_exp"] = None
     label: Optional["String_comparison_exp"] = None
+    privacy_url: Optional["String_comparison_exp"] = None
     slug: Optional["String_comparison_exp"] = None
+    terms_url: Optional["String_comparison_exp"] = None
+    terms_verified_at: Optional["date_comparison_exp"] = None
 
 
 class providers_order_by(BaseModel):
     """Ordering options when selecting data from "providers"."""
 
+    acceptable_use_url: Optional[order_by] = None
     label: Optional[order_by] = None
+    privacy_url: Optional[order_by] = None
     slug: Optional[order_by] = None
+    terms_url: Optional[order_by] = None
+    terms_verified_at: Optional[order_by] = None
 
 
 class providers_stream_cursor_input(BaseModel):
@@ -2676,14 +3233,485 @@ class providers_stream_cursor_input(BaseModel):
 class providers_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
+    acceptable_use_url: Optional[str] = None
     label: Optional[str] = None
+    privacy_url: Optional[str] = None
     slug: Optional[str] = None
+    terms_url: Optional[str] = None
+    terms_verified_at: Optional[Any] = None
 
 
 class resolve_payment_providers_args(BaseModel):
     p_country: Optional[str] = None
     p_locale: Optional[str] = None
     p_platform: Optional[str] = None
+
+
+class share_media_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "share_media"'''
+
+    avg: Optional["share_media_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["share_media_max_order_by"] = None
+    min: Optional["share_media_min_order_by"] = None
+    stddev: Optional["share_media_stddev_order_by"] = None
+    stddev_pop: Optional["share_media_stddev_pop_order_by"] = None
+    stddev_samp: Optional["share_media_stddev_samp_order_by"] = None
+    sum: Optional["share_media_sum_order_by"] = None
+    var_pop: Optional["share_media_var_pop_order_by"] = None
+    var_samp: Optional["share_media_var_samp_order_by"] = None
+    variance: Optional["share_media_variance_order_by"] = None
+
+
+class share_media_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "share_media". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["share_media_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["share_media_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["share_media_bool_exp"]] = Field(alias="_or", default=None)
+    duration_sec: Optional["numeric_comparison_exp"] = None
+    height: Optional["Int_comparison_exp"] = None
+    kind: Optional["String_comparison_exp"] = None
+    position: Optional["Int_comparison_exp"] = None
+    poster_url: Optional["String_comparison_exp"] = None
+    role: Optional["String_comparison_exp"] = None
+    share: Optional["shares_bool_exp"] = None
+    share_id: Optional["uuid_comparison_exp"] = None
+    url: Optional["String_comparison_exp"] = None
+    width: Optional["Int_comparison_exp"] = None
+
+
+class share_media_max_order_by(BaseModel):
+    '''order by max() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    kind: Optional[order_by] = None
+    position: Optional[order_by] = None
+    poster_url: Optional[order_by] = None
+    role: Optional[order_by] = None
+    share_id: Optional[order_by] = None
+    url: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_min_order_by(BaseModel):
+    '''order by min() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    kind: Optional[order_by] = None
+    position: Optional[order_by] = None
+    poster_url: Optional[order_by] = None
+    role: Optional[order_by] = None
+    share_id: Optional[order_by] = None
+    url: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_order_by(BaseModel):
+    """Ordering options when selecting data from "share_media"."""
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    kind: Optional[order_by] = None
+    position: Optional[order_by] = None
+    poster_url: Optional[order_by] = None
+    role: Optional[order_by] = None
+    share: Optional["shares_order_by"] = None
+    share_id: Optional[order_by] = None
+    url: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "share_media"'''
+
+    initial_value: "share_media_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class share_media_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    duration_sec: Optional[Any] = None
+    height: Optional[int] = None
+    kind: Optional[str] = None
+    position: Optional[int] = None
+    poster_url: Optional[str] = None
+    role: Optional[str] = None
+    share_id: Optional[Any] = None
+    url: Optional[str] = None
+    width: Optional[int] = None
+
+
+class share_media_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_media_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "share_media"'''
+
+    duration_sec: Optional[order_by] = None
+    height: Optional[order_by] = None
+    position: Optional[order_by] = None
+    width: Optional[order_by] = None
+
+
+class share_translations_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "share_translations"'''
+
+    count: Optional[order_by] = None
+    max: Optional["share_translations_max_order_by"] = None
+    min: Optional["share_translations_min_order_by"] = None
+
+
+class share_translations_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "share_translations". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["share_translations_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["share_translations_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["share_translations_bool_exp"]] = Field(
+        alias="_or", default=None
+    )
+    caption: Optional["String_comparison_exp"] = None
+    locale: Optional["String_comparison_exp"] = None
+    share: Optional["shares_bool_exp"] = None
+    share_id: Optional["uuid_comparison_exp"] = None
+    title: Optional["String_comparison_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+
+
+class share_translations_max_order_by(BaseModel):
+    '''order by max() on columns of table "share_translations"'''
+
+    caption: Optional[order_by] = None
+    locale: Optional[order_by] = None
+    share_id: Optional[order_by] = None
+    title: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
+class share_translations_min_order_by(BaseModel):
+    '''order by min() on columns of table "share_translations"'''
+
+    caption: Optional[order_by] = None
+    locale: Optional[order_by] = None
+    share_id: Optional[order_by] = None
+    title: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
+class share_translations_order_by(BaseModel):
+    """Ordering options when selecting data from "share_translations"."""
+
+    caption: Optional[order_by] = None
+    locale: Optional[order_by] = None
+    share: Optional["shares_order_by"] = None
+    share_id: Optional[order_by] = None
+    title: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
+class share_translations_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "share_translations"'''
+
+    initial_value: "share_translations_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class share_translations_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    caption: Optional[str] = None
+    locale: Optional[str] = None
+    share_id: Optional[Any] = None
+    title: Optional[str] = None
+    updated_at: Optional[Any] = None
+
+
+class shares_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "shares"'''
+
+    avg: Optional["shares_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["shares_max_order_by"] = None
+    min: Optional["shares_min_order_by"] = None
+    stddev: Optional["shares_stddev_order_by"] = None
+    stddev_pop: Optional["shares_stddev_pop_order_by"] = None
+    stddev_samp: Optional["shares_stddev_samp_order_by"] = None
+    sum: Optional["shares_sum_order_by"] = None
+    var_pop: Optional["shares_var_pop_order_by"] = None
+    var_samp: Optional["shares_var_samp_order_by"] = None
+    variance: Optional["shares_variance_order_by"] = None
+
+
+class shares_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "shares". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["shares_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["shares_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["shares_bool_exp"]] = Field(alias="_or", default=None)
+    caption: Optional["String_comparison_exp"] = None
+    ceiling_mc: Optional["Int_comparison_exp"] = None
+    content: Optional["String_comparison_exp"] = None
+    content_kind: Optional["String_comparison_exp"] = None
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    credits_mc: Optional["Int_comparison_exp"] = None
+    featured_rank: Optional["Int_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    inputs: Optional["jsonb_comparison_exp"] = None
+    is_official: Optional["Boolean_comparison_exp"] = None
+    locale: Optional["String_comparison_exp"] = None
+    media: Optional["share_media_bool_exp"] = None
+    model: Optional["models_bool_exp"] = None
+    model_slug: Optional["String_comparison_exp"] = None
+    pipeline: Optional["pipelines_bool_exp"] = None
+    pipeline_id: Optional["uuid_comparison_exp"] = None
+    published_at: Optional["timestamptz_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
+    status: Optional["String_comparison_exp"] = None
+    title: Optional["String_comparison_exp"] = None
+    translations: Optional["share_translations_bool_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
+    visibility: Optional["String_comparison_exp"] = None
+    watermark: Optional["Boolean_comparison_exp"] = None
+
+
+class shares_max_order_by(BaseModel):
+    '''order by max() on columns of table "shares"'''
+
+    caption: Optional[order_by] = None
+    ceiling_mc: Optional[order_by] = None
+    content: Optional[order_by] = None
+    content_kind: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+    id: Optional[order_by] = None
+    locale: Optional[order_by] = None
+    model_slug: Optional[order_by] = None
+    pipeline_id: Optional[order_by] = None
+    published_at: Optional[order_by] = None
+    slug: Optional[order_by] = None
+    status: Optional[order_by] = None
+    title: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+    visibility: Optional[order_by] = None
+
+
+class shares_min_order_by(BaseModel):
+    '''order by min() on columns of table "shares"'''
+
+    caption: Optional[order_by] = None
+    ceiling_mc: Optional[order_by] = None
+    content: Optional[order_by] = None
+    content_kind: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+    id: Optional[order_by] = None
+    locale: Optional[order_by] = None
+    model_slug: Optional[order_by] = None
+    pipeline_id: Optional[order_by] = None
+    published_at: Optional[order_by] = None
+    slug: Optional[order_by] = None
+    status: Optional[order_by] = None
+    title: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+    visibility: Optional[order_by] = None
+
+
+class shares_order_by(BaseModel):
+    """Ordering options when selecting data from "shares"."""
+
+    caption: Optional[order_by] = None
+    ceiling_mc: Optional[order_by] = None
+    content: Optional[order_by] = None
+    content_kind: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+    id: Optional[order_by] = None
+    inputs: Optional[order_by] = None
+    is_official: Optional[order_by] = None
+    locale: Optional[order_by] = None
+    media_aggregate: Optional["share_media_aggregate_order_by"] = None
+    model: Optional["models_order_by"] = None
+    model_slug: Optional[order_by] = None
+    pipeline: Optional["pipelines_order_by"] = None
+    pipeline_id: Optional[order_by] = None
+    published_at: Optional[order_by] = None
+    slug: Optional[order_by] = None
+    status: Optional[order_by] = None
+    title: Optional[order_by] = None
+    translations_aggregate: Optional["share_translations_aggregate_order_by"] = None
+    updated_at: Optional[order_by] = None
+    visibility: Optional[order_by] = None
+    watermark: Optional[order_by] = None
+
+
+class shares_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "shares"'''
+
+    initial_value: "shares_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class shares_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    caption: Optional[str] = None
+    ceiling_mc: Optional[int] = None
+    content: Optional[str] = None
+    content_kind: Optional[str] = None
+    created_at: Optional[Any] = None
+    credits_mc: Optional[int] = None
+    featured_rank: Optional[int] = None
+    id: Optional[Any] = None
+    inputs: Optional[Any] = None
+    is_official: Optional[bool] = None
+    locale: Optional[str] = None
+    model_slug: Optional[str] = None
+    pipeline_id: Optional[Any] = None
+    published_at: Optional[Any] = None
+    slug: Optional[str] = None
+    status: Optional[str] = None
+    title: Optional[str] = None
+    updated_at: Optional[Any] = None
+    visibility: Optional[str] = None
+    watermark: Optional[bool] = None
+
+
+class shares_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
+
+
+class shares_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "shares"'''
+
+    ceiling_mc: Optional[order_by] = None
+    credits_mc: Optional[order_by] = None
+    featured_rank: Optional[order_by] = None
 
 
 class smallint_comparison_exp(BaseModel):
@@ -2700,154 +3728,242 @@ class smallint_comparison_exp(BaseModel):
     nin: Optional[list[Any]] = Field(alias="_nin", default=None)
 
 
-class subscription_plan_changes_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "subscription_plan_changes". All fields are combined with a logical 'AND'."""
+class storage_tiers_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "storage_tiers". All fields are combined with a logical 'AND'."""
 
-    and_: Optional[list["subscription_plan_changes_bool_exp"]] = Field(
-        alias="_and", default=None
-    )
-    not_: Optional["subscription_plan_changes_bool_exp"] = Field(
-        alias="_not", default=None
-    )
-    or_: Optional[list["subscription_plan_changes_bool_exp"]] = Field(
-        alias="_or", default=None
-    )
-    charge_cents: Optional["Int_comparison_exp"] = None
-    created_at: Optional["timestamptz_comparison_exp"] = None
-    effective_at: Optional["timestamptz_comparison_exp"] = None
-    from_plan_version: Optional["plan_versions_bool_exp"] = None
-    grant_mc: Optional["bigint_comparison_exp"] = None
-    id: Optional["uuid_comparison_exp"] = None
-    kind: Optional["String_comparison_exp"] = None
-    status: Optional["String_comparison_exp"] = None
-    to_plan_version: Optional["plan_versions_bool_exp"] = None
+    and_: Optional[list["storage_tiers_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["storage_tiers_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["storage_tiers_bool_exp"]] = Field(alias="_or", default=None)
+    max_storage_bytes: Optional["bigint_comparison_exp"] = None
+    max_upload_bytes: Optional["jsonb_comparison_exp"] = None
+    min_purchased_mc: Optional["bigint_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
 
 
-class subscription_plan_changes_order_by(BaseModel):
-    """Ordering options when selecting data from "subscription_plan_changes"."""
+class storage_tiers_order_by(BaseModel):
+    """Ordering options when selecting data from "storage_tiers"."""
 
-    charge_cents: Optional[order_by] = None
-    created_at: Optional[order_by] = None
-    effective_at: Optional[order_by] = None
-    from_plan_version: Optional["plan_versions_order_by"] = None
-    grant_mc: Optional[order_by] = None
-    id: Optional[order_by] = None
-    kind: Optional[order_by] = None
-    status: Optional[order_by] = None
-    to_plan_version: Optional["plan_versions_order_by"] = None
+    max_storage_bytes: Optional[order_by] = None
+    max_upload_bytes: Optional[order_by] = None
+    min_purchased_mc: Optional[order_by] = None
+    slug: Optional[order_by] = None
 
 
-class subscription_plan_changes_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "subscription_plan_changes"'''
+class storage_tiers_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "storage_tiers"'''
 
-    initial_value: "subscription_plan_changes_stream_cursor_value_input"
+    initial_value: "storage_tiers_stream_cursor_value_input"
     "Stream column input with initial value"
     ordering: Optional[cursor_ordering] = None
     "cursor ordering"
 
 
-class subscription_plan_changes_stream_cursor_value_input(BaseModel):
+class storage_tiers_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
-    charge_cents: Optional[int] = None
-    created_at: Optional[Any] = None
-    effective_at: Optional[Any] = None
-    grant_mc: Optional[Any] = None
-    id: Optional[Any] = None
-    kind: Optional[str] = None
-    status: Optional[str] = None
+    max_storage_bytes: Optional[Any] = None
+    "Library storage the step allows, in bytes."
+    max_upload_bytes: Optional[Any] = None
+    "Largest single file allowed for each asset type, in bytes, keyed by type."
+    min_purchased_mc: Optional[Any] = None
+    "Credits bought in the last 12 months, in millicredits, from which the step holds."
+    slug: Optional[str] = None
 
 
-class subscriptions_aggregate_order_by(BaseModel):
-    '''order by aggregate values of table "subscriptions"'''
+class style_kits_append_input(BaseModel):
+    """append existing jsonb value of filtered columns with new jsonb value"""
 
-    count: Optional[order_by] = None
-    max: Optional["subscriptions_max_order_by"] = None
-    min: Optional["subscriptions_min_order_by"] = None
+    reference_asset_ids: Optional[Any] = None
+    tags: Optional[Any] = None
 
 
-class subscriptions_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "subscriptions". All fields are combined with a logical 'AND'."""
+class style_kits_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "style_kits". All fields are combined with a logical 'AND'."""
 
-    and_: Optional[list["subscriptions_bool_exp"]] = Field(alias="_and", default=None)
-    not_: Optional["subscriptions_bool_exp"] = Field(alias="_not", default=None)
-    or_: Optional[list["subscriptions_bool_exp"]] = Field(alias="_or", default=None)
-    cancel_at_period_end: Optional["Boolean_comparison_exp"] = None
+    and_: Optional[list["style_kits_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["style_kits_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["style_kits_bool_exp"]] = Field(alias="_or", default=None)
+    before_poster_url: Optional["String_comparison_exp"] = None
+    before_video_url: Optional["String_comparison_exp"] = None
+    category: Optional["String_comparison_exp"] = None
     created_at: Optional["timestamptz_comparison_exp"] = None
+    example_slug: Optional["String_comparison_exp"] = None
+    featured: Optional["Boolean_comparison_exp"] = None
+    i_18_n: Optional["jsonb_comparison_exp"] = Field(alias="i18n", default=None)
     id: Optional["uuid_comparison_exp"] = None
-    metadata: Optional["jsonb_comparison_exp"] = None
-    period_end: Optional["timestamptz_comparison_exp"] = None
-    period_start: Optional["timestamptz_comparison_exp"] = None
-    plan: Optional["plans_bool_exp"] = None
-    plan_id: Optional["uuid_comparison_exp"] = None
-    plan_version: Optional["plan_versions_bool_exp"] = None
-    plan_version_id: Optional["uuid_comparison_exp"] = None
-    status: Optional["String_comparison_exp"] = None
-    user: Optional["users_bool_exp"] = None
+    input_mode: Optional["String_comparison_exp"] = None
+    is_builtin: Optional["Boolean_comparison_exp"] = None
+    name: Optional["String_comparison_exp"] = None
+    preview_poster_url: Optional["String_comparison_exp"] = None
+    preview_video_url: Optional["String_comparison_exp"] = None
+    prompt_hint: Optional["String_comparison_exp"] = None
+    reference_asset_ids: Optional["jsonb_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
+    sort_order: Optional["Int_comparison_exp"] = None
+    source_project_id: Optional["uuid_comparison_exp"] = None
+    style_markdown: Optional["String_comparison_exp"] = None
+    summary: Optional["String_comparison_exp"] = None
+    tags: Optional["jsonb_comparison_exp"] = None
+    updated_at: Optional["timestamptz_comparison_exp"] = None
 
 
-class subscriptions_max_order_by(BaseModel):
-    '''order by max() on columns of table "subscriptions"'''
+class style_kits_delete_at_path_input(BaseModel):
+    """delete the field or element with specified path (for JSON arrays, negative integers count from the end)"""
 
+    reference_asset_ids: Optional[list[str]] = None
+    tags: Optional[list[str]] = None
+
+
+class style_kits_delete_elem_input(BaseModel):
+    """delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array"""
+
+    reference_asset_ids: Optional[int] = None
+    tags: Optional[int] = None
+
+
+class style_kits_delete_key_input(BaseModel):
+    """delete key/value pair or string element. key/value pairs are matched based on their key value"""
+
+    reference_asset_ids: Optional[str] = None
+    tags: Optional[str] = None
+
+
+class style_kits_insert_input(BaseModel):
+    '''input type for inserting data into table "style_kits"'''
+
+    category: Optional[str] = None
+    input_mode: Optional[str] = None
+    name: Optional[str] = None
+    prompt_hint: Optional[str] = None
+    reference_asset_ids: Optional[Any] = None
+    source_project_id: Optional[Any] = None
+    style_markdown: Optional[str] = None
+    summary: Optional[str] = None
+    tags: Optional[Any] = None
+
+
+class style_kits_on_conflict(BaseModel):
+    '''on_conflict condition type for table "style_kits"'''
+
+    constraint: style_kits_constraint
+    update_columns: list[style_kits_update_column] = Field(default_factory=lambda: [])
+    where: Optional["style_kits_bool_exp"] = None
+
+
+class style_kits_order_by(BaseModel):
+    """Ordering options when selecting data from "style_kits"."""
+
+    before_poster_url: Optional[order_by] = None
+    before_video_url: Optional[order_by] = None
+    category: Optional[order_by] = None
     created_at: Optional[order_by] = None
+    example_slug: Optional[order_by] = None
+    featured: Optional[order_by] = None
+    i_18_n: Optional[order_by] = Field(alias="i18n", default=None)
     id: Optional[order_by] = None
-    period_end: Optional[order_by] = None
-    period_start: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    plan_version_id: Optional[order_by] = None
-    status: Optional[order_by] = None
+    input_mode: Optional[order_by] = None
+    is_builtin: Optional[order_by] = None
+    name: Optional[order_by] = None
+    preview_poster_url: Optional[order_by] = None
+    preview_video_url: Optional[order_by] = None
+    prompt_hint: Optional[order_by] = None
+    reference_asset_ids: Optional[order_by] = None
+    slug: Optional[order_by] = None
+    sort_order: Optional[order_by] = None
+    source_project_id: Optional[order_by] = None
+    style_markdown: Optional[order_by] = None
+    summary: Optional[order_by] = None
+    tags: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
 
 
-class subscriptions_min_order_by(BaseModel):
-    '''order by min() on columns of table "subscriptions"'''
+class style_kits_pk_columns_input(BaseModel):
+    """primary key columns input for table: style_kits"""
 
-    created_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    period_end: Optional[order_by] = None
-    period_start: Optional[order_by] = None
-    plan_id: Optional[order_by] = None
-    plan_version_id: Optional[order_by] = None
-    status: Optional[order_by] = None
+    id: Any
 
 
-class subscriptions_order_by(BaseModel):
-    """Ordering options when selecting data from "subscriptions"."""
+class style_kits_prepend_input(BaseModel):
+    """prepend existing jsonb value of filtered columns with new jsonb value"""
 
-    cancel_at_period_end: Optional[order_by] = None
-    created_at: Optional[order_by] = None
-    id: Optional[order_by] = None
-    metadata: Optional[order_by] = None
-    period_end: Optional[order_by] = None
-    period_start: Optional[order_by] = None
-    plan: Optional["plans_order_by"] = None
-    plan_id: Optional[order_by] = None
-    plan_version: Optional["plan_versions_order_by"] = None
-    plan_version_id: Optional[order_by] = None
-    status: Optional[order_by] = None
-    user: Optional["users_order_by"] = None
+    reference_asset_ids: Optional[Any] = None
+    tags: Optional[Any] = None
 
 
-class subscriptions_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "subscriptions"'''
+class style_kits_set_input(BaseModel):
+    '''input type for updating data in table "style_kits"'''
 
-    initial_value: "subscriptions_stream_cursor_value_input"
+    category: Optional[str] = None
+    input_mode: Optional[str] = None
+    name: Optional[str] = None
+    prompt_hint: Optional[str] = None
+    reference_asset_ids: Optional[Any] = None
+    source_project_id: Optional[Any] = None
+    style_markdown: Optional[str] = None
+    summary: Optional[str] = None
+    tags: Optional[Any] = None
+    updated_at: Optional[Any] = None
+
+
+class style_kits_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "style_kits"'''
+
+    initial_value: "style_kits_stream_cursor_value_input"
     "Stream column input with initial value"
     ordering: Optional[cursor_ordering] = None
     "cursor ordering"
 
 
-class subscriptions_stream_cursor_value_input(BaseModel):
+class style_kits_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
-    cancel_at_period_end: Optional[bool] = None
+    before_poster_url: Optional[str] = None
+    before_video_url: Optional[str] = None
+    category: Optional[str] = None
     created_at: Optional[Any] = None
+    example_slug: Optional[str] = None
+    featured: Optional[bool] = None
+    i_18_n: Optional[Any] = Field(alias="i18n", default=None)
     id: Optional[Any] = None
-    metadata: Optional[Any] = None
-    period_end: Optional[Any] = None
-    period_start: Optional[Any] = None
-    plan_id: Optional[Any] = None
-    plan_version_id: Optional[Any] = None
-    status: Optional[str] = None
+    input_mode: Optional[str] = None
+    is_builtin: Optional[bool] = None
+    name: Optional[str] = None
+    preview_poster_url: Optional[str] = None
+    preview_video_url: Optional[str] = None
+    prompt_hint: Optional[str] = None
+    reference_asset_ids: Optional[Any] = None
+    slug: Optional[str] = None
+    sort_order: Optional[int] = None
+    source_project_id: Optional[Any] = None
+    style_markdown: Optional[str] = None
+    summary: Optional[str] = None
+    tags: Optional[Any] = None
+    updated_at: Optional[Any] = None
+
+
+class style_kits_updates(BaseModel):
+    append: Optional["style_kits_append_input"] = Field(alias="_append", default=None)
+    "append existing jsonb value of filtered columns with new jsonb value"
+    delete_at_path: Optional["style_kits_delete_at_path_input"] = Field(
+        alias="_delete_at_path", default=None
+    )
+    "delete the field or element with specified path (for JSON arrays, negative integers count from the end)"
+    delete_elem: Optional["style_kits_delete_elem_input"] = Field(
+        alias="_delete_elem", default=None
+    )
+    "delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array"
+    delete_key: Optional["style_kits_delete_key_input"] = Field(
+        alias="_delete_key", default=None
+    )
+    "delete key/value pair or string element. key/value pairs are matched based on their key value"
+    prepend: Optional["style_kits_prepend_input"] = Field(
+        alias="_prepend", default=None
+    )
+    "prepend existing jsonb value of filtered columns with new jsonb value"
+    set_: Optional["style_kits_set_input"] = Field(alias="_set", default=None)
+    "sets the columns of the filtered rows to the given values"
+    where: "style_kits_bool_exp"
+    "filter the rows which have to be updated"
 
 
 class timestamptz_comparison_exp(BaseModel):
@@ -2862,6 +3978,250 @@ class timestamptz_comparison_exp(BaseModel):
     lte: Optional[Any] = Field(alias="_lte", default=None)
     neq: Optional[Any] = Field(alias="_neq", default=None)
     nin: Optional[list[Any]] = Field(alias="_nin", default=None)
+
+
+class turns_aggregate_bool_exp(BaseModel):
+    count: Optional["turns_aggregate_bool_exp_count"] = None
+
+
+class turns_aggregate_bool_exp_count(BaseModel):
+    arguments: Optional[list[turns_select_column]] = None
+    distinct: Optional[bool] = None
+    filter_: Optional["turns_bool_exp"] = Field(alias="filter", default=None)
+    predicate: "Int_comparison_exp"
+
+
+class turns_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "turns"'''
+
+    avg: Optional["turns_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["turns_max_order_by"] = None
+    min: Optional["turns_min_order_by"] = None
+    stddev: Optional["turns_stddev_order_by"] = None
+    stddev_pop: Optional["turns_stddev_pop_order_by"] = None
+    stddev_samp: Optional["turns_stddev_samp_order_by"] = None
+    sum: Optional["turns_sum_order_by"] = None
+    var_pop: Optional["turns_var_pop_order_by"] = None
+    var_samp: Optional["turns_var_samp_order_by"] = None
+    variance: Optional["turns_variance_order_by"] = None
+
+
+class turns_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "turns". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["turns_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["turns_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["turns_bool_exp"]] = Field(alias="_or", default=None)
+    cache_read_tokens: Optional["Int_comparison_exp"] = None
+    cache_write_tokens: Optional["Int_comparison_exp"] = None
+    charged_mc: Optional["bigint_comparison_exp"] = None
+    conversation: Optional["conversations_bool_exp"] = None
+    conversation_id: Optional["uuid_comparison_exp"] = None
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    error: Optional["String_comparison_exp"] = None
+    finished_at: Optional["timestamptz_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    input_tokens: Optional["Int_comparison_exp"] = None
+    model_slug: Optional["String_comparison_exp"] = None
+    output_tokens: Optional["Int_comparison_exp"] = None
+    reserved_mc: Optional["bigint_comparison_exp"] = None
+    schedule_id: Optional["uuid_comparison_exp"] = None
+    scheduled_for: Optional["timestamptz_comparison_exp"] = None
+    started_at: Optional["timestamptz_comparison_exp"] = None
+    status: Optional["String_comparison_exp"] = None
+    stop_reason: Optional["String_comparison_exp"] = None
+    trigger: Optional["String_comparison_exp"] = None
+
+
+class turns_max_order_by(BaseModel):
+    '''order by max() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    error: Optional[order_by] = None
+    finished_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    model_slug: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+    schedule_id: Optional[order_by] = None
+    scheduled_for: Optional[order_by] = None
+    started_at: Optional[order_by] = None
+    status: Optional[order_by] = None
+    stop_reason: Optional[order_by] = None
+    trigger: Optional[order_by] = None
+
+
+class turns_min_order_by(BaseModel):
+    '''order by min() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    error: Optional[order_by] = None
+    finished_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    model_slug: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+    schedule_id: Optional[order_by] = None
+    scheduled_for: Optional[order_by] = None
+    started_at: Optional[order_by] = None
+    status: Optional[order_by] = None
+    stop_reason: Optional[order_by] = None
+    trigger: Optional[order_by] = None
+
+
+class turns_order_by(BaseModel):
+    """Ordering options when selecting data from "turns"."""
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    conversation: Optional["conversations_order_by"] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    error: Optional[order_by] = None
+    finished_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    model_slug: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+    schedule_id: Optional[order_by] = None
+    scheduled_for: Optional[order_by] = None
+    started_at: Optional[order_by] = None
+    status: Optional[order_by] = None
+    stop_reason: Optional[order_by] = None
+    trigger: Optional[order_by] = None
+
+
+class turns_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "turns"'''
+
+    initial_value: "turns_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class turns_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    cache_read_tokens: Optional[int] = None
+    cache_write_tokens: Optional[int] = None
+    charged_mc: Optional[Any] = None
+    conversation_id: Optional[Any] = None
+    created_at: Optional[Any] = None
+    error: Optional[str] = None
+    finished_at: Optional[Any] = None
+    id: Optional[Any] = None
+    input_tokens: Optional[int] = None
+    model_slug: Optional[str] = None
+    output_tokens: Optional[int] = None
+    reserved_mc: Optional[Any] = None
+    schedule_id: Optional[Any] = None
+    scheduled_for: Optional[Any] = None
+    started_at: Optional[Any] = None
+    status: Optional[str] = None
+    stop_reason: Optional[str] = None
+    trigger: Optional[str] = None
+
+
+class turns_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
+
+
+class turns_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "turns"'''
+
+    cache_read_tokens: Optional[order_by] = None
+    cache_write_tokens: Optional[order_by] = None
+    charged_mc: Optional[order_by] = None
+    input_tokens: Optional[order_by] = None
+    output_tokens: Optional[order_by] = None
+    reserved_mc: Optional[order_by] = None
 
 
 class user_credit_balance_breakdown_bool_exp(BaseModel):
@@ -2879,7 +4239,6 @@ class user_credit_balance_breakdown_bool_exp(BaseModel):
     expiring_mc: Optional["bigint_comparison_exp"] = None
     next_expiry_at: Optional["timestamptz_comparison_exp"] = None
     retry_mc: Optional["bigint_comparison_exp"] = None
-    subscription_mc: Optional["bigint_comparison_exp"] = None
     user_id: Optional["uuid_comparison_exp"] = None
 
 
@@ -2889,7 +4248,6 @@ class user_credit_balance_breakdown_order_by(BaseModel):
     expiring_mc: Optional[order_by] = None
     next_expiry_at: Optional[order_by] = None
     retry_mc: Optional[order_by] = None
-    subscription_mc: Optional[order_by] = None
     user_id: Optional[order_by] = None
 
 
@@ -2906,54 +4264,81 @@ class user_credit_balance_breakdown_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
     expiring_mc: Optional[Any] = None
+    "Credits on the balance that expire, in millicredits."
     next_expiry_at: Optional[Any] = None
+    "When the first of the expiring credits expires. Null when nothing expires."
     retry_mc: Optional[Any] = None
-    subscription_mc: Optional[Any] = None
+    "Credits given back to retry a failed run, not yet spent, in millicredits."
     user_id: Optional[Any] = None
 
 
-class user_subscription_credits_bool_exp(BaseModel):
-    """Boolean expression to filter rows from the table "user_subscription_credits". All fields are combined with a logical 'AND'."""
+class user_storage_quotas_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "user_storage_quotas". All fields are combined with a logical 'AND'."""
 
-    and_: Optional[list["user_subscription_credits_bool_exp"]] = Field(
+    and_: Optional[list["user_storage_quotas_bool_exp"]] = Field(
         alias="_and", default=None
     )
-    not_: Optional["user_subscription_credits_bool_exp"] = Field(
-        alias="_not", default=None
-    )
-    or_: Optional[list["user_subscription_credits_bool_exp"]] = Field(
+    not_: Optional["user_storage_quotas_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["user_storage_quotas_bool_exp"]] = Field(
         alias="_or", default=None
     )
-    expires_at: Optional["timestamptz_comparison_exp"] = None
-    remaining_mc: Optional["bigint_comparison_exp"] = None
-    updated_at: Optional["timestamptz_comparison_exp"] = None
+    extra_storage_bytes: Optional["bigint_comparison_exp"] = None
+    max_storage_bytes: Optional["bigint_comparison_exp"] = None
+    max_upload_bytes: Optional["jsonb_comparison_exp"] = None
+    next_tier_purchased_mc: Optional["bigint_comparison_exp"] = None
+    next_tier_storage_bytes: Optional["bigint_comparison_exp"] = None
+    purchased_mc: Optional["bigint_comparison_exp"] = None
+    tier_slug: Optional["String_comparison_exp"] = None
+    tier_storage_bytes: Optional["bigint_comparison_exp"] = None
+    tier_until: Optional["timestamptz_comparison_exp"] = None
     user_id: Optional["uuid_comparison_exp"] = None
 
 
-class user_subscription_credits_order_by(BaseModel):
-    """Ordering options when selecting data from "user_subscription_credits"."""
+class user_storage_quotas_order_by(BaseModel):
+    """Ordering options when selecting data from "user_storage_quotas"."""
 
-    expires_at: Optional[order_by] = None
-    remaining_mc: Optional[order_by] = None
-    updated_at: Optional[order_by] = None
+    extra_storage_bytes: Optional[order_by] = None
+    max_storage_bytes: Optional[order_by] = None
+    max_upload_bytes: Optional[order_by] = None
+    next_tier_purchased_mc: Optional[order_by] = None
+    next_tier_storage_bytes: Optional[order_by] = None
+    purchased_mc: Optional[order_by] = None
+    tier_slug: Optional[order_by] = None
+    tier_storage_bytes: Optional[order_by] = None
+    tier_until: Optional[order_by] = None
     user_id: Optional[order_by] = None
 
 
-class user_subscription_credits_stream_cursor_input(BaseModel):
-    '''Streaming cursor of the table "user_subscription_credits"'''
+class user_storage_quotas_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "user_storage_quotas"'''
 
-    initial_value: "user_subscription_credits_stream_cursor_value_input"
+    initial_value: "user_storage_quotas_stream_cursor_value_input"
     "Stream column input with initial value"
     ordering: Optional[cursor_ordering] = None
     "cursor ordering"
 
 
-class user_subscription_credits_stream_cursor_value_input(BaseModel):
+class user_storage_quotas_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
-    expires_at: Optional[Any] = None
-    remaining_mc: Optional[Any] = None
-    updated_at: Optional[Any] = None
+    extra_storage_bytes: Optional[Any] = None
+    "Extra library storage added to this account, in bytes. It stays whatever the step."
+    max_storage_bytes: Optional[Any] = None
+    "Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes."
+    max_upload_bytes: Optional[Any] = None
+    "Largest single file allowed for each asset type, in bytes, keyed by type."
+    next_tier_purchased_mc: Optional[Any] = None
+    "Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step."
+    next_tier_storage_bytes: Optional[Any] = None
+    "Library storage of the next step, in bytes. Null on the largest step."
+    purchased_mc: Optional[Any] = None
+    "Credits bought in the last 12 months, in millicredits. Free credits do not count."
+    tier_slug: Optional[str] = None
+    "Step of library storage the limits come from."
+    tier_storage_bytes: Optional[Any] = None
+    "Library storage of the step, in bytes."
+    tier_until: Optional[Any] = None
+    "When the step ends if nothing more is bought. Null on the step everyone has."
     user_id: Optional[Any] = None
 
 
@@ -2972,6 +4357,24 @@ class users_order_by(BaseModel):
     updated_at: Optional[order_by] = None
 
 
+class uuid_array_comparison_exp(BaseModel):
+    """Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'."""
+
+    contained_in: Optional[list[Any]] = Field(alias="_contained_in", default=None)
+    "is the array contained in the given array value"
+    contains: Optional[list[Any]] = Field(alias="_contains", default=None)
+    "does the array contain the given value"
+    eq: Optional[list[Any]] = Field(alias="_eq", default=None)
+    gt: Optional[list[Any]] = Field(alias="_gt", default=None)
+    gte: Optional[list[Any]] = Field(alias="_gte", default=None)
+    in_: Optional[list[list[Any]]] = Field(alias="_in", default=None)
+    is_null: Optional[bool] = Field(alias="_is_null", default=None)
+    lt: Optional[list[Any]] = Field(alias="_lt", default=None)
+    lte: Optional[list[Any]] = Field(alias="_lte", default=None)
+    neq: Optional[list[Any]] = Field(alias="_neq", default=None)
+    nin: Optional[list[list[Any]]] = Field(alias="_nin", default=None)
+
+
 class uuid_comparison_exp(BaseModel):
     """Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'."""
 
@@ -2986,11 +4389,47 @@ class uuid_comparison_exp(BaseModel):
     nin: Optional[list[Any]] = Field(alias="_nin", default=None)
 
 
+class welcome_grants_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "welcome_grants". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["welcome_grants_bool_exp"]] = Field(alias="_and", default=None)
+    not_: Optional["welcome_grants_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["welcome_grants_bool_exp"]] = Field(alias="_or", default=None)
+    credits_mc: Optional["bigint_comparison_exp"] = None
+    slug: Optional["String_comparison_exp"] = None
+
+
+class welcome_grants_order_by(BaseModel):
+    """Ordering options when selecting data from "welcome_grants"."""
+
+    credits_mc: Optional[order_by] = None
+    slug: Optional[order_by] = None
+
+
+class welcome_grants_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "welcome_grants"'''
+
+    initial_value: "welcome_grants_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class welcome_grants_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    credits_mc: Optional[Any] = None
+    "The grant, in millicredits."
+    slug: Optional[str] = None
+
+
 affiliate_codes_aggregate_order_by.model_rebuild()
 affiliate_codes_bool_exp.model_rebuild()
 affiliate_codes_order_by.model_rebuild()
 affiliate_codes_stream_cursor_input.model_rebuild()
 affiliate_codes_updates.model_rebuild()
+affiliate_terms_bool_exp.model_rebuild()
+affiliate_terms_stream_cursor_input.model_rebuild()
 affiliates_bool_exp.model_rebuild()
 affiliates_order_by.model_rebuild()
 affiliates_stream_cursor_input.model_rebuild()
@@ -2998,13 +4437,34 @@ asset_imports_bool_exp.model_rebuild()
 asset_imports_order_by.model_rebuild()
 asset_imports_stream_cursor_input.model_rebuild()
 asset_imports_updates.model_rebuild()
-assets_aggregate_bool_exp.model_rebuild()
-assets_aggregate_bool_exp_count.model_rebuild()
+asset_tag_counts_bool_exp.model_rebuild()
+asset_tag_counts_stream_cursor_input.model_rebuild()
+asset_tags_aggregate_bool_exp.model_rebuild()
+asset_tags_aggregate_bool_exp_count.model_rebuild()
+asset_tags_aggregate_order_by.model_rebuild()
+asset_tags_bool_exp.model_rebuild()
+asset_tags_stream_cursor_input.model_rebuild()
 assets_aggregate_order_by.model_rebuild()
 assets_bool_exp.model_rebuild()
 assets_order_by.model_rebuild()
 assets_stream_cursor_input.model_rebuild()
 assets_updates.model_rebuild()
+assistant_memory_bool_exp.model_rebuild()
+assistant_memory_stream_cursor_input.model_rebuild()
+assistant_schedules_bool_exp.model_rebuild()
+assistant_schedules_order_by.model_rebuild()
+assistant_schedules_stream_cursor_input.model_rebuild()
+assistant_schedules_updates.model_rebuild()
+assistant_settings_bool_exp.model_rebuild()
+assistant_settings_on_conflict.model_rebuild()
+assistant_settings_stream_cursor_input.model_rebuild()
+assistant_settings_updates.model_rebuild()
+content_restrictions_bool_exp.model_rebuild()
+content_restrictions_stream_cursor_input.model_rebuild()
+conversations_bool_exp.model_rebuild()
+conversations_order_by.model_rebuild()
+conversations_stream_cursor_input.model_rebuild()
+conversations_updates.model_rebuild()
 countries_bool_exp.model_rebuild()
 countries_stream_cursor_input.model_rebuild()
 credit_grants_bool_exp.model_rebuild()
@@ -3033,10 +4493,27 @@ locales_bool_exp.model_rebuild()
 locales_stream_cursor_input.model_rebuild()
 localized_product_prices_bool_exp.model_rebuild()
 localized_product_prices_stream_cursor_input.model_rebuild()
+message_chunks_bool_exp.model_rebuild()
+message_chunks_stream_cursor_input.model_rebuild()
+message_ratings_bool_exp.model_rebuild()
+message_ratings_on_conflict.model_rebuild()
+message_ratings_order_by.model_rebuild()
+message_ratings_stream_cursor_input.model_rebuild()
+message_ratings_updates.model_rebuild()
+messages_aggregate_bool_exp.model_rebuild()
+messages_aggregate_bool_exp_count.model_rebuild()
+messages_aggregate_order_by.model_rebuild()
+messages_bool_exp.model_rebuild()
+messages_order_by.model_rebuild()
+messages_stream_cursor_input.model_rebuild()
 model_capabilities_aggregate_order_by.model_rebuild()
 model_capabilities_bool_exp.model_rebuild()
 model_capabilities_order_by.model_rebuild()
 model_capabilities_stream_cursor_input.model_rebuild()
+model_content_restrictions_aggregate_order_by.model_rebuild()
+model_content_restrictions_bool_exp.model_rebuild()
+model_content_restrictions_order_by.model_rebuild()
+model_content_restrictions_stream_cursor_input.model_rebuild()
 model_translations_aggregate_order_by.model_rebuild()
 model_translations_bool_exp.model_rebuild()
 model_translations_order_by.model_rebuild()
@@ -3054,22 +4531,21 @@ payment_providers_stream_cursor_input.model_rebuild()
 personal_access_tokens_bool_exp.model_rebuild()
 personal_access_tokens_order_by.model_rebuild()
 personal_access_tokens_stream_cursor_input.model_rebuild()
-pipeline_examples_aggregate_order_by.model_rebuild()
-pipeline_examples_bool_exp.model_rebuild()
-pipeline_examples_order_by.model_rebuild()
-pipeline_examples_stream_cursor_input.model_rebuild()
-pipeline_examples_translations_aggregate_order_by.model_rebuild()
-pipeline_examples_translations_bool_exp.model_rebuild()
-pipeline_examples_translations_order_by.model_rebuild()
-pipeline_examples_translations_stream_cursor_input.model_rebuild()
 pipeline_models_aggregate_order_by.model_rebuild()
 pipeline_models_bool_exp.model_rebuild()
 pipeline_models_order_by.model_rebuild()
 pipeline_models_stream_cursor_input.model_rebuild()
+pipeline_parameter_aliases_aggregate_order_by.model_rebuild()
+pipeline_parameter_aliases_bool_exp.model_rebuild()
+pipeline_parameter_aliases_order_by.model_rebuild()
+pipeline_parameter_aliases_stream_cursor_input.model_rebuild()
 pipeline_runs_bool_exp.model_rebuild()
 pipeline_runs_order_by.model_rebuild()
 pipeline_runs_stream_cursor_input.model_rebuild()
 pipeline_runs_updates.model_rebuild()
+pipeline_slug_aliases_bool_exp.model_rebuild()
+pipeline_slug_aliases_order_by.model_rebuild()
+pipeline_slug_aliases_stream_cursor_input.model_rebuild()
 pipeline_translations_aggregate_order_by.model_rebuild()
 pipeline_translations_bool_exp.model_rebuild()
 pipeline_translations_order_by.model_rebuild()
@@ -3077,27 +4553,39 @@ pipeline_translations_stream_cursor_input.model_rebuild()
 pipelines_bool_exp.model_rebuild()
 pipelines_order_by.model_rebuild()
 pipelines_stream_cursor_input.model_rebuild()
-plan_translations_aggregate_order_by.model_rebuild()
-plan_translations_bool_exp.model_rebuild()
-plan_translations_stream_cursor_input.model_rebuild()
-plan_versions_aggregate_order_by.model_rebuild()
-plan_versions_bool_exp.model_rebuild()
-plan_versions_order_by.model_rebuild()
-plan_versions_stream_cursor_input.model_rebuild()
-plans_bool_exp.model_rebuild()
-plans_order_by.model_rebuild()
-plans_stream_cursor_input.model_rebuild()
+projects_bool_exp.model_rebuild()
+projects_order_by.model_rebuild()
+projects_stream_cursor_input.model_rebuild()
 providers_bool_exp.model_rebuild()
 providers_stream_cursor_input.model_rebuild()
-subscription_plan_changes_bool_exp.model_rebuild()
-subscription_plan_changes_order_by.model_rebuild()
-subscription_plan_changes_stream_cursor_input.model_rebuild()
-subscriptions_aggregate_order_by.model_rebuild()
-subscriptions_bool_exp.model_rebuild()
-subscriptions_order_by.model_rebuild()
-subscriptions_stream_cursor_input.model_rebuild()
+share_media_aggregate_order_by.model_rebuild()
+share_media_bool_exp.model_rebuild()
+share_media_order_by.model_rebuild()
+share_media_stream_cursor_input.model_rebuild()
+share_translations_aggregate_order_by.model_rebuild()
+share_translations_bool_exp.model_rebuild()
+share_translations_order_by.model_rebuild()
+share_translations_stream_cursor_input.model_rebuild()
+shares_aggregate_order_by.model_rebuild()
+shares_bool_exp.model_rebuild()
+shares_order_by.model_rebuild()
+shares_stream_cursor_input.model_rebuild()
+storage_tiers_bool_exp.model_rebuild()
+storage_tiers_stream_cursor_input.model_rebuild()
+style_kits_bool_exp.model_rebuild()
+style_kits_on_conflict.model_rebuild()
+style_kits_stream_cursor_input.model_rebuild()
+style_kits_updates.model_rebuild()
+turns_aggregate_bool_exp.model_rebuild()
+turns_aggregate_bool_exp_count.model_rebuild()
+turns_aggregate_order_by.model_rebuild()
+turns_bool_exp.model_rebuild()
+turns_order_by.model_rebuild()
+turns_stream_cursor_input.model_rebuild()
 user_credit_balance_breakdown_bool_exp.model_rebuild()
 user_credit_balance_breakdown_stream_cursor_input.model_rebuild()
-user_subscription_credits_bool_exp.model_rebuild()
-user_subscription_credits_stream_cursor_input.model_rebuild()
+user_storage_quotas_bool_exp.model_rebuild()
+user_storage_quotas_stream_cursor_input.model_rebuild()
 users_bool_exp.model_rebuild()
+welcome_grants_bool_exp.model_rebuild()
+welcome_grants_stream_cursor_input.model_rebuild()

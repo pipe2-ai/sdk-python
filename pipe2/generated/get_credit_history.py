@@ -22,6 +22,7 @@ class GetCreditHistoryGetCreditHistory(BaseModel):
     pipeline_name: Optional[str]
     status: Optional[str]
     reservation_mc: Optional[int]
+    conversation_id: Optional[str]
 
 
 GetCreditHistory.model_rebuild()

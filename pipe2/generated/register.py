@@ -14,7 +14,6 @@ class RegisterRegister(BaseModel):
     success: bool
     message: str
     token: Optional[str]
-    affiliate_id: Optional[str]
 
 
 Register.model_rebuild()

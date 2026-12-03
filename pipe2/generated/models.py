@@ -26,6 +26,7 @@ class ModelsModels(BaseModel):
     quality_score: Optional[Any]
     sort_order: int
     capabilities: list["ModelsModelsCapabilities"]
+    content_restrictions: list["ModelsModelsContentRestrictions"]
     pipeline_models: list["ModelsModelsPipelineModels"]
     translations: list["ModelsModelsTranslations"]
 
@@ -36,6 +37,16 @@ class ModelsModelsProviderInfo(BaseModel):
 
 class ModelsModelsCapabilities(BaseModel):
     capability_slug: str
+
+
+class ModelsModelsContentRestrictions(BaseModel):
+    restriction_slug: str
+    source_url: str
+    restriction: "ModelsModelsContentRestrictionsRestriction"
+
+
+class ModelsModelsContentRestrictionsRestriction(BaseModel):
+    description: str
 
 
 class ModelsModelsPipelineModels(BaseModel):
@@ -53,3 +64,4 @@ class ModelsModelsTranslations(BaseModel):
 
 Models.model_rebuild()
 ModelsModels.model_rebuild()
+ModelsModelsContentRestrictions.model_rebuild()

@@ -6,69 +6,137 @@ from typing import Any, Optional, Union
 
 from .abort_multipart_upload import AbortMultipartUpload
 from .add_affiliate_code import AddAffiliateCode
+from .archive_conversation import ArchiveConversation
 from .asset_import_status import AssetImportStatus
+from .assistant_answer_plan import AssistantAnswerPlan
+from .assistant_answer_plan_revision import AssistantAnswerPlanRevision
+from .assistant_answer_schedule import AssistantAnswerSchedule
+from .assistant_cancel_turn import AssistantCancelTurn
+from .assistant_change_step_files import AssistantChangeStepFiles
+from .assistant_change_step_model import AssistantChangeStepModel
+from .assistant_delete_schedule import AssistantDeleteSchedule
+from .assistant_edit_checkpoint import AssistantEditCheckpoint
+from .assistant_edit_overage import AssistantEditOverage
+from .assistant_patch_project import AssistantPatchProject
+from .assistant_pause_schedule import AssistantPauseSchedule
+from .assistant_rollback_project import AssistantRollbackProject
+from .assistant_run_schedule import AssistantRunSchedule
+from .assistant_save_schedule import AssistantSaveSchedule
+from .assistant_send_message import AssistantSendMessage
+from .assistant_set_schedule_status import AssistantSetScheduleStatus
+from .assistant_step_models import AssistantStepModels
+from .assistant_stop_plan import AssistantStopPlan
+from .assistant_transcribe import AssistantTranscribe
 from .async_base_client import AsyncBaseClient
 from .base_model import UNSET, UnsetType
 from .cancel_account_deletion import CancelAccountDeletion
 from .cancel_media_import import CancelMediaImport
 from .cancel_pipeline_run import CancelPipelineRun
-from .cancel_subscription import CancelSubscription
-from .cancel_subscription_plan_change import CancelSubscriptionPlanChange
 from .change_avatar import ChangeAvatar
 from .change_name import ChangeName
 from .change_password import ChangePassword
+from .clear_message_rating import ClearMessageRating
 from .complete_multipart_upload import CompleteMultipartUpload
 from .confirm_account_deletion import ConfirmAccountDeletion
 from .create_asset import CreateAsset
 from .create_auth_handoff_code import CreateAuthHandoffCode
 from .create_payment import CreatePayment
 from .create_personal_access_token import CreatePersonalAccessToken
+from .create_style_kit import CreateStyleKit
 from .delete_asset_action import DeleteAssetAction
+from .delete_conversation import DeleteConversation
+from .delete_project import DeleteProject
+from .delete_style_kit import DeleteStyleKit
 from .dismiss_asset_import import DismissAssetImport
 from .ensure_affiliate import EnsureAffiliate
 from .estimate_pipeline_cost import EstimatePipelineCost
 from .exchange_auth_handoff_code import ExchangeAuthHandoffCode
+from .forget_all_facts import ForgetAllFacts
+from .forget_fact import ForgetFact
 from .get_active_pipeline_runs import GetActivePipelineRuns
+from .get_affiliate_terms import GetAffiliateTerms
+from .get_asset_tag_counts import GetAssetTagCounts
+from .get_asset_tags import GetAssetTags
 from .get_asset_thumbnail import GetAssetThumbnail
 from .get_asset_thumbnails_by_ids import GetAssetThumbnailsByIds
+from .get_assistant_schedule_of_chat import GetAssistantScheduleOfChat
+from .get_assistant_schedules import GetAssistantSchedules
+from .get_assistant_settings import GetAssistantSettings
+from .get_available_style_kits import GetAvailableStyleKits
+from .get_builtin_style_presets import GetBuiltinStylePresets
+from .get_chat_file_messages import GetChatFileMessages
+from .get_chat_projects import GetChatProjects
+from .get_chat_runs import GetChatRuns
 from .get_checkout_providers import GetCheckoutProviders
+from .get_conversation import GetConversation
+from .get_conversations import GetConversations
 from .get_credit_balance import GetCreditBalance
 from .get_credit_history import GetCreditHistory
 from .get_credit_packs import GetCreditPacks
 from .get_crypto_payment_currencies import GetCryptoPaymentCurrencies
 from .get_current_user import GetCurrentUser
+from .get_dashboard_run import GetDashboardRun
+from .get_dashboard_runs import GetDashboardRuns
 from .get_dispatch_blocks import GetDispatchBlocks
+from .get_expiring_credits import GetExpiringCredits
+from .get_house_style import GetHouseStyle
+from .get_latest_turn import GetLatestTurn
 from .get_localized_prices import GetLocalizedPrices
+from .get_message_ratings import GetMessageRatings
+from .get_messages import GetMessages
 from .get_my_affiliate import GetMyAffiliate
 from .get_my_affiliate_codes import GetMyAffiliateCodes
 from .get_my_api_keys import GetMyApiKeys
 from .get_my_referrals import GetMyReferrals
 from .get_my_storage_usage import GetMyStorageUsage
+from .get_my_style_kits import GetMyStyleKits
 from .get_notifications import GetNotifications
 from .get_payment import GetPayment
 from .get_payments import GetPayments
-from .get_pending_subscription_plan_change import GetPendingSubscriptionPlanChange
 from .get_pipeline_by_slug import GetPipelineBySlug
 from .get_pipeline_run import GetPipelineRun
 from .get_pipeline_runs import GetPipelineRuns
 from .get_pipeline_runs_by_slug import GetPipelineRunsBySlug
+from .get_pipeline_slug_aliases import GetPipelineSlugAliases
 from .get_pipelines import GetPipelines
 from .get_pipelines_list import GetPipelinesList
-from .get_plans import GetPlans
-from .get_subscription import GetSubscription
+from .get_project import GetProject
+from .get_saved_facts import GetSavedFacts
+from .get_share import GetShare
+from .get_storage_tiers import GetStorageTiers
+from .get_style_kit_by_id import GetStyleKitById
+from .get_turn_chunks import GetTurnChunks
 from .get_user_assets import GetUserAssets
-from .get_user_subscription_credits import GetUserSubscriptionCredits
+from .get_welcome_grant import GetWelcomeGrant
 from .import_media_url import ImportMediaURL
+from .improve_prompt import ImprovePrompt
 from .init_verification_flow import InitVerificationFlow
-from .input_types import assets_bool_exp, multipart_part_input, pipeline_runs_bool_exp
+from .input_types import (
+    asset_tag_counts_bool_exp,
+    asset_tags_bool_exp,
+    assets_bool_exp,
+    conversations_bool_exp,
+    conversations_order_by,
+    messages_bool_exp,
+    multipart_part_input,
+    pipeline_runs_bool_exp,
+    style_kits_bool_exp,
+    style_kits_insert_input,
+    style_kits_set_input,
+)
 from .login import Login
 from .logout import Logout
 from .mark_all_notifications_read import MarkAllNotificationsRead
+from .mark_conversation_seen import MarkConversationSeen
 from .mark_notification_read import MarkNotificationRead
 from .models import Models
+from .official_shares import OfficialShares
 from .pipeline_models import PipelineModels
 from .pipeline_pricing import PipelinePricing
+from .provider_terms import ProviderTerms
+from .rate_message import RateMessage
 from .register import Register
+from .rename_conversation import RenameConversation
 from .request_account_deletion import RequestAccountDeletion
 from .request_avatar_upload import RequestAvatarUpload
 from .request_multipart_upload import RequestMultipartUpload
@@ -77,18 +145,30 @@ from .request_upload import RequestUpload
 from .reset_password import ResetPassword
 from .revoke_personal_access_token import RevokePersonalAccessToken
 from .run_pipeline import RunPipeline
-from .schedule_subscription_plan_change import ScheduleSubscriptionPlanChange
+from .save_assistant_limits import SaveAssistantLimits
 from .search_pipelines import SearchPipelines
+from .set_assistant_memory import SetAssistantMemory
 from .set_run_share import SetRunShare
 from .submit_verification_code import SubmitVerificationCode
+from .undo_saved_fact import UndoSavedFact
 from .update_asset_tags import UpdateAssetTags
+from .update_style_kit import UpdateStyleKit
 from .user_asset_imports import UserAssetImports
 from .watch_active_pipeline_runs import WatchActivePipelineRuns
 from .watch_billing_updates import WatchBillingUpdates
+from .watch_chat_plans import WatchChatPlans
+from .watch_chat_runs import WatchChatRuns
+from .watch_conversation import WatchConversation
+from .watch_conversation_list import WatchConversationList
+from .watch_latest_turn import WatchLatestTurn
+from .watch_message_updates import WatchMessageUpdates
+from .watch_messages import WatchMessages
 from .watch_notifications import WatchNotifications
 from .watch_pipeline_run import WatchPipelineRun
 from .watch_pipeline_run_count_by_slug import WatchPipelineRunCountBySlug
 from .watch_pipeline_runs_by_slug import WatchPipelineRunsBySlug
+from .watch_schedule_reviews import WatchScheduleReviews
+from .watch_turn_chunks import WatchTurnChunks
 
 
 def gql(q: str) -> str:
@@ -136,26 +216,6 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return ChangeName.model_validate(data)
-
-    async def cancel_subscription(self, **kwargs: Any) -> CancelSubscription:
-        query = gql("""
-            mutation CancelSubscription {
-              cancel_subscription {
-                success
-                message
-                cancel_at_period_end
-              }
-            }
-            """)
-        variables: dict[str, object] = {}
-        response = await self.execute(
-            query=query,
-            operation_name="CancelSubscription",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return CancelSubscription.model_validate(data)
 
     async def request_avatar_upload(
         self, filename: str, content_type: str, **kwargs: Any
@@ -289,7 +349,6 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             query GetMyAffiliate {
               affiliates(limit: 1) {
                 id
-                whop_affiliate_id
                 commission_percent
                 is_active
                 codes(order_by: {created_at: desc}) {
@@ -308,6 +367,24 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return GetMyAffiliate.model_validate(data)
+
+    async def get_affiliate_terms(self, **kwargs: Any) -> GetAffiliateTerms:
+        query = gql("""
+            query GetAffiliateTerms {
+              affiliate_terms_by_pk(slug: "standard") {
+                commission_percent
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetAffiliateTerms",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetAffiliateTerms.model_validate(data)
 
     async def add_affiliate_code(
         self,
@@ -361,8 +438,8 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   email
                   name
                   signed_up_at
-                  subscription_status
-                  plan_name
+                  purchases
+                  credits_bought
                   commission_cents
                 }
               }
@@ -385,6 +462,24 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   }
                   count
                 }
+              }
+              projects_aggregate {
+                aggregate {
+                  sum {
+                    size_bytes
+                  }
+                }
+              }
+              user_storage_quotas {
+                tier_slug
+                purchased_mc
+                tier_until
+                tier_storage_bytes
+                extra_storage_bytes
+                max_storage_bytes
+                max_upload_bytes
+                next_tier_purchased_mc
+                next_tier_storage_bytes
               }
             }
             """)
@@ -455,7 +550,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             query GetUserAssets($where: assets_bool_exp = {}, $limit: Int = 20, $offset: Int = 0) {
               assets(
                 where: $where
-                order_by: {created_at: desc}
+                order_by: [{last_used_at: desc}, {created_at: desc}, {id: desc}]
                 limit: $limit
                 offset: $offset
               ) {
@@ -464,9 +559,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 url
                 thumbnail_url
                 preview_frames
+                duration_sec
                 metadata
                 tags
                 created_at
+                last_used_at
                 pipeline_run_id
               }
               assets_aggregate(where: $where) {
@@ -486,6 +583,82 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return GetUserAssets.model_validate(data)
+
+    async def get_asset_tags(
+        self,
+        limit: int,
+        offset: int,
+        where: Union[Optional[asset_tags_bool_exp], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetAssetTags:
+        query = gql("""
+            query GetAssetTags($where: asset_tags_bool_exp = {}, $limit: Int!, $offset: Int!) {
+              asset_tags(
+                where: $where
+                distinct_on: tag
+                order_by: {tag: asc}
+                limit: $limit
+                offset: $offset
+              ) {
+                tag
+              }
+              asset_tags_aggregate(where: $where) {
+                aggregate {
+                  count(columns: tag, distinct: true)
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "where": where,
+            "limit": limit,
+            "offset": offset,
+        }
+        response = await self.execute(
+            query=query, operation_name="GetAssetTags", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetAssetTags.model_validate(data)
+
+    async def get_asset_tag_counts(
+        self,
+        limit: int,
+        offset: int,
+        where: Union[Optional[asset_tag_counts_bool_exp], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetAssetTagCounts:
+        query = gql("""
+            query GetAssetTagCounts($where: asset_tag_counts_bool_exp = {}, $limit: Int!, $offset: Int!) {
+              asset_tag_counts(
+                where: $where
+                order_by: [{asset_count: desc}, {tag: asc}, {type: asc}]
+                limit: $limit
+                offset: $offset
+              ) {
+                tag
+                type
+                asset_count
+              }
+              asset_tag_counts_aggregate(where: $where) {
+                aggregate {
+                  count
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "where": where,
+            "limit": limit,
+            "offset": offset,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="GetAssetTagCounts",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetAssetTagCounts.model_validate(data)
 
     async def request_upload(
         self, filename: str, content_type: str, **kwargs: Any
@@ -711,6 +884,10 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 asset_id
                 asset {
                   url
+                  type
+                  thumbnail_url
+                  duration_sec
+                  size_bytes
                 }
                 finished_at
               }
@@ -799,6 +976,1604 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return UpdateAssetTags.model_validate(data)
 
+    async def get_conversations(
+        self,
+        limit: int,
+        offset: int,
+        where: Union[Optional[conversations_bool_exp], UnsetType] = UNSET,
+        order_by: Union[Optional[list[conversations_order_by]], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetConversations:
+        query = gql("""
+            query GetConversations($limit: Int!, $offset: Int!, $where: conversations_bool_exp, $order_by: [conversations_order_by!]) {
+              conversations(
+                where: $where
+                order_by: $order_by
+                limit: $limit
+                offset: $offset
+              ) {
+                id
+                title
+                last_line
+                last_message_at
+                created_at
+                archived_at
+                last_seen_at
+                status
+                files
+                credits_mc
+              }
+              conversations_aggregate(where: $where) {
+                aggregate {
+                  count
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "limit": limit,
+            "offset": offset,
+            "where": where,
+            "order_by": order_by,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="GetConversations",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetConversations.model_validate(data)
+
+    async def watch_conversation_list(
+        self, limit: int, **kwargs: Any
+    ) -> AsyncIterator[WatchConversationList]:
+        query = gql("""
+            subscription WatchConversationList($limit: Int!) {
+              conversations(
+                where: {archived_at: {_is_null: true}}
+                order_by: [{last_message_at: desc}]
+                limit: $limit
+              ) {
+                id
+                title
+                last_line
+                last_message_at
+                last_seen_at
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {"limit": limit}
+        async for data in self.execute_ws(
+            query=query,
+            operation_name="WatchConversationList",
+            variables=variables,
+            **kwargs,
+        ):
+            yield WatchConversationList.model_validate(data)
+
+    async def get_conversation(self, id: Any, **kwargs: Any) -> GetConversation:
+        query = gql("""
+            query GetConversation($id: uuid!) {
+              conversations_by_pk(id: $id) {
+                id
+                title
+                archived_at
+                last_seen_at
+                created_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="GetConversation", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetConversation.model_validate(data)
+
+    async def watch_conversation(
+        self, id: Any, **kwargs: Any
+    ) -> AsyncIterator[WatchConversation]:
+        query = gql("""
+            subscription WatchConversation($id: uuid!) {
+              conversations_by_pk(id: $id) {
+                id
+                title
+                archived_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        async for data in self.execute_ws(
+            query=query,
+            operation_name="WatchConversation",
+            variables=variables,
+            **kwargs,
+        ):
+            yield WatchConversation.model_validate(data)
+
+    async def get_messages(
+        self,
+        conversation_id: Any,
+        limit: int,
+        before_seq: Union[Optional[Any], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetMessages:
+        query = gql("""
+            query GetMessages($conversation_id: uuid!, $before_seq: bigint, $limit: Int!) {
+              messages(
+                where: {conversation_id: {_eq: $conversation_id}, seq: {_lt: $before_seq}}
+                order_by: [{seq: desc}]
+                limit: $limit
+              ) {
+                ...ChatMessage
+              }
+            }
+
+            fragment ChatMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {
+            "conversation_id": conversation_id,
+            "before_seq": before_seq,
+            "limit": limit,
+        }
+        response = await self.execute(
+            query=query, operation_name="GetMessages", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetMessages.model_validate(data)
+
+    async def get_chat_file_messages(
+        self,
+        conversation_id: Any,
+        matches: list[messages_bool_exp],
+        limit: int,
+        **kwargs: Any,
+    ) -> GetChatFileMessages:
+        query = gql("""
+            query GetChatFileMessages($conversation_id: uuid!, $matches: [messages_bool_exp!]!, $limit: Int!) {
+              messages(
+                where: {conversation_id: {_eq: $conversation_id}, role: {_eq: "user"}, _or: $matches}
+                order_by: [{seq: asc}]
+                limit: $limit
+              ) {
+                ...ChatMessage
+              }
+            }
+
+            fragment ChatMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {
+            "conversation_id": conversation_id,
+            "matches": matches,
+            "limit": limit,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="GetChatFileMessages",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetChatFileMessages.model_validate(data)
+
+    async def watch_messages(
+        self, conversation_id: Any, after_seq: Any, **kwargs: Any
+    ) -> AsyncIterator[WatchMessages]:
+        query = gql("""
+            subscription WatchMessages($conversation_id: uuid!, $after_seq: bigint!) {
+              messages_stream(
+                cursor: [{initial_value: {seq: $after_seq}, ordering: ASC}]
+                batch_size: 20
+                where: {conversation_id: {_eq: $conversation_id}}
+              ) {
+                ...ChatMessage
+              }
+            }
+
+            fragment ChatMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {
+            "conversation_id": conversation_id,
+            "after_seq": after_seq,
+        }
+        async for data in self.execute_ws(
+            query=query, operation_name="WatchMessages", variables=variables, **kwargs
+        ):
+            yield WatchMessages.model_validate(data)
+
+    async def watch_chat_plans(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> AsyncIterator[WatchChatPlans]:
+        query = gql("""
+            subscription WatchChatPlans($conversation_id: uuid!) {
+              messages(
+                where: {conversation_id: {_eq: $conversation_id}, kind: {_eq: "plan"}}
+                order_by: [{seq: asc}]
+              ) {
+                ...ChatMessage
+              }
+            }
+
+            fragment ChatMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        async for data in self.execute_ws(
+            query=query, operation_name="WatchChatPlans", variables=variables, **kwargs
+        ):
+            yield WatchChatPlans.model_validate(data)
+
+    async def assistant_answer_schedule(
+        self, message_id: Any, approve: bool, **kwargs: Any
+    ) -> AssistantAnswerSchedule:
+        query = gql("""
+            mutation AssistantAnswerSchedule($message_id: uuid!, $approve: Boolean!) {
+              assistant_answer_schedule(message_id: $message_id, approve: $approve) {
+                message_id
+                status
+                schedule_id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"message_id": message_id, "approve": approve}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantAnswerSchedule",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantAnswerSchedule.model_validate(data)
+
+    async def watch_schedule_reviews(
+        self, ids: list[Any], **kwargs: Any
+    ) -> AsyncIterator[WatchScheduleReviews]:
+        query = gql("""
+            subscription WatchScheduleReviews($ids: [uuid!]!) {
+              messages(
+                where: {id: {_in: $ids}, parts: {_contains: [{type: "schedule_request"}]}}
+                order_by: [{seq: asc}]
+              ) {
+                ...ChatMessage
+              }
+            }
+
+            fragment ChatMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {"ids": ids}
+        async for data in self.execute_ws(
+            query=query,
+            operation_name="WatchScheduleReviews",
+            variables=variables,
+            **kwargs,
+        ):
+            yield WatchScheduleReviews.model_validate(data)
+
+    async def watch_message_updates(
+        self, ids: list[Any], **kwargs: Any
+    ) -> AsyncIterator[WatchMessageUpdates]:
+        query = gql("""
+            subscription WatchMessageUpdates($ids: [uuid!]!) {
+              messages(where: {id: {_in: $ids}}, order_by: [{seq: asc}]) {
+                ...ChatMessage
+              }
+            }
+
+            fragment ChatMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {"ids": ids}
+        async for data in self.execute_ws(
+            query=query,
+            operation_name="WatchMessageUpdates",
+            variables=variables,
+            **kwargs,
+        ):
+            yield WatchMessageUpdates.model_validate(data)
+
+    async def watch_turn_chunks(
+        self,
+        turn_id: Any,
+        after_seq: Union[Optional[int], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AsyncIterator[WatchTurnChunks]:
+        query = gql("""
+            subscription WatchTurnChunks($turn_id: uuid!, $after_seq: Int = -1) {
+              message_chunks_stream(
+                cursor: [{initial_value: {seq: $after_seq}, ordering: ASC}]
+                batch_size: 50
+                where: {turn_id: {_eq: $turn_id}}
+              ) {
+                seq
+                text
+              }
+            }
+            """)
+        variables: dict[str, object] = {"turn_id": turn_id, "after_seq": after_seq}
+        async for data in self.execute_ws(
+            query=query, operation_name="WatchTurnChunks", variables=variables, **kwargs
+        ):
+            yield WatchTurnChunks.model_validate(data)
+
+    async def get_turn_chunks(
+        self, turn_id: Any, after_seq: int, **kwargs: Any
+    ) -> GetTurnChunks:
+        query = gql("""
+            query GetTurnChunks($turn_id: uuid!, $after_seq: Int!) {
+              message_chunks(
+                where: {turn_id: {_eq: $turn_id}, seq: {_gt: $after_seq}}
+                order_by: [{seq: asc}]
+                limit: 50
+              ) {
+                seq
+                text
+              }
+            }
+            """)
+        variables: dict[str, object] = {"turn_id": turn_id, "after_seq": after_seq}
+        response = await self.execute(
+            query=query, operation_name="GetTurnChunks", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetTurnChunks.model_validate(data)
+
+    async def get_latest_turn(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> GetLatestTurn:
+        query = gql("""
+            query GetLatestTurn($conversation_id: uuid!) {
+              turns(
+                where: {conversation_id: {_eq: $conversation_id}}
+                order_by: [{created_at: desc}]
+                limit: 1
+              ) {
+                ...ChatTurnState
+              }
+            }
+
+            fragment ChatTurnState on turns {
+              id
+              status
+              stop_reason
+              error
+              charged_mc
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        response = await self.execute(
+            query=query, operation_name="GetLatestTurn", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetLatestTurn.model_validate(data)
+
+    async def watch_latest_turn(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> AsyncIterator[WatchLatestTurn]:
+        query = gql("""
+            subscription WatchLatestTurn($conversation_id: uuid!) {
+              turns(
+                where: {conversation_id: {_eq: $conversation_id}}
+                order_by: [{created_at: desc}]
+                limit: 1
+              ) {
+                ...ChatTurnState
+                finished_at
+              }
+            }
+
+            fragment ChatTurnState on turns {
+              id
+              status
+              stop_reason
+              error
+              charged_mc
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        async for data in self.execute_ws(
+            query=query, operation_name="WatchLatestTurn", variables=variables, **kwargs
+        ):
+            yield WatchLatestTurn.model_validate(data)
+
+    async def assistant_send_message(
+        self,
+        text: str,
+        idempotency_key: str,
+        conversation_id: Union[Optional[Any], UnsetType] = UNSET,
+        asset_ids: Union[Optional[list[Any]], UnsetType] = UNSET,
+        style_kit_id: Union[Optional[Any], UnsetType] = UNSET,
+        references: Union[Optional[Any], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AssistantSendMessage:
+        query = gql("""
+            mutation AssistantSendMessage($conversation_id: uuid, $text: String!, $asset_ids: [uuid!], $style_kit_id: uuid, $references: jsonb, $idempotency_key: String!) {
+              assistant_send_message(
+                conversation_id: $conversation_id
+                text: $text
+                asset_ids: $asset_ids
+                style_kit_id: $style_kit_id
+                references: $references
+                idempotency_key: $idempotency_key
+              ) {
+                conversation_id
+                message_id
+                turn_id
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "conversation_id": conversation_id,
+            "text": text,
+            "asset_ids": asset_ids,
+            "style_kit_id": style_kit_id,
+            "references": references,
+            "idempotency_key": idempotency_key,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantSendMessage",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantSendMessage.model_validate(data)
+
+    async def assistant_cancel_turn(
+        self, turn_id: Any, **kwargs: Any
+    ) -> AssistantCancelTurn:
+        query = gql("""
+            mutation AssistantCancelTurn($turn_id: uuid!) {
+              assistant_cancel_turn(turn_id: $turn_id) {
+                success
+              }
+            }
+            """)
+        variables: dict[str, object] = {"turn_id": turn_id}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantCancelTurn",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantCancelTurn.model_validate(data)
+
+    async def assistant_answer_plan(
+        self, plan_message_id: Any, approve: bool, idempotency_key: str, **kwargs: Any
+    ) -> AssistantAnswerPlan:
+        query = gql("""
+            mutation AssistantAnswerPlan($plan_message_id: uuid!, $approve: Boolean!, $idempotency_key: String!) {
+              assistant_answer_plan(
+                plan_message_id: $plan_message_id
+                approve: $approve
+                idempotency_key: $idempotency_key
+              ) {
+                plan_message_id
+                status
+                price_changed
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "approve": approve,
+            "idempotency_key": idempotency_key,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantAnswerPlan",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantAnswerPlan.model_validate(data)
+
+    async def assistant_answer_plan_revision(
+        self,
+        plan_message_id: Any,
+        approve: bool,
+        idempotency_key: str,
+        plan_revision: str,
+        **kwargs: Any,
+    ) -> AssistantAnswerPlanRevision:
+        query = gql("""
+            mutation AssistantAnswerPlanRevision($plan_message_id: uuid!, $approve: Boolean!, $idempotency_key: String!, $plan_revision: String!) {
+              assistant_answer_plan(
+                plan_message_id: $plan_message_id
+                approve: $approve
+                idempotency_key: $idempotency_key
+                plan_revision: $plan_revision
+              ) {
+                plan_message_id
+                status
+                price_changed
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "approve": approve,
+            "idempotency_key": idempotency_key,
+            "plan_revision": plan_revision,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantAnswerPlanRevision",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantAnswerPlanRevision.model_validate(data)
+
+    async def assistant_stop_plan(
+        self, plan_message_id: Any, **kwargs: Any
+    ) -> AssistantStopPlan:
+        query = gql("""
+            mutation AssistantStopPlan($plan_message_id: uuid!) {
+              assistant_stop_plan(plan_message_id: $plan_message_id) {
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {"plan_message_id": plan_message_id}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantStopPlan",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantStopPlan.model_validate(data)
+
+    async def assistant_edit_checkpoint(
+        self,
+        plan_message_id: Any,
+        approve: bool,
+        note: Union[Optional[str], UnsetType] = UNSET,
+        approved_keyframe_urls: Union[Optional[list[str]], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AssistantEditCheckpoint:
+        query = gql("""
+            mutation AssistantEditCheckpoint($plan_message_id: uuid!, $approve: Boolean!, $note: String, $approved_keyframe_urls: [String!]) {
+              assistant_edit_checkpoint(
+                plan_message_id: $plan_message_id
+                approve: $approve
+                note: $note
+                approved_keyframe_urls: $approved_keyframe_urls
+              ) {
+                plan_message_id
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "approve": approve,
+            "note": note,
+            "approved_keyframe_urls": approved_keyframe_urls,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantEditCheckpoint",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantEditCheckpoint.model_validate(data)
+
+    async def assistant_edit_overage(
+        self,
+        plan_message_id: Any,
+        request_id: str,
+        approve: bool,
+        additional_cap_mc: Union[Optional[int], UnsetType] = UNSET,
+        note: Union[Optional[str], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AssistantEditOverage:
+        query = gql("""
+            mutation AssistantEditOverage($plan_message_id: uuid!, $request_id: String!, $approve: Boolean!, $additional_cap_mc: Int, $note: String) {
+              assistant_edit_overage(
+                plan_message_id: $plan_message_id
+                request_id: $request_id
+                approve: $approve
+                additional_cap_mc: $additional_cap_mc
+                note: $note
+              ) {
+                plan_message_id
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "request_id": request_id,
+            "approve": approve,
+            "additional_cap_mc": additional_cap_mc,
+            "note": note,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantEditOverage",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantEditOverage.model_validate(data)
+
+    async def assistant_patch_project(
+        self,
+        project_id: Any,
+        ops: Any,
+        idempotency_key: Union[Optional[str], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AssistantPatchProject:
+        query = gql("""
+            mutation AssistantPatchProject($project_id: uuid!, $ops: jsonb!, $idempotency_key: String) {
+              assistant_patch_project(
+                project_id: $project_id
+                ops: $ops
+                idempotency_key: $idempotency_key
+              ) {
+                run_id
+                project_id
+                audio_only
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "project_id": project_id,
+            "ops": ops,
+            "idempotency_key": idempotency_key,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantPatchProject",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantPatchProject.model_validate(data)
+
+    async def assistant_rollback_project(
+        self,
+        project_id: Any,
+        version: int,
+        idempotency_key: Union[Optional[str], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AssistantRollbackProject:
+        query = gql("""
+            mutation AssistantRollbackProject($project_id: uuid!, $version: Int!, $idempotency_key: String) {
+              assistant_rollback_project(
+                project_id: $project_id
+                version: $version
+                idempotency_key: $idempotency_key
+              ) {
+                run_id
+                project_id
+                version
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "project_id": project_id,
+            "version": version,
+            "idempotency_key": idempotency_key,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantRollbackProject",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantRollbackProject.model_validate(data)
+
+    async def assistant_change_step_files(
+        self, plan_message_id: Any, step: str, numbers: list[int], **kwargs: Any
+    ) -> AssistantChangeStepFiles:
+        query = gql("""
+            mutation AssistantChangeStepFiles($plan_message_id: uuid!, $step: String!, $numbers: [Int!]!) {
+              assistant_change_step_files(
+                plan_message_id: $plan_message_id
+                step: $step
+                numbers: $numbers
+              ) {
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "step": step,
+            "numbers": numbers,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantChangeStepFiles",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantChangeStepFiles.model_validate(data)
+
+    async def assistant_step_models(
+        self, plan_message_id: Any, step: str, **kwargs: Any
+    ) -> AssistantStepModels:
+        query = gql("""
+            query AssistantStepModels($plan_message_id: uuid!, $step: String!) {
+              assistant_step_models(plan_message_id: $plan_message_id, step: $step) {
+                plan_message_id
+                step
+                pipeline
+                current_model
+                routed_model
+                routed_model_label
+                group_size
+                options {
+                  slug
+                  label
+                  provider
+                  description
+                  is_auto
+                  routed_model
+                  routed_model_label
+                  estimate_mc
+                  ceiling_mc
+                  partial
+                  compatible
+                  incompatible_reason
+                  may_refuse
+                  over_plan_limit
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "step": step,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantStepModels",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantStepModels.model_validate(data)
+
+    async def assistant_change_step_model(
+        self, plan_message_id: Any, step: str, model: str, **kwargs: Any
+    ) -> AssistantChangeStepModel:
+        query = gql("""
+            mutation AssistantChangeStepModel($plan_message_id: uuid!, $step: String!, $model: String!) {
+              assistant_change_step_model(
+                plan_message_id: $plan_message_id
+                step: $step
+                model: $model
+              ) {
+                plan_message_id
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "plan_message_id": plan_message_id,
+            "step": step,
+            "model": model,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantChangeStepModel",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantChangeStepModel.model_validate(data)
+
+    async def watch_chat_runs(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> AsyncIterator[WatchChatRuns]:
+        query = gql("""
+            subscription WatchChatRuns($conversation_id: uuid!) {
+              pipeline_runs(
+                where: {conversation_id: {_eq: $conversation_id}}
+                order_by: [{created_at: asc}]
+              ) {
+                id
+                status
+                parent_run_id
+                plan_message_id
+                plan_step
+                error_message
+                credits_charged
+                agent_actual_credits_mc
+                envelope_breakdown
+                output_video_url: output(path: "video_url")
+                output_image_url: output(path: "image_url")
+                created_at
+                started_at
+                completed_at
+                progress: output(path: "_progress")
+                review_pass: output(path: "pass")
+                review_summary: output(path: "summary")
+                review_unmet: output(path: "unmet")
+                review_findings: output(path: "findings")
+                review_kept: output(path: "kept")
+                review_why: output(path: "why")
+                notice: output(path: "notice")
+                pipeline {
+                  slug
+                  name
+                  cancellable
+                }
+                assets {
+                  id
+                  type
+                  url
+                  thumbnail_url
+                  duration_sec
+                  meta: metadata(path: "meta")
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        async for data in self.execute_ws(
+            query=query, operation_name="WatchChatRuns", variables=variables, **kwargs
+        ):
+            yield WatchChatRuns.model_validate(data)
+
+    async def get_chat_runs(self, conversation_id: Any, **kwargs: Any) -> GetChatRuns:
+        query = gql("""
+            query GetChatRuns($conversation_id: uuid!) {
+              pipeline_runs(
+                where: {conversation_id: {_eq: $conversation_id}}
+                order_by: [{created_at: asc}]
+              ) {
+                id
+                status
+                parent_run_id
+                plan_message_id
+                plan_step
+                error_message
+                credits_charged
+                agent_actual_credits_mc
+                envelope_breakdown
+                output_video_url: output(path: "video_url")
+                output_image_url: output(path: "image_url")
+                created_at
+                started_at
+                completed_at
+                progress: output(path: "_progress")
+                review_pass: output(path: "pass")
+                review_summary: output(path: "summary")
+                review_unmet: output(path: "unmet")
+                review_findings: output(path: "findings")
+                review_kept: output(path: "kept")
+                review_why: output(path: "why")
+                notice: output(path: "notice")
+                pipeline {
+                  slug
+                  name
+                  cancellable
+                }
+                assets {
+                  id
+                  type
+                  url
+                  thumbnail_url
+                  duration_sec
+                  meta: metadata(path: "meta")
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        response = await self.execute(
+            query=query, operation_name="GetChatRuns", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetChatRuns.model_validate(data)
+
+    async def assistant_transcribe(
+        self, audio: str, mime_type: str, **kwargs: Any
+    ) -> AssistantTranscribe:
+        query = gql("""
+            mutation AssistantTranscribe($audio: String!, $mime_type: String!) {
+              assistant_transcribe(audio: $audio, mime_type: $mime_type) {
+                text
+              }
+            }
+            """)
+        variables: dict[str, object] = {"audio": audio, "mime_type": mime_type}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantTranscribe",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantTranscribe.model_validate(data)
+
+    async def rename_conversation(
+        self, id: Any, title: str, **kwargs: Any
+    ) -> RenameConversation:
+        query = gql("""
+            mutation RenameConversation($id: uuid!, $title: String!) {
+              update_conversations_by_pk(pk_columns: {id: $id}, _set: {title: $title}) {
+                id
+                title
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id, "title": title}
+        response = await self.execute(
+            query=query,
+            operation_name="RenameConversation",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return RenameConversation.model_validate(data)
+
+    async def archive_conversation(
+        self,
+        id: Any,
+        archived_at: Union[Optional[Any], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> ArchiveConversation:
+        query = gql("""
+            mutation ArchiveConversation($id: uuid!, $archived_at: timestamptz) {
+              update_conversations_by_pk(
+                pk_columns: {id: $id}
+                _set: {archived_at: $archived_at}
+              ) {
+                id
+                archived_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id, "archived_at": archived_at}
+        response = await self.execute(
+            query=query,
+            operation_name="ArchiveConversation",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return ArchiveConversation.model_validate(data)
+
+    async def delete_conversation(self, id: Any, **kwargs: Any) -> DeleteConversation:
+        query = gql("""
+            mutation DeleteConversation($id: uuid!) {
+              delete_conversations_by_pk(id: $id) {
+                id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query,
+            operation_name="DeleteConversation",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return DeleteConversation.model_validate(data)
+
+    async def mark_conversation_seen(
+        self, id: Any, **kwargs: Any
+    ) -> MarkConversationSeen:
+        query = gql("""
+            mutation MarkConversationSeen($id: uuid!) {
+              update_conversations_by_pk(pk_columns: {id: $id}, _set: {last_seen_at: "now()"}) {
+                id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query,
+            operation_name="MarkConversationSeen",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return MarkConversationSeen.model_validate(data)
+
+    async def get_assistant_settings(self, **kwargs: Any) -> GetAssistantSettings:
+        query = gql("""
+            query GetAssistantSettings {
+              assistant_settings {
+                memory_enabled
+                no_ask_mc
+                plan_cap_mc
+              }
+              assistant_memory(order_by: [{created_at: desc}, {id: asc}]) {
+                id
+                text
+                created_at
+              }
+              schedules: assistant_schedules_aggregate {
+                aggregate {
+                  count
+                }
+              }
+              paused_schedules: assistant_schedules_aggregate(
+                where: {status: {_eq: "paused"}}
+              ) {
+                aggregate {
+                  count
+                }
+              }
+              next_schedule: assistant_schedules(
+                where: {status: {_eq: "active"}}
+                order_by: [{next_run_at: asc}]
+                limit: 1
+              ) {
+                next_run_at
+                timezone
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetAssistantSettings",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetAssistantSettings.model_validate(data)
+
+    async def get_house_style(self, **kwargs: Any) -> GetHouseStyle:
+        query = gql("""
+            query GetHouseStyle {
+              assistant_settings {
+                memory_enabled
+              }
+              assistant_memory(order_by: [{created_at: desc}, {id: asc}]) {
+                id
+                text
+                created_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query, operation_name="GetHouseStyle", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetHouseStyle.model_validate(data)
+
+    async def save_assistant_limits(
+        self, no_ask_mc: Any, plan_cap_mc: Any, **kwargs: Any
+    ) -> SaveAssistantLimits:
+        query = gql("""
+            mutation SaveAssistantLimits($no_ask_mc: bigint!, $plan_cap_mc: bigint!) {
+              insert_assistant_settings_one(
+                object: {no_ask_mc: $no_ask_mc, plan_cap_mc: $plan_cap_mc}
+                on_conflict: {constraint: assistant_settings_pkey, update_columns: [no_ask_mc, plan_cap_mc]}
+              ) {
+                memory_enabled
+                no_ask_mc
+                plan_cap_mc
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "no_ask_mc": no_ask_mc,
+            "plan_cap_mc": plan_cap_mc,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="SaveAssistantLimits",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return SaveAssistantLimits.model_validate(data)
+
+    async def set_assistant_memory(
+        self, memory_enabled: bool, **kwargs: Any
+    ) -> SetAssistantMemory:
+        query = gql("""
+            mutation SetAssistantMemory($memory_enabled: Boolean!) {
+              insert_assistant_settings_one(
+                object: {memory_enabled: $memory_enabled}
+                on_conflict: {constraint: assistant_settings_pkey, update_columns: [memory_enabled]}
+              ) {
+                memory_enabled
+                no_ask_mc
+                plan_cap_mc
+              }
+            }
+            """)
+        variables: dict[str, object] = {"memory_enabled": memory_enabled}
+        response = await self.execute(
+            query=query,
+            operation_name="SetAssistantMemory",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return SetAssistantMemory.model_validate(data)
+
+    async def forget_fact(self, id: Any, **kwargs: Any) -> ForgetFact:
+        query = gql("""
+            mutation ForgetFact($id: uuid!) {
+              delete_assistant_memory(where: {id: {_eq: $id}}) {
+                affected_rows
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="ForgetFact", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return ForgetFact.model_validate(data)
+
+    async def undo_saved_fact(
+        self, id: Any, expected_text: str, **kwargs: Any
+    ) -> UndoSavedFact:
+        query = gql("""
+            mutation UndoSavedFact($id: uuid!, $expected_text: String!) {
+              delete_assistant_memory(where: {id: {_eq: $id}, text: {_eq: $expected_text}}) {
+                affected_rows
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id, "expected_text": expected_text}
+        response = await self.execute(
+            query=query, operation_name="UndoSavedFact", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return UndoSavedFact.model_validate(data)
+
+    async def get_assistant_schedules(self, **kwargs: Any) -> GetAssistantSchedules:
+        query = gql("""
+            query GetAssistantSchedules {
+              assistant_schedules(order_by: [{created_at: asc}]) {
+                ...AssistantScheduleRow
+              }
+            }
+
+            fragment AssistantScheduleRow on assistant_schedules {
+              id
+              conversation_id
+              title
+              task
+              asset_ids
+              cadence
+              weekday
+              month_day
+              at_time
+              timezone
+              max_run_mc
+              max_month_mc
+              status
+              paused_reason
+              next_run_at
+              last_run_at
+              month_spent_mc
+              last_status
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetAssistantSchedules",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetAssistantSchedules.model_validate(data)
+
+    async def get_assistant_schedule_of_chat(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> GetAssistantScheduleOfChat:
+        query = gql("""
+            query GetAssistantScheduleOfChat($conversation_id: uuid!) {
+              assistant_schedules(where: {conversation_id: {_eq: $conversation_id}}, limit: 1) {
+                ...AssistantScheduleRow
+              }
+            }
+
+            fragment AssistantScheduleRow on assistant_schedules {
+              id
+              conversation_id
+              title
+              task
+              asset_ids
+              cadence
+              weekday
+              month_day
+              at_time
+              timezone
+              max_run_mc
+              max_month_mc
+              status
+              paused_reason
+              next_run_at
+              last_run_at
+              month_spent_mc
+              last_status
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        response = await self.execute(
+            query=query,
+            operation_name="GetAssistantScheduleOfChat",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetAssistantScheduleOfChat.model_validate(data)
+
+    async def assistant_save_schedule(
+        self,
+        title: str,
+        task: str,
+        cadence: str,
+        at_time: str,
+        timezone: str,
+        max_run_mc: int,
+        max_month_mc: int,
+        id: Union[Optional[Any], UnsetType] = UNSET,
+        asset_ids: Union[Optional[list[Any]], UnsetType] = UNSET,
+        weekday: Union[Optional[int], UnsetType] = UNSET,
+        month_day: Union[Optional[int], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> AssistantSaveSchedule:
+        query = gql("""
+            mutation AssistantSaveSchedule($id: uuid, $title: String!, $task: String!, $asset_ids: [uuid!], $cadence: String!, $weekday: Int, $month_day: Int, $at_time: String!, $timezone: String!, $max_run_mc: Int!, $max_month_mc: Int!) {
+              assistant_save_schedule(
+                id: $id
+                title: $title
+                task: $task
+                asset_ids: $asset_ids
+                cadence: $cadence
+                weekday: $weekday
+                month_day: $month_day
+                at_time: $at_time
+                timezone: $timezone
+                max_run_mc: $max_run_mc
+                max_month_mc: $max_month_mc
+              ) {
+                id
+                status
+                next_run_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "id": id,
+            "title": title,
+            "task": task,
+            "asset_ids": asset_ids,
+            "cadence": cadence,
+            "weekday": weekday,
+            "month_day": month_day,
+            "at_time": at_time,
+            "timezone": timezone,
+            "max_run_mc": max_run_mc,
+            "max_month_mc": max_month_mc,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantSaveSchedule",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantSaveSchedule.model_validate(data)
+
+    async def assistant_pause_schedule(
+        self, id: Any, **kwargs: Any
+    ) -> AssistantPauseSchedule:
+        query = gql("""
+            mutation AssistantPauseSchedule($id: uuid!) {
+              update_assistant_schedules_by_pk(
+                pk_columns: {id: $id}
+                _set: {status: "paused", paused_reason: "person", next_run_at: null}
+              ) {
+                id
+                status
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantPauseSchedule",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantPauseSchedule.model_validate(data)
+
+    async def assistant_set_schedule_status(
+        self, id: Any, status: str, **kwargs: Any
+    ) -> AssistantSetScheduleStatus:
+        query = gql("""
+            mutation AssistantSetScheduleStatus($id: uuid!, $status: String!) {
+              assistant_set_schedule_status(id: $id, status: $status) {
+                id
+                status
+                next_run_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id, "status": status}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantSetScheduleStatus",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantSetScheduleStatus.model_validate(data)
+
+    async def assistant_delete_schedule(
+        self, id: Any, **kwargs: Any
+    ) -> AssistantDeleteSchedule:
+        query = gql("""
+            mutation AssistantDeleteSchedule($id: uuid!) {
+              delete_assistant_schedules_by_pk(id: $id) {
+                id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantDeleteSchedule",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantDeleteSchedule.model_validate(data)
+
+    async def assistant_run_schedule(
+        self, id: Any, **kwargs: Any
+    ) -> AssistantRunSchedule:
+        query = gql("""
+            mutation AssistantRunSchedule($id: uuid!) {
+              assistant_run_schedule(id: $id) {
+                conversation_id
+                turn_id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query,
+            operation_name="AssistantRunSchedule",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return AssistantRunSchedule.model_validate(data)
+
+    async def forget_all_facts(self, **kwargs: Any) -> ForgetAllFacts:
+        query = gql("""
+            mutation ForgetAllFacts {
+              delete_assistant_memory(where: {}) {
+                affected_rows
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query, operation_name="ForgetAllFacts", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return ForgetAllFacts.model_validate(data)
+
+    async def get_saved_facts(self, ids: list[Any], **kwargs: Any) -> GetSavedFacts:
+        query = gql("""
+            query GetSavedFacts($ids: [uuid!]!) {
+              assistant_memory(where: {id: {_in: $ids}}) {
+                id
+                text
+              }
+            }
+            """)
+        variables: dict[str, object] = {"ids": ids}
+        response = await self.execute(
+            query=query, operation_name="GetSavedFacts", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetSavedFacts.model_validate(data)
+
+    async def get_message_ratings(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> GetMessageRatings:
+        query = gql("""
+            query GetMessageRatings($conversation_id: uuid!) {
+              message_ratings(where: {message: {conversation_id: {_eq: $conversation_id}}}) {
+                message_id
+                rating
+              }
+            }
+            """)
+        variables: dict[str, object] = {"conversation_id": conversation_id}
+        response = await self.execute(
+            query=query,
+            operation_name="GetMessageRatings",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetMessageRatings.model_validate(data)
+
+    async def rate_message(
+        self, message_id: Any, rating: str, **kwargs: Any
+    ) -> RateMessage:
+        query = gql("""
+            mutation RateMessage($message_id: uuid!, $rating: String!) {
+              insert_message_ratings_one(
+                object: {message_id: $message_id, rating: $rating}
+                on_conflict: {constraint: message_ratings_pkey, update_columns: [rating]}
+              ) {
+                message_id
+                rating
+              }
+            }
+            """)
+        variables: dict[str, object] = {"message_id": message_id, "rating": rating}
+        response = await self.execute(
+            query=query, operation_name="RateMessage", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return RateMessage.model_validate(data)
+
+    async def clear_message_rating(
+        self, message_id: Any, **kwargs: Any
+    ) -> ClearMessageRating:
+        query = gql("""
+            mutation ClearMessageRating($message_id: uuid!) {
+              delete_message_ratings(where: {message_id: {_eq: $message_id}}) {
+                affected_rows
+              }
+            }
+            """)
+        variables: dict[str, object] = {"message_id": message_id}
+        response = await self.execute(
+            query=query,
+            operation_name="ClearMessageRating",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return ClearMessageRating.model_validate(data)
+
+    async def get_chat_projects(self, chat_id: Any, **kwargs: Any) -> GetChatProjects:
+        query = gql("""
+            query GetChatProjects($chat_id: uuid!) {
+              projects(where: {chat_id: {_eq: $chat_id}}, order_by: [{created_at: asc}]) {
+                id
+                chat_id
+                size_bytes
+                created_at
+                updated_at
+                view
+              }
+            }
+            """)
+        variables: dict[str, object] = {"chat_id": chat_id}
+        response = await self.execute(
+            query=query, operation_name="GetChatProjects", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetChatProjects.model_validate(data)
+
+    async def get_project(self, id: Any, **kwargs: Any) -> GetProject:
+        query = gql("""
+            query GetProject($id: uuid!) {
+              projects_by_pk(id: $id) {
+                id
+                chat_id
+                size_bytes
+                created_at
+                updated_at
+                view
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="GetProject", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetProject.model_validate(data)
+
+    async def delete_project(self, id: Any, **kwargs: Any) -> DeleteProject:
+        query = gql("""
+            mutation DeleteProject($id: uuid!) {
+              delete_projects_by_pk(id: $id) {
+                id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="DeleteProject", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return DeleteProject.model_validate(data)
+
     async def login(
         self,
         email: str,
@@ -812,7 +2587,6 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 success
                 message
                 token
-                affiliate_id
               }
             }
             """)
@@ -846,7 +2620,6 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 success
                 message
                 token
-                affiliate_id
               }
             }
             """)
@@ -1025,6 +2798,96 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return ResetPassword.model_validate(data)
 
+    async def get_credit_packs(self, **kwargs: Any) -> GetCreditPacks:
+        query = gql("""
+            query GetCreditPacks {
+              credit_packs(order_by: {sort_order: asc}) {
+                id
+                slug
+                name
+                sort_order
+                translations {
+                  locale
+                  name
+                }
+                versions(where: {is_current: {_eq: true}}, limit: 1) {
+                  id
+                  price_cents
+                  credits
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query, operation_name="GetCreditPacks", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetCreditPacks.model_validate(data)
+
+    async def get_storage_tiers(self, **kwargs: Any) -> GetStorageTiers:
+        query = gql("""
+            query GetStorageTiers {
+              storage_tiers(order_by: {min_purchased_mc: asc}) {
+                slug
+                min_purchased_mc
+                max_storage_bytes
+                max_upload_bytes
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query, operation_name="GetStorageTiers", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetStorageTiers.model_validate(data)
+
+    async def get_welcome_grant(self, **kwargs: Any) -> GetWelcomeGrant:
+        query = gql("""
+            query GetWelcomeGrant {
+              welcome_grants_by_pk(slug: "signup") {
+                credits_mc
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query, operation_name="GetWelcomeGrant", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetWelcomeGrant.model_validate(data)
+
+    async def get_localized_prices(
+        self, country: str, **kwargs: Any
+    ) -> GetLocalizedPrices:
+        query = gql("""
+            query GetLocalizedPrices($country: String!) {
+              localized_product_prices(where: {country: {_eq: $country}}) {
+                product_kind
+                product_slug
+                country
+                currency
+                usd_price_cents
+                converted_price
+              }
+              countries(order_by: {name: asc}) {
+                code
+                name
+                currency
+              }
+            }
+            """)
+        variables: dict[str, object] = {"country": country}
+        response = await self.execute(
+            query=query,
+            operation_name="GetLocalizedPrices",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetLocalizedPrices.model_validate(data)
+
     async def get_credit_balance(self, **kwargs: Any) -> GetCreditBalance:
         query = gql("""
             query GetCreditBalance {
@@ -1058,6 +2921,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 pipeline_name
                 status
                 reservation_mc
+                conversation_id
               }
             }
             """)
@@ -1075,23 +2939,19 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         self,
         provider: str,
         attempt_id: Any,
-        credit_pack_slug: Union[Optional[str], UnsetType] = UNSET,
-        plan_slug: Union[Optional[str], UnsetType] = UNSET,
+        credit_pack_slug: str,
         currency_id: Union[Optional[str], UnsetType] = UNSET,
         country: Union[Optional[str], UnsetType] = UNSET,
-        recurring_consent: Union[Optional[bool], UnsetType] = UNSET,
         **kwargs: Any,
     ) -> CreatePayment:
         query = gql("""
-            mutation CreatePayment($provider: String!, $attempt_id: uuid!, $credit_pack_slug: String, $plan_slug: String, $currency_id: String, $country: String, $recurring_consent: Boolean) {
+            mutation CreatePayment($provider: String!, $attempt_id: uuid!, $credit_pack_slug: String!, $currency_id: String, $country: String) {
               create_payment(
                 provider: $provider
                 attempt_id: $attempt_id
                 credit_pack_slug: $credit_pack_slug
-                plan_slug: $plan_slug
                 currency_id: $currency_id
                 country: $country
-                recurring_consent: $recurring_consent
               ) {
                 success
                 payment_id
@@ -1124,10 +2984,8 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             "provider": provider,
             "attempt_id": attempt_id,
             "credit_pack_slug": credit_pack_slug,
-            "plan_slug": plan_slug,
             "currency_id": currency_id,
             "country": country,
-            "recurring_consent": recurring_consent,
         }
         response = await self.execute(
             query=query, operation_name="CreatePayment", variables=variables, **kwargs
@@ -1135,13 +2993,10 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return CreatePayment.model_validate(data)
 
-    async def get_user_subscription_credits(
-        self, **kwargs: Any
-    ) -> GetUserSubscriptionCredits:
+    async def get_expiring_credits(self, **kwargs: Any) -> GetExpiringCredits:
         query = gql("""
-            query GetUserSubscriptionCredits {
+            query GetExpiringCredits {
               user_credit_balance_breakdown {
-                subscription_mc
                 retry_mc
                 expiring_mc
                 next_expiry_at
@@ -1151,12 +3006,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         variables: dict[str, object] = {}
         response = await self.execute(
             query=query,
-            operation_name="GetUserSubscriptionCredits",
+            operation_name="GetExpiringCredits",
             variables=variables,
             **kwargs,
         )
         data = self.get_data(response)
-        return GetUserSubscriptionCredits.model_validate(data)
+        return GetExpiringCredits.model_validate(data)
 
     async def get_crypto_payment_currencies(
         self, provider: str, **kwargs: Any
@@ -1253,6 +3108,26 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return GetPayments.model_validate(data)
 
+    async def provider_terms(self, **kwargs: Any) -> ProviderTerms:
+        query = gql("""
+            query ProviderTerms {
+              providers(where: {terms_url: {_is_null: false}}, order_by: {label: asc}) {
+                slug
+                label
+                terms_url
+                acceptable_use_url
+                privacy_url
+                terms_verified_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query, operation_name="ProviderTerms", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return ProviderTerms.model_validate(data)
+
     async def models(self, **kwargs: Any) -> Models:
         query = gql("""
             query Models {
@@ -1275,6 +3150,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 sort_order
                 capabilities {
                   capability_slug
+                }
+                content_restrictions(order_by: {restriction_slug: asc}) {
+                  restriction_slug
+                  source_url
+                  restriction {
+                    description
+                  }
                 }
                 pipeline_models(order_by: {sort_order: asc}) {
                   pipeline_slug
@@ -1384,7 +3266,6 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 fee_bps
                 price_source
                 sort_order
-                supports_recurring
               }
             }
             """)
@@ -1405,7 +3286,10 @@ class Pipe2GraphQLClient(AsyncBaseClient):
     async def get_pipelines(self, **kwargs: Any) -> GetPipelines:
         query = gql("""
             query GetPipelines {
-              pipelines(where: {is_active: {_eq: true}}, order_by: {sort_order: asc}) {
+              pipelines(
+                where: {is_active: {_eq: true}, internal: {_eq: false}}
+                order_by: {sort_order: asc}
+              ) {
                 id
                 slug
                 name
@@ -1416,6 +3300,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 providers
                 models
                 input_schema
+                parameter_aliases(where: {side: {_eq: "input"}}) {
+                  alias
+                  name
+                  value_map
+                  number_scale
+                  numeric_string
+                }
                 ui_schema
                 output_schema
                 seo_content
@@ -1423,6 +3314,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 tags
                 hints
                 cancellable
+                api_only
                 translations {
                   locale
                   name
@@ -1432,22 +3324,28 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   hints
                   form_i18n
                 }
-                examples(order_by: [{sort_order: asc}, {created_at: asc}]) {
+                shares(
+                  where: {featured_rank: {_is_null: false}, status: {_eq: "active"}, visibility: {_eq: "public"}}
+                  order_by: [{featured_rank: asc}, {created_at: asc}]
+                ) {
                   id
+                  slug
                   title
                   caption
-                  output_url
-                  output_kind
-                  input_url
-                  input_kind
                   content
+                  content_kind
                   inputs
-                  thumbnail_url
                   model_slug
                   model {
                     slug
                     label
                     public_name
+                  }
+                  media(order_by: {position: asc}) {
+                    role
+                    kind
+                    url
+                    poster_url
                   }
                   translations {
                     locale
@@ -1465,6 +3363,25 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return GetPipelines.model_validate(data)
 
+    async def get_pipeline_slug_aliases(self, **kwargs: Any) -> GetPipelineSlugAliases:
+        query = gql("""
+            query GetPipelineSlugAliases {
+              pipeline_slug_aliases(order_by: {slug: asc}) {
+                slug
+                pipeline_slug
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetPipelineSlugAliases",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetPipelineSlugAliases.model_validate(data)
+
     async def get_pipelines_list(
         self,
         limit: Union[Optional[int], UnsetType] = UNSET,
@@ -1474,7 +3391,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         query = gql("""
             query GetPipelinesList($limit: Int = 20, $offset: Int = 0) {
               pipelines(
-                where: {is_active: {_eq: true}}
+                where: {is_active: {_eq: true}, internal: {_eq: false}}
                 order_by: {sort_order: asc}
                 limit: $limit
                 offset: $offset
@@ -1491,6 +3408,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 tags
                 hints
                 cancellable
+                api_only
               }
             }
             """)
@@ -1514,7 +3432,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         query = gql("""
             query SearchPipelines($limit: Int = 20, $offset: Int = 0, $search: String = "%%") {
               pipelines(
-                where: {_and: [{is_active: {_eq: true}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
+                where: {_and: [{is_active: {_eq: true}}, {internal: {_eq: false}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
                 order_by: [{sort_order: asc}, {slug: asc}]
                 limit: $limit
                 offset: $offset
@@ -1538,7 +3456,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 }
               }
               pipelines_aggregate(
-                where: {_and: [{is_active: {_eq: true}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
+                where: {_and: [{is_active: {_eq: true}}, {internal: {_eq: false}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
               ) {
                 aggregate {
                   count
@@ -1560,7 +3478,10 @@ class Pipe2GraphQLClient(AsyncBaseClient):
     async def get_pipeline_by_slug(self, slug: str, **kwargs: Any) -> GetPipelineBySlug:
         query = gql("""
             query GetPipelineBySlug($slug: String!) {
-              pipelines(where: {slug: {_eq: $slug}, is_active: {_eq: true}}, limit: 1) {
+              pipelines(
+                where: {slug: {_eq: $slug}, is_active: {_eq: true}, internal: {_eq: false}}
+                limit: 1
+              ) {
                 id
                 slug
                 name
@@ -1571,6 +3492,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 providers
                 models
                 input_schema
+                parameter_aliases(where: {side: {_eq: "input"}}) {
+                  alias
+                  name
+                  value_map
+                  number_scale
+                  numeric_string
+                }
                 ui_schema
                 output_schema
                 tags
@@ -1605,6 +3533,9 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 reservation_mc
                 estimated_mc
                 is_metered
+                estimate_is_partial
+                ceiling_mc
+                length_unknown
                 routed_model
                 routed_reason_code
                 routed_reason_params
@@ -1672,6 +3603,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 from_mc
                 to_mc
                 metered
+                estimate_is_partial
               }
             }
             """)
@@ -1699,6 +3631,41 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return RunPipeline.model_validate(data)
+
+    async def improve_prompt(
+        self,
+        pipeline: str,
+        text: str,
+        model: Union[Optional[str], UnsetType] = UNSET,
+        mode: Union[Optional[str], UnsetType] = UNSET,
+        references: Union[Optional[list[str]], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> ImprovePrompt:
+        query = gql("""
+            mutation ImprovePrompt($pipeline: String!, $text: String!, $model: String, $mode: String, $references: [String!]) {
+              improve_prompt(
+                pipeline: $pipeline
+                text: $text
+                model: $model
+                mode: $mode
+                references: $references
+              ) {
+                text
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "pipeline": pipeline,
+            "text": text,
+            "model": model,
+            "mode": mode,
+            "references": references,
+        }
+        response = await self.execute(
+            query=query, operation_name="ImprovePrompt", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return ImprovePrompt.model_validate(data)
 
     async def cancel_pipeline_run(
         self, run_id: str, **kwargs: Any
@@ -1732,15 +3699,25 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 credits_charged
                 parent_run_id
                 agent_actual_credits_mc
+                started_at
                 created_at
                 completed_at
                 share_token
                 share_watermark
+                conversation_id
+                pipeline_name
                 pipeline {
                   name
                   slug
                   output_schema
                   input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
                   ui_schema
                   cancellable
                   translations {
@@ -1770,6 +3747,70 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return GetPipelineRun.model_validate(data)
 
+    async def get_dashboard_run(self, id: Any, **kwargs: Any) -> GetDashboardRun:
+        query = gql("""
+            query GetDashboardRun($id: uuid!) {
+              pipeline_runs_by_pk(id: $id) {
+                id
+                status
+                input
+                output
+                error_message
+                credits_charged
+                parent_run_id
+                agent_actual_credits_mc
+                started_at
+                created_at
+                completed_at
+                share_token
+                share_watermark
+                conversation_id
+                conversation {
+                  id
+                  title
+                }
+                pipeline_name
+                pipeline {
+                  name
+                  slug
+                  output_schema
+                  input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
+                  ui_schema
+                  cancellable
+                  translations {
+                    locale
+                    name
+                  }
+                }
+                assets {
+                  id
+                  type
+                  url
+                  thumbnail_url
+                  created_at
+                }
+                workflow_execution {
+                  status
+                  start_time
+                  close_time
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="GetDashboardRun", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetDashboardRun.model_validate(data)
+
     async def get_pipeline_runs(
         self,
         limit: Union[Optional[int], UnsetType] = UNSET,
@@ -1791,6 +3832,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   slug
                   output_schema
                   input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
                   ui_schema
                   cancellable
                   translations {
@@ -1798,6 +3846,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                     name
                   }
                 }
+                pipeline_name
                 status
                 input
                 output
@@ -1805,10 +3854,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 credits_charged
                 parent_run_id
                 agent_actual_credits_mc
+                started_at
                 created_at
                 completed_at
                 share_token
                 share_watermark
+                conversation_id
                 workflow_execution {
                   status
                   start_time
@@ -1830,6 +3881,16 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   }
                 }
               }
+              charged: pipeline_runs_aggregate(
+                where: {_and: [$where, {status: {_in: ["completed", "cancelled"]}}]}
+              ) {
+                aggregate {
+                  sum {
+                    credits_charged
+                    agent_actual_credits_mc
+                  }
+                }
+              }
             }
             """)
         variables: dict[str, object] = {
@@ -1842,6 +3903,106 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return GetPipelineRuns.model_validate(data)
+
+    async def get_dashboard_runs(
+        self,
+        limit: Union[Optional[int], UnsetType] = UNSET,
+        offset: Union[Optional[int], UnsetType] = UNSET,
+        where: Union[Optional[pipeline_runs_bool_exp], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetDashboardRuns:
+        query = gql("""
+            query GetDashboardRuns($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs_bool_exp = {}) {
+              pipeline_runs(
+                order_by: {created_at: desc}
+                limit: $limit
+                offset: $offset
+                where: $where
+              ) {
+                id
+                pipeline {
+                  name
+                  slug
+                  output_schema
+                  input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
+                  ui_schema
+                  cancellable
+                  translations {
+                    locale
+                    name
+                  }
+                }
+                pipeline_name
+                status
+                input
+                output
+                error_message
+                credits_charged
+                parent_run_id
+                agent_actual_credits_mc
+                started_at
+                created_at
+                completed_at
+                share_token
+                share_watermark
+                conversation_id
+                conversation {
+                  id
+                  title
+                }
+                workflow_execution {
+                  status
+                  start_time
+                  close_time
+                }
+              }
+              pipeline_runs_aggregate(where: $where) {
+                aggregate {
+                  count
+                }
+              }
+              completed: pipeline_runs_aggregate(
+                where: {_and: [$where, {status: {_eq: "completed"}}]}
+              ) {
+                aggregate {
+                  count
+                  sum {
+                    credits_charged
+                  }
+                }
+              }
+              charged: pipeline_runs_aggregate(
+                where: {_and: [$where, {status: {_in: ["completed", "cancelled"]}}]}
+              ) {
+                aggregate {
+                  sum {
+                    credits_charged
+                    agent_actual_credits_mc
+                  }
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "limit": limit,
+            "offset": offset,
+            "where": where,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="GetDashboardRuns",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetDashboardRuns.model_validate(data)
 
     async def get_pipeline_runs_by_slug(
         self,
@@ -1865,6 +4026,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   slug
                   output_schema
                   input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
                   ui_schema
                   cancellable
                 }
@@ -1874,10 +4042,16 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 credits_charged
                 parent_run_id
                 agent_actual_credits_mc
+                started_at
                 created_at
                 completed_at
                 share_token
                 share_watermark
+                conversation_id
+                conversation {
+                  id
+                  title
+                }
                 assets {
                   id
                   type
@@ -1911,7 +4085,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         query = gql("""
             query GetActivePipelineRuns {
               pipeline_runs(
-                where: {status: {_in: ["pending", "running"]}}
+                where: {status: {_in: ["pending", "running"]}, internal: {_eq: false}}
                 order_by: {created_at: desc}
                 limit: 10
               ) {
@@ -1925,7 +4099,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 }
               }
               active_count: pipeline_runs_aggregate(
-                where: {status: {_in: ["pending", "running"]}}
+                where: {status: {_in: ["pending", "running"]}, internal: {_eq: false}}
               ) {
                 aggregate {
                   count
@@ -1995,207 +4169,347 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return GetDispatchBlocks.model_validate(data)
 
-    async def get_plans(self, **kwargs: Any) -> GetPlans:
+    async def get_share(self, slug: str, **kwargs: Any) -> GetShare:
         query = gql("""
-            query GetPlans {
-              plans(order_by: {sort_order: asc}) {
+            query GetShare($slug: String!) {
+              shares(where: {slug: {_eq: $slug}, status: {_eq: "active"}}, limit: 1) {
                 id
                 slug
-                name
-                description
-                features
-                sort_order
+                title
+                caption
+                content
+                content_kind
+                inputs
+                model_slug
+                model {
+                  slug
+                  label
+                  public_name
+                }
+                credits_mc
+                ceiling_mc
+                media(order_by: {position: asc}) {
+                  role
+                  kind
+                  url
+                  poster_url
+                  width
+                  height
+                  duration_sec
+                }
                 translations {
                   locale
-                  name
-                  description
-                  features
+                  title
+                  caption
                 }
-                versions(where: {is_current: {_eq: true}}, limit: 1) {
-                  id
-                  whop_plan_id
-                  price_cents
-                  monthly_credits
-                  max_storage_bytes
-                  max_upload_bytes
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {}
-        response = await self.execute(
-            query=query, operation_name="GetPlans", variables=variables, **kwargs
-        )
-        data = self.get_data(response)
-        return GetPlans.model_validate(data)
-
-    async def get_credit_packs(self, **kwargs: Any) -> GetCreditPacks:
-        query = gql("""
-            query GetCreditPacks {
-              credit_packs(order_by: {sort_order: asc}) {
-                id
-                slug
-                name
-                sort_order
-                translations {
-                  locale
-                  name
-                }
-                versions(where: {is_current: {_eq: true}}, limit: 1) {
-                  id
-                  whop_plan_id
-                  price_cents
-                  credits
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {}
-        response = await self.execute(
-            query=query, operation_name="GetCreditPacks", variables=variables, **kwargs
-        )
-        data = self.get_data(response)
-        return GetCreditPacks.model_validate(data)
-
-    async def get_localized_prices(
-        self, country: str, **kwargs: Any
-    ) -> GetLocalizedPrices:
-        query = gql("""
-            query GetLocalizedPrices($country: String!) {
-              localized_product_prices(where: {country: {_eq: $country}}) {
-                product_kind
-                product_slug
-                country
-                currency
-                usd_price_cents
-                converted_price
-              }
-              countries(order_by: {name: asc}) {
-                code
-                name
-                currency
-              }
-            }
-            """)
-        variables: dict[str, object] = {"country": country}
-        response = await self.execute(
-            query=query,
-            operation_name="GetLocalizedPrices",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return GetLocalizedPrices.model_validate(data)
-
-    async def get_subscription(self, **kwargs: Any) -> GetSubscription:
-        query = gql("""
-            query GetSubscription {
-              subscriptions(where: {status: {_in: ["active", "past_due"]}}, limit: 1) {
-                id
-                plan_id
-                plan_version_id
-                status
-                period_start
-                period_end
-                cancel_at_period_end
-                metadata
-                plan {
+                is_official
+                visibility
+                watermark
+                published_at
+                pipeline {
                   slug
                   name
-                  sort_order
-                }
-                plan_version {
-                  id
-                  version
-                  monthly_credits
-                  price_cents
-                  max_storage_bytes
-                  max_upload_bytes
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {}
-        response = await self.execute(
-            query=query, operation_name="GetSubscription", variables=variables, **kwargs
-        )
-        data = self.get_data(response)
-        return GetSubscription.model_validate(data)
-
-    async def get_pending_subscription_plan_change(
-        self, **kwargs: Any
-    ) -> GetPendingSubscriptionPlanChange:
-        query = gql("""
-            query GetPendingSubscriptionPlanChange {
-              subscription_plan_changes(where: {status: {_eq: "pending"}}, limit: 1) {
-                id
-                kind
-                status
-                effective_at
-                to_plan_version {
-                  id
-                  plan {
-                    slug
+                  translations {
+                    locale
                     name
-                    sort_order
                   }
                 }
               }
             }
             """)
-        variables: dict[str, object] = {}
+        variables: dict[str, object] = {"slug": slug}
         response = await self.execute(
-            query=query,
-            operation_name="GetPendingSubscriptionPlanChange",
-            variables=variables,
-            **kwargs,
+            query=query, operation_name="GetShare", variables=variables, **kwargs
         )
         data = self.get_data(response)
-        return GetPendingSubscriptionPlanChange.model_validate(data)
+        return GetShare.model_validate(data)
 
-    async def schedule_subscription_plan_change(
-        self, plan_slug: str, **kwargs: Any
-    ) -> ScheduleSubscriptionPlanChange:
+    async def official_shares(self, **kwargs: Any) -> OfficialShares:
         query = gql("""
-            mutation ScheduleSubscriptionPlanChange($plan_slug: String!) {
-              schedule_subscription_plan_change(plan_slug: $plan_slug) {
-                success
-                change_id
-                status
-                effective_at
-              }
-            }
-            """)
-        variables: dict[str, object] = {"plan_slug": plan_slug}
-        response = await self.execute(
-            query=query,
-            operation_name="ScheduleSubscriptionPlanChange",
-            variables=variables,
-            **kwargs,
-        )
-        data = self.get_data(response)
-        return ScheduleSubscriptionPlanChange.model_validate(data)
-
-    async def cancel_subscription_plan_change(
-        self, **kwargs: Any
-    ) -> CancelSubscriptionPlanChange:
-        query = gql("""
-            mutation CancelSubscriptionPlanChange {
-              cancel_subscription_plan_change {
-                success
-                cancelled
+            query OfficialShares {
+              shares(
+                where: {is_official: {_eq: true}, visibility: {_eq: "public"}, status: {_eq: "active"}}
+                order_by: {published_at: desc}
+              ) {
+                slug
+                updated_at
+                translations {
+                  locale
+                }
               }
             }
             """)
         variables: dict[str, object] = {}
         response = await self.execute(
+            query=query, operation_name="OfficialShares", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return OfficialShares.model_validate(data)
+
+    async def get_my_style_kits(
+        self,
+        where: Union[Optional[style_kits_bool_exp], UnsetType] = UNSET,
+        limit: Union[Optional[int], UnsetType] = UNSET,
+        offset: Union[Optional[int], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetMyStyleKits:
+        query = gql("""
+            query GetMyStyleKits($where: style_kits_bool_exp = {}, $limit: Int = 20, $offset: Int = 0) {
+              style_kits(
+                where: $where
+                order_by: [{is_builtin: desc}, {sort_order: asc}, {updated_at: desc}]
+                limit: $limit
+                offset: $offset
+              ) {
+                id
+                slug
+                name
+                summary
+                category
+                input_mode
+                style_markdown
+                reference_asset_ids
+                source_project_id
+                is_builtin
+                preview_poster_url
+                preview_video_url
+                before_poster_url
+                before_video_url
+                prompt_hint
+                featured
+                tags
+                i18n
+                example_slug
+                sort_order
+                created_at
+                updated_at
+              }
+              style_kits_aggregate(where: $where) {
+                aggregate {
+                  count
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "where": where,
+            "limit": limit,
+            "offset": offset,
+        }
+        response = await self.execute(
+            query=query, operation_name="GetMyStyleKits", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetMyStyleKits.model_validate(data)
+
+    async def get_available_style_kits(
+        self,
+        limit: Union[Optional[int], UnsetType] = UNSET,
+        offset: Union[Optional[int], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetAvailableStyleKits:
+        query = gql("""
+            query GetAvailableStyleKits($limit: Int = 50, $offset: Int = 0) {
+              style_kits(
+                order_by: [{is_builtin: desc}, {sort_order: asc}, {updated_at: desc}]
+                limit: $limit
+                offset: $offset
+              ) {
+                id
+                slug
+                name
+                summary
+                category
+                input_mode
+                style_markdown
+                reference_asset_ids
+                source_project_id
+                is_builtin
+                preview_poster_url
+                preview_video_url
+                before_poster_url
+                before_video_url
+                prompt_hint
+                featured
+                tags
+                i18n
+                example_slug
+                sort_order
+                created_at
+                updated_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"limit": limit, "offset": offset}
+        response = await self.execute(
             query=query,
-            operation_name="CancelSubscriptionPlanChange",
+            operation_name="GetAvailableStyleKits",
             variables=variables,
             **kwargs,
         )
         data = self.get_data(response)
-        return CancelSubscriptionPlanChange.model_validate(data)
+        return GetAvailableStyleKits.model_validate(data)
+
+    async def get_builtin_style_presets(self, **kwargs: Any) -> GetBuiltinStylePresets:
+        query = gql("""
+            query GetBuiltinStylePresets {
+              style_kits(where: {is_builtin: {_eq: true}}, order_by: [{sort_order: asc}]) {
+                id
+                slug
+                name
+                summary
+                category
+                input_mode
+                preview_poster_url
+                preview_video_url
+                before_poster_url
+                before_video_url
+                prompt_hint
+                featured
+                tags
+                i18n
+                example_slug
+                is_builtin
+                sort_order
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetBuiltinStylePresets",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetBuiltinStylePresets.model_validate(data)
+
+    async def get_style_kit_by_id(self, id: Any, **kwargs: Any) -> GetStyleKitById:
+        query = gql("""
+            query GetStyleKitById($id: uuid!) {
+              style_kits_by_pk(id: $id) {
+                id
+                slug
+                name
+                summary
+                category
+                input_mode
+                style_markdown
+                reference_asset_ids
+                source_project_id
+                is_builtin
+                preview_poster_url
+                preview_video_url
+                before_poster_url
+                before_video_url
+                prompt_hint
+                featured
+                tags
+                i18n
+                example_slug
+                sort_order
+                created_at
+                updated_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="GetStyleKitById", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetStyleKitById.model_validate(data)
+
+    async def create_style_kit(
+        self, object_: style_kits_insert_input, **kwargs: Any
+    ) -> CreateStyleKit:
+        query = gql("""
+            mutation CreateStyleKit($object: style_kits_insert_input!) {
+              insert_style_kits_one(object: $object) {
+                id
+                slug
+                name
+                summary
+                category
+                input_mode
+                style_markdown
+                reference_asset_ids
+                source_project_id
+                is_builtin
+                preview_poster_url
+                preview_video_url
+                before_poster_url
+                before_video_url
+                prompt_hint
+                featured
+                tags
+                i18n
+                example_slug
+                sort_order
+                created_at
+                updated_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"object": object_}
+        response = await self.execute(
+            query=query, operation_name="CreateStyleKit", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return CreateStyleKit.model_validate(data)
+
+    async def update_style_kit(
+        self, id: Any, set_: style_kits_set_input, **kwargs: Any
+    ) -> UpdateStyleKit:
+        query = gql("""
+            mutation UpdateStyleKit($id: uuid!, $set: style_kits_set_input!) {
+              update_style_kits_by_pk(pk_columns: {id: $id}, _set: $set) {
+                id
+                slug
+                name
+                summary
+                category
+                input_mode
+                style_markdown
+                reference_asset_ids
+                source_project_id
+                is_builtin
+                preview_poster_url
+                preview_video_url
+                before_poster_url
+                before_video_url
+                prompt_hint
+                featured
+                tags
+                i18n
+                example_slug
+                sort_order
+                created_at
+                updated_at
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id, "set": set_}
+        response = await self.execute(
+            query=query, operation_name="UpdateStyleKit", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return UpdateStyleKit.model_validate(data)
+
+    async def delete_style_kit(self, id: Any, **kwargs: Any) -> DeleteStyleKit:
+        query = gql("""
+            mutation DeleteStyleKit($id: uuid!) {
+              delete_style_kits_by_pk(id: $id) {
+                id
+              }
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query, operation_name="DeleteStyleKit", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return DeleteStyleKit.model_validate(data)
 
     async def watch_pipeline_run(
         self, run_id: Any, **kwargs: Any
@@ -2218,6 +4532,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   slug
                   output_schema
                   input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
                   ui_schema
                   cancellable
                 }
@@ -2245,7 +4566,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         query = gql("""
             subscription WatchActivePipelineRuns {
               pipeline_runs(
-                where: {status: {_in: ["pending", "running"]}}
+                where: {status: {_in: ["pending", "running"]}, internal: {_eq: false}}
                 order_by: {created_at: desc}
                 limit: 10
               ) {
@@ -2290,6 +4611,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   slug
                   output_schema
                   input_schema
+                  parameter_aliases(where: {side: {_eq: "input"}}) {
+                    alias
+                    name
+                    value_map
+                    number_scale
+                    numeric_string
+                  }
                   ui_schema
                   cancellable
                 }
@@ -2297,6 +4625,8 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 output
                 error_message
                 credits_charged
+                parent_run_id
+                agent_actual_credits_mc
                 created_at
                 completed_at
                 share_token

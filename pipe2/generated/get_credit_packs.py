@@ -26,7 +26,6 @@ class GetCreditPacksCreditPacksTranslations(BaseModel):
 
 class GetCreditPacksCreditPacksVersions(BaseModel):
     id: Any
-    whop_plan_id: Optional[str]
     price_cents: int
     credits: int
 

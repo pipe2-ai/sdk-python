@@ -13,12 +13,15 @@ class affiliate_codes_select_column(str, Enum):
     redirect_path = "redirect_path"
 
 
-class affiliates_select_column(str, Enum):
+class affiliate_terms_select_column(str, Enum):
     commission_percent = "commission_percent"
+    slug = "slug"
+
+
+class affiliates_select_column(str, Enum):
     created_at = "created_at"
     id = "id"
     is_active = "is_active"
-    whop_affiliate_id = "whop_affiliate_id"
 
 
 class asset_imports_select_column(str, Enum):
@@ -36,10 +39,24 @@ class asset_imports_select_column(str, Enum):
     total_bytes = "total_bytes"
 
 
+class asset_tag_counts_select_column(str, Enum):
+    asset_count = "asset_count"
+    tag = "tag"
+    type_ = "type"
+
+
+class asset_tags_select_column(str, Enum):
+    asset_id = "asset_id"
+    tag = "tag"
+    type_ = "type"
+
+
 class assets_select_column(str, Enum):
     created_at = "created_at"
     duration_sec = "duration_sec"
+    hidden_in_library = "hidden_in_library"
     id = "id"
+    last_used_at = "last_used_at"
     metadata = "metadata"
     pipeline_run_id = "pipeline_run_id"
     preview_frames = "preview_frames"
@@ -48,6 +65,68 @@ class assets_select_column(str, Enum):
     thumbnail_url = "thumbnail_url"
     type_ = "type"
     url = "url"
+
+
+class assistant_memory_select_column(str, Enum):
+    created_at = "created_at"
+    id = "id"
+    source_message_id = "source_message_id"
+    text = "text"
+
+
+class assistant_schedules_select_column(str, Enum):
+    asset_ids = "asset_ids"
+    at_time = "at_time"
+    cadence = "cadence"
+    conversation_id = "conversation_id"
+    created_at = "created_at"
+    id = "id"
+    last_run_at = "last_run_at"
+    max_month_mc = "max_month_mc"
+    max_run_mc = "max_run_mc"
+    month_day = "month_day"
+    next_run_at = "next_run_at"
+    paused_reason = "paused_reason"
+    status = "status"
+    task = "task"
+    timezone = "timezone"
+    title = "title"
+    updated_at = "updated_at"
+    weekday = "weekday"
+
+
+class assistant_settings_constraint(str, Enum):
+    assistant_settings_pkey = "assistant_settings_pkey"
+
+
+class assistant_settings_select_column(str, Enum):
+    memory_enabled = "memory_enabled"
+    no_ask_mc = "no_ask_mc"
+    plan_cap_mc = "plan_cap_mc"
+    updated_at = "updated_at"
+
+
+class assistant_settings_update_column(str, Enum):
+    memory_enabled = "memory_enabled"
+    no_ask_mc = "no_ask_mc"
+    plan_cap_mc = "plan_cap_mc"
+
+
+class content_restrictions_select_column(str, Enum):
+    applies_to = "applies_to"
+    description = "description"
+    slug = "slug"
+
+
+class conversations_select_column(str, Enum):
+    archived_at = "archived_at"
+    created_at = "created_at"
+    id = "id"
+    last_line = "last_line"
+    last_message_at = "last_message_at"
+    last_seen_at = "last_seen_at"
+    title = "title"
+    updated_at = "updated_at"
 
 
 class countries_select_column(str, Enum):
@@ -82,7 +161,6 @@ class credit_pack_versions_select_column(str, Enum):
     is_current = "is_current"
     price_cents = "price_cents"
     version = "version"
-    whop_plan_id = "whop_plan_id"
 
 
 class credit_packs_select_column(str, Enum):
@@ -140,9 +218,51 @@ class localized_product_prices_select_column(str, Enum):
     usd_price_cents = "usd_price_cents"
 
 
+class message_chunks_select_column(str, Enum):
+    created_at = "created_at"
+    seq = "seq"
+    text = "text"
+    turn_id = "turn_id"
+
+
+class message_ratings_constraint(str, Enum):
+    message_ratings_pkey = "message_ratings_pkey"
+
+
+class message_ratings_select_column(str, Enum):
+    created_at = "created_at"
+    message_id = "message_id"
+    rating = "rating"
+    updated_at = "updated_at"
+
+
+class message_ratings_update_column(str, Enum):
+    rating = "rating"
+
+
+class messages_select_column(str, Enum):
+    conversation_id = "conversation_id"
+    created_at = "created_at"
+    id = "id"
+    kind = "kind"
+    parts = "parts"
+    role = "role"
+    seq = "seq"
+    status = "status"
+    text = "text"
+    turn_id = "turn_id"
+
+
 class model_capabilities_select_column(str, Enum):
     capability_slug = "capability_slug"
     model_slug = "model_slug"
+
+
+class model_content_restrictions_select_column(str, Enum):
+    model_slug = "model_slug"
+    restriction_slug = "restriction_slug"
+    source_url = "source_url"
+    verified_at = "verified_at"
 
 
 class model_translations_select_column(str, Enum):
@@ -197,7 +317,6 @@ class payment_provider_resolved_row_select_column(str, Enum):
     price_source = "price_source"
     slug = "slug"
     sort_order = "sort_order"
-    supports_recurring = "supports_recurring"
 
 
 class payment_providers_select_column(str, Enum):
@@ -209,7 +328,6 @@ class payment_providers_select_column(str, Enum):
     price_source = "price_source"
     slug = "slug"
     sort_order = "sort_order"
-    supports_recurring = "supports_recurring"
 
 
 class personal_access_tokens_select_column(str, Enum):
@@ -228,33 +346,6 @@ class personal_access_tokens_select_column(str, Enum):
     window_used_mc = "window_used_mc"
 
 
-class pipeline_examples_select_column(str, Enum):
-    caption = "caption"
-    content = "content"
-    created_at = "created_at"
-    id = "id"
-    input_kind = "input_kind"
-    input_url = "input_url"
-    inputs = "inputs"
-    is_active = "is_active"
-    model_slug = "model_slug"
-    output_kind = "output_kind"
-    output_url = "output_url"
-    pipeline_id = "pipeline_id"
-    sort_order = "sort_order"
-    thumbnail_url = "thumbnail_url"
-    title = "title"
-    updated_at = "updated_at"
-
-
-class pipeline_examples_translations_select_column(str, Enum):
-    caption = "caption"
-    example_id = "example_id"
-    locale = "locale"
-    title = "title"
-    updated_at = "updated_at"
-
-
 class pipeline_models_select_column(str, Enum):
     auto_route_order = "auto_route_order"
     input_schema = "input_schema"
@@ -263,22 +354,43 @@ class pipeline_models_select_column(str, Enum):
     sort_order = "sort_order"
 
 
+class pipeline_parameter_aliases_select_column(str, Enum):
+    alias = "alias"
+    name = "name"
+    number_scale = "number_scale"
+    numeric_string = "numeric_string"
+    pipeline_slug = "pipeline_slug"
+    side = "side"
+    value_map = "value_map"
+
+
 class pipeline_runs_select_column(str, Enum):
     agent_actual_credits_mc = "agent_actual_credits_mc"
     completed_at = "completed_at"
+    conversation_id = "conversation_id"
     created_at = "created_at"
     credits_charged = "credits_charged"
+    envelope_breakdown = "envelope_breakdown"
+    envelope_checkpoint_stage = "envelope_checkpoint_stage"
     error_message = "error_message"
     id = "id"
     input = "input"
     output = "output"
     parent_run_id = "parent_run_id"
     pipeline_id = "pipeline_id"
+    plan_message_id = "plan_message_id"
+    plan_step = "plan_step"
     share_token = "share_token"
     share_watermark = "share_watermark"
     started_at = "started_at"
     status = "status"
     temporal_workflow_id = "temporal_workflow_id"
+    turn_id = "turn_id"
+
+
+class pipeline_slug_aliases_select_column(str, Enum):
+    pipeline_slug = "pipeline_slug"
+    slug = "slug"
 
 
 class pipeline_translations_select_column(str, Enum):
@@ -294,6 +406,7 @@ class pipeline_translations_select_column(str, Enum):
 
 
 class pipelines_select_column(str, Enum):
+    api_only = "api_only"
     cancellable = "cancellable"
     category = "category"
     description = "description"
@@ -301,6 +414,7 @@ class pipelines_select_column(str, Enum):
     icon_url = "icon_url"
     id = "id"
     input_schema = "input_schema"
+    internal = "internal"
     is_active = "is_active"
     models = "models"
     name = "name"
@@ -315,79 +429,162 @@ class pipelines_select_column(str, Enum):
     ui_schema = "ui_schema"
 
 
-class plan_translations_select_column(str, Enum):
-    description = "description"
-    features = "features"
-    locale = "locale"
-    name = "name"
-    plan_id = "plan_id"
+class projects_select_column(str, Enum):
+    chat_id = "chat_id"
+    created_at = "created_at"
+    id = "id"
+    size_bytes = "size_bytes"
     updated_at = "updated_at"
 
 
-class plan_versions_select_column(str, Enum):
+class providers_select_column(str, Enum):
+    acceptable_use_url = "acceptable_use_url"
+    label = "label"
+    privacy_url = "privacy_url"
+    slug = "slug"
+    terms_url = "terms_url"
+    terms_verified_at = "terms_verified_at"
+
+
+class share_media_select_column(str, Enum):
+    duration_sec = "duration_sec"
+    height = "height"
+    kind = "kind"
+    position = "position"
+    poster_url = "poster_url"
+    role = "role"
+    share_id = "share_id"
+    url = "url"
+    width = "width"
+
+
+class share_translations_select_column(str, Enum):
+    caption = "caption"
+    locale = "locale"
+    share_id = "share_id"
+    title = "title"
+    updated_at = "updated_at"
+
+
+class shares_select_column(str, Enum):
+    caption = "caption"
+    ceiling_mc = "ceiling_mc"
+    content = "content"
+    content_kind = "content_kind"
     created_at = "created_at"
-    deprecated_at = "deprecated_at"
+    credits_mc = "credits_mc"
+    featured_rank = "featured_rank"
     id = "id"
-    is_current = "is_current"
+    inputs = "inputs"
+    is_official = "is_official"
+    locale = "locale"
+    model_slug = "model_slug"
+    pipeline_id = "pipeline_id"
+    published_at = "published_at"
+    slug = "slug"
+    status = "status"
+    title = "title"
+    updated_at = "updated_at"
+    visibility = "visibility"
+    watermark = "watermark"
+
+
+class storage_tiers_select_column(str, Enum):
     max_storage_bytes = "max_storage_bytes"
     max_upload_bytes = "max_upload_bytes"
-    monthly_credits = "monthly_credits"
-    plan_id = "plan_id"
-    price_cents = "price_cents"
-    version = "version"
-    whop_plan_id = "whop_plan_id"
+    min_purchased_mc = "min_purchased_mc"
+    slug = "slug"
 
 
-class plans_select_column(str, Enum):
-    description = "description"
-    features = "features"
+class style_kits_constraint(str, Enum):
+    style_kits_builtin_slug_idx = "style_kits_builtin_slug_idx"
+    style_kits_pkey = "style_kits_pkey"
+    style_kits_user_name_idx = "style_kits_user_name_idx"
+
+
+class style_kits_select_column(str, Enum):
+    before_poster_url = "before_poster_url"
+    before_video_url = "before_video_url"
+    category = "category"
+    created_at = "created_at"
+    example_slug = "example_slug"
+    featured = "featured"
+    i18n = "i18n"
     id = "id"
+    input_mode = "input_mode"
+    is_builtin = "is_builtin"
     name = "name"
+    preview_poster_url = "preview_poster_url"
+    preview_video_url = "preview_video_url"
+    prompt_hint = "prompt_hint"
+    reference_asset_ids = "reference_asset_ids"
     slug = "slug"
     sort_order = "sort_order"
+    source_project_id = "source_project_id"
+    style_markdown = "style_markdown"
+    summary = "summary"
+    tags = "tags"
+    updated_at = "updated_at"
 
 
-class providers_select_column(str, Enum):
-    label = "label"
-    slug = "slug"
+class style_kits_update_column(str, Enum):
+    category = "category"
+    input_mode = "input_mode"
+    name = "name"
+    prompt_hint = "prompt_hint"
+    reference_asset_ids = "reference_asset_ids"
+    source_project_id = "source_project_id"
+    style_markdown = "style_markdown"
+    summary = "summary"
+    tags = "tags"
+    updated_at = "updated_at"
 
 
-class subscription_plan_changes_select_column(str, Enum):
-    charge_cents = "charge_cents"
+class turns_select_column(str, Enum):
+    cache_read_tokens = "cache_read_tokens"
+    cache_write_tokens = "cache_write_tokens"
+    charged_mc = "charged_mc"
+    conversation_id = "conversation_id"
     created_at = "created_at"
-    effective_at = "effective_at"
-    grant_mc = "grant_mc"
+    error = "error"
+    finished_at = "finished_at"
     id = "id"
-    kind = "kind"
+    input_tokens = "input_tokens"
+    model_slug = "model_slug"
+    output_tokens = "output_tokens"
+    reserved_mc = "reserved_mc"
+    schedule_id = "schedule_id"
+    scheduled_for = "scheduled_for"
+    started_at = "started_at"
     status = "status"
-
-
-class subscriptions_select_column(str, Enum):
-    cancel_at_period_end = "cancel_at_period_end"
-    created_at = "created_at"
-    id = "id"
-    metadata = "metadata"
-    period_end = "period_end"
-    period_start = "period_start"
-    plan_id = "plan_id"
-    plan_version_id = "plan_version_id"
-    status = "status"
+    stop_reason = "stop_reason"
+    trigger = "trigger"
 
 
 class user_credit_balance_breakdown_select_column(str, Enum):
     expiring_mc = "expiring_mc"
     next_expiry_at = "next_expiry_at"
     retry_mc = "retry_mc"
-    subscription_mc = "subscription_mc"
     user_id = "user_id"
 
 
-class user_subscription_credits_select_column(str, Enum):
-    expires_at = "expires_at"
-    remaining_mc = "remaining_mc"
-    updated_at = "updated_at"
+class user_storage_quotas_select_column(str, Enum):
+    extra_storage_bytes = "extra_storage_bytes"
+    max_storage_bytes = "max_storage_bytes"
+    max_upload_bytes = "max_upload_bytes"
+    next_tier_purchased_mc = "next_tier_purchased_mc"
+    next_tier_storage_bytes = "next_tier_storage_bytes"
+    purchased_mc = "purchased_mc"
+    tier_slug = "tier_slug"
+    tier_storage_bytes = "tier_storage_bytes"
+    tier_until = "tier_until"
     user_id = "user_id"
 
 
 class users_select_column(str, Enum):
     updated_at = "updated_at"
+
+
+class welcome_grants_select_column(str, Enum):
+    credits_mc = "credits_mc"
+    slug = "slug"

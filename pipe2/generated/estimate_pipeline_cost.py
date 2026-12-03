@@ -15,6 +15,9 @@ class EstimatePipelineCostEstimatePipelineCost(BaseModel):
     reservation_mc: int
     estimated_mc: int
     is_metered: bool
+    estimate_is_partial: bool
+    ceiling_mc: Optional[int]
+    length_unknown: bool
     routed_model: Optional[str]
     routed_reason_code: Optional[str]
     routed_reason_params: Optional[Any]

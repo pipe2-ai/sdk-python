@@ -8,6 +8,8 @@ from .base_model import BaseModel
 
 class GetMyStorageUsage(BaseModel):
     assets_aggregate: "GetMyStorageUsageAssetsAggregate"
+    projects_aggregate: "GetMyStorageUsageProjectsAggregate"
+    user_storage_quotas: list["GetMyStorageUsageUserStorageQuotas"]
 
 
 class GetMyStorageUsageAssetsAggregate(BaseModel):
@@ -23,6 +25,32 @@ class GetMyStorageUsageAssetsAggregateAggregateSum(BaseModel):
     size_bytes: Optional[Any]
 
 
+class GetMyStorageUsageProjectsAggregate(BaseModel):
+    aggregate: Optional["GetMyStorageUsageProjectsAggregateAggregate"]
+
+
+class GetMyStorageUsageProjectsAggregateAggregate(BaseModel):
+    sum: Optional["GetMyStorageUsageProjectsAggregateAggregateSum"]
+
+
+class GetMyStorageUsageProjectsAggregateAggregateSum(BaseModel):
+    size_bytes: Optional[Any]
+
+
+class GetMyStorageUsageUserStorageQuotas(BaseModel):
+    tier_slug: Optional[str]
+    purchased_mc: Optional[Any]
+    tier_until: Optional[Any]
+    tier_storage_bytes: Optional[Any]
+    extra_storage_bytes: Optional[Any]
+    max_storage_bytes: Optional[Any]
+    max_upload_bytes: Optional[Any]
+    next_tier_purchased_mc: Optional[Any]
+    next_tier_storage_bytes: Optional[Any]
+
+
 GetMyStorageUsage.model_rebuild()
 GetMyStorageUsageAssetsAggregate.model_rebuild()
 GetMyStorageUsageAssetsAggregateAggregate.model_rebuild()
+GetMyStorageUsageProjectsAggregate.model_rebuild()
+GetMyStorageUsageProjectsAggregateAggregate.model_rebuild()

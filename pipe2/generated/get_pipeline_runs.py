@@ -10,11 +10,13 @@ class GetPipelineRuns(BaseModel):
     pipeline_runs: list["GetPipelineRunsPipelineRuns"]
     pipeline_runs_aggregate: "GetPipelineRunsPipelineRunsAggregate"
     completed: "GetPipelineRunsCompleted"
+    charged: "GetPipelineRunsCharged"
 
 
 class GetPipelineRunsPipelineRuns(BaseModel):
     id: Any
     pipeline: "GetPipelineRunsPipelineRunsPipeline"
+    pipeline_name: Optional[str]
     status: str
     input: Any
     output: Optional[Any]
@@ -22,10 +24,12 @@ class GetPipelineRunsPipelineRuns(BaseModel):
     credits_charged: Optional[int]
     parent_run_id: Optional[Any]
     agent_actual_credits_mc: Optional[int]
+    started_at: Optional[Any]
     created_at: Any
     completed_at: Optional[Any]
     share_token: Optional[Any]
     share_watermark: bool
+    conversation_id: Optional[Any]
     workflow_execution: Optional["GetPipelineRunsPipelineRunsWorkflowExecution"]
 
 
@@ -34,9 +38,18 @@ class GetPipelineRunsPipelineRunsPipeline(BaseModel):
     slug: str
     output_schema: Any
     input_schema: Any
+    parameter_aliases: list["GetPipelineRunsPipelineRunsPipelineParameterAliases"]
     ui_schema: Any
     cancellable: bool
     translations: list["GetPipelineRunsPipelineRunsPipelineTranslations"]
+
+
+class GetPipelineRunsPipelineRunsPipelineParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
 
 
 class GetPipelineRunsPipelineRunsPipelineTranslations(BaseModel):
@@ -71,9 +84,24 @@ class GetPipelineRunsCompletedAggregateSum(BaseModel):
     credits_charged: Optional[int]
 
 
+class GetPipelineRunsCharged(BaseModel):
+    aggregate: Optional["GetPipelineRunsChargedAggregate"]
+
+
+class GetPipelineRunsChargedAggregate(BaseModel):
+    sum: Optional["GetPipelineRunsChargedAggregateSum"]
+
+
+class GetPipelineRunsChargedAggregateSum(BaseModel):
+    credits_charged: Optional[int]
+    agent_actual_credits_mc: Optional[int]
+
+
 GetPipelineRuns.model_rebuild()
 GetPipelineRunsPipelineRuns.model_rebuild()
 GetPipelineRunsPipelineRunsPipeline.model_rebuild()
 GetPipelineRunsPipelineRunsAggregate.model_rebuild()
 GetPipelineRunsCompleted.model_rebuild()
 GetPipelineRunsCompletedAggregate.model_rebuild()
+GetPipelineRunsCharged.model_rebuild()
+GetPipelineRunsChargedAggregate.model_rebuild()

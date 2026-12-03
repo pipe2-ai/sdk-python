@@ -21,12 +21,15 @@ class GetPipelineRunPipelineRunsByPk(BaseModel):
     credits_charged: Optional[int]
     parent_run_id: Optional[Any]
     agent_actual_credits_mc: Optional[int]
+    started_at: Optional[Any]
     created_at: Any
     completed_at: Optional[Any]
     share_token: Optional[Any]
     share_watermark: bool
+    conversation_id: Optional[Any]
+    pipeline_name: Optional[str]
     pipeline: "GetPipelineRunPipelineRunsByPkPipeline"
-    assets: list["GetPipelineRunPipelineRunsByPkAssets"]
+    assets: Optional[list["GetPipelineRunPipelineRunsByPkAssets"]]
     workflow_execution: Optional["GetPipelineRunPipelineRunsByPkWorkflowExecution"]
 
 
@@ -35,9 +38,18 @@ class GetPipelineRunPipelineRunsByPkPipeline(BaseModel):
     slug: str
     output_schema: Any
     input_schema: Any
+    parameter_aliases: list["GetPipelineRunPipelineRunsByPkPipelineParameterAliases"]
     ui_schema: Any
     cancellable: bool
     translations: list["GetPipelineRunPipelineRunsByPkPipelineTranslations"]
+
+
+class GetPipelineRunPipelineRunsByPkPipelineParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
 
 
 class GetPipelineRunPipelineRunsByPkPipelineTranslations(BaseModel):

@@ -23,11 +23,14 @@ class GetPipelineRunsBySlugPipelineRuns(BaseModel):
     credits_charged: Optional[int]
     parent_run_id: Optional[Any]
     agent_actual_credits_mc: Optional[int]
+    started_at: Optional[Any]
     created_at: Any
     completed_at: Optional[Any]
     share_token: Optional[Any]
     share_watermark: bool
-    assets: list["GetPipelineRunsBySlugPipelineRunsAssets"]
+    conversation_id: Optional[Any]
+    conversation: Optional["GetPipelineRunsBySlugPipelineRunsConversation"]
+    assets: Optional[list["GetPipelineRunsBySlugPipelineRunsAssets"]]
     workflow_execution: Optional["GetPipelineRunsBySlugPipelineRunsWorkflowExecution"]
 
 
@@ -36,8 +39,22 @@ class GetPipelineRunsBySlugPipelineRunsPipeline(BaseModel):
     slug: str
     output_schema: Any
     input_schema: Any
+    parameter_aliases: list["GetPipelineRunsBySlugPipelineRunsPipelineParameterAliases"]
     ui_schema: Any
     cancellable: bool
+
+
+class GetPipelineRunsBySlugPipelineRunsPipelineParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
+
+
+class GetPipelineRunsBySlugPipelineRunsConversation(BaseModel):
+    id: Any
+    title: str
 
 
 class GetPipelineRunsBySlugPipelineRunsAssets(BaseModel):
@@ -63,4 +80,5 @@ class GetPipelineRunsBySlugPipelineRunsAggregateAggregate(BaseModel):
 
 GetPipelineRunsBySlug.model_rebuild()
 GetPipelineRunsBySlugPipelineRuns.model_rebuild()
+GetPipelineRunsBySlugPipelineRunsPipeline.model_rebuild()
 GetPipelineRunsBySlugPipelineRunsAggregate.model_rebuild()

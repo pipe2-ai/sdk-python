@@ -24,7 +24,7 @@ class WatchPipelineRunPipelineRunsByPk(BaseModel):
     created_at: Any
     completed_at: Optional[Any]
     pipeline: "WatchPipelineRunPipelineRunsByPkPipeline"
-    assets: list["WatchPipelineRunPipelineRunsByPkAssets"]
+    assets: Optional[list["WatchPipelineRunPipelineRunsByPkAssets"]]
 
 
 class WatchPipelineRunPipelineRunsByPkPipeline(BaseModel):
@@ -32,8 +32,17 @@ class WatchPipelineRunPipelineRunsByPkPipeline(BaseModel):
     slug: str
     output_schema: Any
     input_schema: Any
+    parameter_aliases: list["WatchPipelineRunPipelineRunsByPkPipelineParameterAliases"]
     ui_schema: Any
     cancellable: bool
+
+
+class WatchPipelineRunPipelineRunsByPkPipelineParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
 
 
 class WatchPipelineRunPipelineRunsByPkAssets(BaseModel):
@@ -45,3 +54,4 @@ class WatchPipelineRunPipelineRunsByPkAssets(BaseModel):
 
 WatchPipelineRun.model_rebuild()
 WatchPipelineRunPipelineRunsByPk.model_rebuild()
+WatchPipelineRunPipelineRunsByPkPipeline.model_rebuild()

@@ -14,7 +14,6 @@ class LoginLogin(BaseModel):
     success: bool
     message: str
     token: Optional[str]
-    affiliate_id: Optional[str]
 
 
 Login.model_rebuild()

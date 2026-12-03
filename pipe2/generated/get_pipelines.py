@@ -23,6 +23,7 @@ class GetPipelinesPipelines(BaseModel):
     providers: list[str]
     models: list[str]
     input_schema: Any
+    parameter_aliases: list["GetPipelinesPipelinesParameterAliases"]
     ui_schema: Any
     output_schema: Any
     seo_content: Optional[str]
@@ -30,8 +31,17 @@ class GetPipelinesPipelines(BaseModel):
     tags: list[str]
     hints: Any
     cancellable: bool
+    api_only: bool
     translations: list["GetPipelinesPipelinesTranslations"]
-    examples: list["GetPipelinesPipelinesExamples"]
+    shares: list["GetPipelinesPipelinesShares"]
+
+
+class GetPipelinesPipelinesParameterAliases(BaseModel):
+    alias: str
+    name: str
+    value_map: Optional[Any]
+    number_scale: Optional[Any]
+    numeric_string: bool
 
 
 class GetPipelinesPipelinesTranslations(BaseModel):
@@ -44,29 +54,34 @@ class GetPipelinesPipelinesTranslations(BaseModel):
     form_i_18_n: Optional[Any] = Field(alias="form_i18n")
 
 
-class GetPipelinesPipelinesExamples(BaseModel):
+class GetPipelinesPipelinesShares(BaseModel):
     id: Any
+    slug: str
     title: str
     caption: Optional[str]
-    output_url: Optional[str]
-    output_kind: str
-    input_url: Optional[str]
-    input_kind: Optional[str]
     content: Optional[str]
+    content_kind: Optional[str]
     inputs: Optional[Any]
-    thumbnail_url: Optional[str]
     model_slug: Optional[str]
-    model: Optional["GetPipelinesPipelinesExamplesModel"]
-    translations: list["GetPipelinesPipelinesExamplesTranslations"]
+    model: Optional["GetPipelinesPipelinesSharesModel"]
+    media: list["GetPipelinesPipelinesSharesMedia"]
+    translations: list["GetPipelinesPipelinesSharesTranslations"]
 
 
-class GetPipelinesPipelinesExamplesModel(BaseModel):
+class GetPipelinesPipelinesSharesModel(BaseModel):
     slug: str
     label: str
     public_name: Optional[str]
 
 
-class GetPipelinesPipelinesExamplesTranslations(BaseModel):
+class GetPipelinesPipelinesSharesMedia(BaseModel):
+    role: str
+    kind: str
+    url: str
+    poster_url: Optional[str]
+
+
+class GetPipelinesPipelinesSharesTranslations(BaseModel):
     locale: str
     title: Optional[str]
     caption: Optional[str]
@@ -74,4 +89,4 @@ class GetPipelinesPipelinesExamplesTranslations(BaseModel):
 
 GetPipelines.model_rebuild()
 GetPipelinesPipelines.model_rebuild()
-GetPipelinesPipelinesExamples.model_rebuild()
+GetPipelinesPipelinesShares.model_rebuild()

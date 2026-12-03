@@ -27,6 +27,10 @@ class AssetImportStatusAssetImportsByPk(BaseModel):
 
 class AssetImportStatusAssetImportsByPkAsset(BaseModel):
     url: str
+    type_: str = Field(alias="type")
+    thumbnail_url: Optional[str]
+    duration_sec: Optional[Any]
+    size_bytes: Any
 
 
 AssetImportStatus.model_rebuild()
