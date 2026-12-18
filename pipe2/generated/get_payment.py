@@ -16,6 +16,7 @@ class GetPaymentGetPaymentStatus(BaseModel):
     provider: str
     status: str
     credits: float
+    bonus_credits: Optional[int]
     expected_usdt: Optional[float]
     amount_paid_usdt: Optional[float]
     deposit_address: Optional[str]

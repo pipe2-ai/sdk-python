@@ -225,7 +225,6 @@ class affiliate_terms_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
     commission_percent: Optional[int] = None
-    "The share of the price of every pack a referred person buys, in percent."
     slug: Optional[str] = None
 
 
@@ -1074,7 +1073,6 @@ class countries_stream_cursor_value_input(BaseModel):
 
     code: Optional[str] = None
     currency: Optional[str] = None
-    "ISO-4217 code of the country's current legal tender (CLDR currencyData). DISPLAY ONLY — every rail still settles in USD, so this never touches the amount charged."
     name: Optional[str] = None
 
 
@@ -2246,7 +2244,6 @@ class models_stream_cursor_value_input(BaseModel):
     provider: Optional[str] = None
     public_name: Optional[str] = None
     quality_score: Optional[Any] = None
-    "Pipe2 editorial output-quality score. NULL means not yet assessed."
     slug: Optional[str] = None
     sort_order: Optional[int] = None
 
@@ -2437,7 +2434,6 @@ class payment_providers_stream_cursor_value_input(BaseModel):
     description: Optional[str] = None
     enabled: Optional[bool] = None
     fee_bps: Optional[int] = None
-    "Signed basis points applied to the base price: -300 = 3% discount, 1500 = 15% surcharge."
     kind: Optional[str] = None
     label: Optional[str] = None
     price_source: Optional[str] = None
@@ -3130,7 +3126,6 @@ class pipelines_stream_cursor_value_input(BaseModel):
     category: Optional[str] = None
     description: Optional[str] = None
     hints: Optional[Any] = None
-    "Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips"
     icon_url: Optional[str] = None
     id: Optional[Any] = None
     input_schema: Optional[Any] = None
@@ -3192,7 +3187,6 @@ class projects_stream_cursor_value_input(BaseModel):
     created_at: Optional[Any] = None
     id: Optional[Any] = None
     size_bytes: Optional[Any] = None
-    "What the project's folder holds; it counts toward the owner's storage."
     updated_at: Optional[Any] = None
 
 
@@ -3762,11 +3756,8 @@ class storage_tiers_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
     max_storage_bytes: Optional[Any] = None
-    "Library storage the step allows, in bytes."
     max_upload_bytes: Optional[Any] = None
-    "Largest single file allowed for each asset type, in bytes, keyed by type."
     min_purchased_mc: Optional[Any] = None
-    "Credits bought in the last 12 months, in millicredits, from which the step holds."
     slug: Optional[str] = None
 
 
@@ -4224,6 +4215,67 @@ class turns_variance_order_by(BaseModel):
     reserved_mc: Optional[order_by] = None
 
 
+class user_audit_events_bool_exp(BaseModel):
+    """Boolean expression to filter rows from the table "user_audit_events". All fields are combined with a logical 'AND'."""
+
+    and_: Optional[list["user_audit_events_bool_exp"]] = Field(
+        alias="_and", default=None
+    )
+    not_: Optional["user_audit_events_bool_exp"] = Field(alias="_not", default=None)
+    or_: Optional[list["user_audit_events_bool_exp"]] = Field(alias="_or", default=None)
+    action: Optional["String_comparison_exp"] = None
+    actor_id: Optional["uuid_comparison_exp"] = None
+    actor_kind: Optional["String_comparison_exp"] = None
+    category: Optional["String_comparison_exp"] = None
+    country_code: Optional["String_comparison_exp"] = None
+    created_at: Optional["timestamptz_comparison_exp"] = None
+    id: Optional["uuid_comparison_exp"] = None
+    ip_address: Optional["String_comparison_exp"] = None
+    metadata: Optional["jsonb_comparison_exp"] = None
+    user: Optional["users_bool_exp"] = None
+    user_agent: Optional["String_comparison_exp"] = None
+
+
+class user_audit_events_order_by(BaseModel):
+    """Ordering options when selecting data from "user_audit_events"."""
+
+    action: Optional[order_by] = None
+    actor_id: Optional[order_by] = None
+    actor_kind: Optional[order_by] = None
+    category: Optional[order_by] = None
+    country_code: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    ip_address: Optional[order_by] = None
+    metadata: Optional[order_by] = None
+    user: Optional["users_order_by"] = None
+    user_agent: Optional[order_by] = None
+
+
+class user_audit_events_stream_cursor_input(BaseModel):
+    '''Streaming cursor of the table "user_audit_events"'''
+
+    initial_value: "user_audit_events_stream_cursor_value_input"
+    "Stream column input with initial value"
+    ordering: Optional[cursor_ordering] = None
+    "cursor ordering"
+
+
+class user_audit_events_stream_cursor_value_input(BaseModel):
+    """Initial value of the column from where the streaming should start"""
+
+    action: Optional[str] = None
+    actor_id: Optional[Any] = None
+    actor_kind: Optional[str] = None
+    category: Optional[str] = None
+    country_code: Optional[str] = None
+    created_at: Optional[Any] = None
+    id: Optional[Any] = None
+    ip_address: Optional[str] = None
+    metadata: Optional[Any] = None
+    user_agent: Optional[str] = None
+
+
 class user_credit_balance_breakdown_bool_exp(BaseModel):
     """Boolean expression to filter rows from the table "user_credit_balance_breakdown". All fields are combined with a logical 'AND'."""
 
@@ -4264,11 +4316,8 @@ class user_credit_balance_breakdown_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
     expiring_mc: Optional[Any] = None
-    "Credits on the balance that expire, in millicredits."
     next_expiry_at: Optional[Any] = None
-    "When the first of the expiring credits expires. Null when nothing expires."
     retry_mc: Optional[Any] = None
-    "Credits given back to retry a failed run, not yet spent, in millicredits."
     user_id: Optional[Any] = None
 
 
@@ -4322,23 +4371,14 @@ class user_storage_quotas_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
     extra_storage_bytes: Optional[Any] = None
-    "Extra library storage added to this account, in bytes. It stays whatever the step."
     max_storage_bytes: Optional[Any] = None
-    "Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes."
     max_upload_bytes: Optional[Any] = None
-    "Largest single file allowed for each asset type, in bytes, keyed by type."
     next_tier_purchased_mc: Optional[Any] = None
-    "Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step."
     next_tier_storage_bytes: Optional[Any] = None
-    "Library storage of the next step, in bytes. Null on the largest step."
     purchased_mc: Optional[Any] = None
-    "Credits bought in the last 12 months, in millicredits. Free credits do not count."
     tier_slug: Optional[str] = None
-    "Step of library storage the limits come from."
     tier_storage_bytes: Optional[Any] = None
-    "Library storage of the step, in bytes."
     tier_until: Optional[Any] = None
-    "When the step ends if nothing more is bought. Null on the step everyone has."
     user_id: Optional[Any] = None
 
 
@@ -4348,13 +4388,33 @@ class users_bool_exp(BaseModel):
     and_: Optional[list["users_bool_exp"]] = Field(alias="_and", default=None)
     not_: Optional["users_bool_exp"] = Field(alias="_not", default=None)
     or_: Optional[list["users_bool_exp"]] = Field(alias="_or", default=None)
+    country: Optional["String_comparison_exp"] = None
+    country_source: Optional["String_comparison_exp"] = None
+    locale: Optional["String_comparison_exp"] = None
     updated_at: Optional["timestamptz_comparison_exp"] = None
 
 
 class users_order_by(BaseModel):
     """Ordering options when selecting data from "users"."""
 
+    country: Optional[order_by] = None
+    country_source: Optional[order_by] = None
+    locale: Optional[order_by] = None
     updated_at: Optional[order_by] = None
+
+
+class users_set_input(BaseModel):
+    '''input type for updating data in table "users"'''
+
+    country: Optional[str] = None
+    locale: Optional[str] = None
+
+
+class users_updates(BaseModel):
+    set_: Optional["users_set_input"] = Field(alias="_set", default=None)
+    "sets the columns of the filtered rows to the given values"
+    where: "users_bool_exp"
+    "filter the rows which have to be updated"
 
 
 class uuid_array_comparison_exp(BaseModel):
@@ -4419,7 +4479,6 @@ class welcome_grants_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
     credits_mc: Optional[Any] = None
-    "The grant, in millicredits."
     slug: Optional[str] = None
 
 
@@ -4582,10 +4641,14 @@ turns_aggregate_order_by.model_rebuild()
 turns_bool_exp.model_rebuild()
 turns_order_by.model_rebuild()
 turns_stream_cursor_input.model_rebuild()
+user_audit_events_bool_exp.model_rebuild()
+user_audit_events_order_by.model_rebuild()
+user_audit_events_stream_cursor_input.model_rebuild()
 user_credit_balance_breakdown_bool_exp.model_rebuild()
 user_credit_balance_breakdown_stream_cursor_input.model_rebuild()
 user_storage_quotas_bool_exp.model_rebuild()
 user_storage_quotas_stream_cursor_input.model_rebuild()
 users_bool_exp.model_rebuild()
+users_updates.model_rebuild()
 welcome_grants_bool_exp.model_rebuild()
 welcome_grants_stream_cursor_input.model_rebuild()

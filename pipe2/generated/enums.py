@@ -561,6 +561,19 @@ class turns_select_column(str, Enum):
     trigger = "trigger"
 
 
+class user_audit_events_select_column(str, Enum):
+    action = "action"
+    actor_id = "actor_id"
+    actor_kind = "actor_kind"
+    category = "category"
+    country_code = "country_code"
+    created_at = "created_at"
+    id = "id"
+    ip_address = "ip_address"
+    metadata = "metadata"
+    user_agent = "user_agent"
+
+
 class user_credit_balance_breakdown_select_column(str, Enum):
     expiring_mc = "expiring_mc"
     next_expiry_at = "next_expiry_at"
@@ -582,6 +595,9 @@ class user_storage_quotas_select_column(str, Enum):
 
 
 class users_select_column(str, Enum):
+    country = "country"
+    country_source = "country_source"
+    locale = "locale"
     updated_at = "updated_at"
 
 

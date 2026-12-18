@@ -1,8 +1,9 @@
 # pipe2
 
-Official Python SDK for [Pipe2.ai](https://pipe2.ai) — run AI media pipelines
-(video generation, image generation, text-to-speech, video reframing) and track
-their results.
+Official Python SDK for [Pipe2.ai](https://pipe2.ai) — the AI video editor and
+composable media pipeline platform. Programmatically edit video, apply Video
+Styles, add captions and dubbing, generate video/image/audio scenes, and track
+results.
 
 Async, fully typed with Pydantic models.
 

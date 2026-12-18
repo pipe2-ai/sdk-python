@@ -191,6 +191,7 @@ from .enums import (
     style_kits_select_column,
     style_kits_update_column,
     turns_select_column,
+    user_audit_events_select_column,
     user_credit_balance_breakdown_select_column,
     user_storage_quotas_select_column,
     users_select_column,
@@ -329,6 +330,7 @@ from .get_expiring_credits import (
     GetExpiringCredits,
     GetExpiringCreditsUserCreditBalanceBreakdown,
 )
+from .get_failed_turns import GetFailedTurns, GetFailedTurnsTurns
 from .get_house_style import (
     GetHouseStyle,
     GetHouseStyleAssistantMemory,
@@ -356,6 +358,12 @@ from .get_my_api_keys import (
     GetMyApiKeysPersonalAccessTokens,
     GetMyApiKeysPersonalAccessTokensAggregate,
     GetMyApiKeysPersonalAccessTokensAggregateAggregate,
+)
+from .get_my_audit_events import (
+    GetMyAuditEvents,
+    GetMyAuditEventsUserAuditEvents,
+    GetMyAuditEventsUserAuditEventsAggregate,
+    GetMyAuditEventsUserAuditEventsAggregateAggregate,
 )
 from .get_my_referrals import (
     GetMyReferrals,
@@ -830,6 +838,10 @@ from .input_types import (
     turns_var_pop_order_by,
     turns_var_samp_order_by,
     turns_variance_order_by,
+    user_audit_events_bool_exp,
+    user_audit_events_order_by,
+    user_audit_events_stream_cursor_input,
+    user_audit_events_stream_cursor_value_input,
     user_credit_balance_breakdown_bool_exp,
     user_credit_balance_breakdown_order_by,
     user_credit_balance_breakdown_stream_cursor_input,
@@ -840,6 +852,8 @@ from .input_types import (
     user_storage_quotas_stream_cursor_value_input,
     users_bool_exp,
     users_order_by,
+    users_set_input,
+    users_updates,
     uuid_array_comparison_exp,
     uuid_comparison_exp,
     welcome_grants_bool_exp,
@@ -887,7 +901,6 @@ from .pipeline_models import (
 from .pipeline_pricing import PipelinePricing, PipelinePricingPipelinePricing
 from .provider_terms import ProviderTerms, ProviderTermsProviders
 from .rate_message import RateMessage, RateMessageInsertMessageRatingsOne
-from .register import Register, RegisterRegister
 from .rename_conversation import (
     RenameConversation,
     RenameConversationUpdateConversationsByPk,
@@ -927,6 +940,8 @@ from .search_pipelines import (
     SearchPipelinesPipelinesAggregateAggregate,
     SearchPipelinesPipelinesTranslations,
 )
+from .set_account_country import SetAccountCountry, SetAccountCountryUpdateUsers
+from .set_account_locale import SetAccountLocale, SetAccountLocaleUpdateUsers
 from .set_assistant_memory import (
     SetAssistantMemory,
     SetAssistantMemoryInsertAssistantSettingsOne,
@@ -940,6 +955,7 @@ from .undo_saved_fact import UndoSavedFact, UndoSavedFactDeleteAssistantMemory
 from .update_asset_tags import UpdateAssetTags, UpdateAssetTagsUpdateAssetsByPk
 from .update_style_kit import UpdateStyleKit, UpdateStyleKitUpdateStyleKitsByPk
 from .user_asset_imports import UserAssetImports, UserAssetImportsAssetImports
+from .watch_account_region import WatchAccountRegion, WatchAccountRegionUsers
 from .watch_active_pipeline_runs import (
     WatchActivePipelineRuns,
     WatchActivePipelineRunsPipelineRuns,
@@ -1177,6 +1193,8 @@ __all__ = [
     "GetDispatchBlocksDispatchBlocks",
     "GetExpiringCredits",
     "GetExpiringCreditsUserCreditBalanceBreakdown",
+    "GetFailedTurns",
+    "GetFailedTurnsTurns",
     "GetHouseStyle",
     "GetHouseStyleAssistantMemory",
     "GetHouseStyleAssistantSettings",
@@ -1198,6 +1216,10 @@ __all__ = [
     "GetMyApiKeysPersonalAccessTokens",
     "GetMyApiKeysPersonalAccessTokensAggregate",
     "GetMyApiKeysPersonalAccessTokensAggregateAggregate",
+    "GetMyAuditEvents",
+    "GetMyAuditEventsUserAuditEvents",
+    "GetMyAuditEventsUserAuditEventsAggregate",
+    "GetMyAuditEventsUserAuditEventsAggregateAggregate",
     "GetMyReferrals",
     "GetMyReferralsGetMyReferrals",
     "GetMyReferralsGetMyReferralsReferrals",
@@ -1336,8 +1358,6 @@ __all__ = [
     "ProviderTermsProviders",
     "RateMessage",
     "RateMessageInsertMessageRatingsOne",
-    "Register",
-    "RegisterRegister",
     "RenameConversation",
     "RenameConversationUpdateConversationsByPk",
     "RequestAccountDeletion",
@@ -1364,6 +1384,10 @@ __all__ = [
     "SearchPipelinesPipelinesAggregate",
     "SearchPipelinesPipelinesAggregateAggregate",
     "SearchPipelinesPipelinesTranslations",
+    "SetAccountCountry",
+    "SetAccountCountryUpdateUsers",
+    "SetAccountLocale",
+    "SetAccountLocaleUpdateUsers",
     "SetAssistantMemory",
     "SetAssistantMemoryInsertAssistantSettingsOne",
     "SetRunShare",
@@ -1381,6 +1405,8 @@ __all__ = [
     "Upload",
     "UserAssetImports",
     "UserAssetImportsAssetImports",
+    "WatchAccountRegion",
+    "WatchAccountRegionUsers",
     "WatchActivePipelineRuns",
     "WatchActivePipelineRunsPipelineRuns",
     "WatchActivePipelineRunsPipelineRunsPipeline",
@@ -1831,6 +1857,11 @@ __all__ = [
     "turns_var_pop_order_by",
     "turns_var_samp_order_by",
     "turns_variance_order_by",
+    "user_audit_events_bool_exp",
+    "user_audit_events_order_by",
+    "user_audit_events_select_column",
+    "user_audit_events_stream_cursor_input",
+    "user_audit_events_stream_cursor_value_input",
     "user_credit_balance_breakdown_bool_exp",
     "user_credit_balance_breakdown_order_by",
     "user_credit_balance_breakdown_select_column",
@@ -1844,6 +1875,8 @@ __all__ = [
     "users_bool_exp",
     "users_order_by",
     "users_select_column",
+    "users_set_input",
+    "users_updates",
     "uuid_array_comparison_exp",
     "uuid_comparison_exp",
     "welcome_grants_bool_exp",

@@ -79,6 +79,7 @@ from .get_dashboard_run import GetDashboardRun
 from .get_dashboard_runs import GetDashboardRuns
 from .get_dispatch_blocks import GetDispatchBlocks
 from .get_expiring_credits import GetExpiringCredits
+from .get_failed_turns import GetFailedTurns
 from .get_house_style import GetHouseStyle
 from .get_latest_turn import GetLatestTurn
 from .get_localized_prices import GetLocalizedPrices
@@ -87,6 +88,7 @@ from .get_messages import GetMessages
 from .get_my_affiliate import GetMyAffiliate
 from .get_my_affiliate_codes import GetMyAffiliateCodes
 from .get_my_api_keys import GetMyApiKeys
+from .get_my_audit_events import GetMyAuditEvents
 from .get_my_referrals import GetMyReferrals
 from .get_my_storage_usage import GetMyStorageUsage
 from .get_my_style_kits import GetMyStyleKits
@@ -123,6 +125,8 @@ from .input_types import (
     style_kits_bool_exp,
     style_kits_insert_input,
     style_kits_set_input,
+    user_audit_events_bool_exp,
+    user_audit_events_order_by,
 )
 from .login import Login
 from .logout import Logout
@@ -135,7 +139,6 @@ from .pipeline_models import PipelineModels
 from .pipeline_pricing import PipelinePricing
 from .provider_terms import ProviderTerms
 from .rate_message import RateMessage
-from .register import Register
 from .rename_conversation import RenameConversation
 from .request_account_deletion import RequestAccountDeletion
 from .request_avatar_upload import RequestAvatarUpload
@@ -147,6 +150,8 @@ from .revoke_personal_access_token import RevokePersonalAccessToken
 from .run_pipeline import RunPipeline
 from .save_assistant_limits import SaveAssistantLimits
 from .search_pipelines import SearchPipelines
+from .set_account_country import SetAccountCountry
+from .set_account_locale import SetAccountLocale
 from .set_assistant_memory import SetAssistantMemory
 from .set_run_share import SetRunShare
 from .submit_verification_code import SubmitVerificationCode
@@ -154,6 +159,7 @@ from .undo_saved_fact import UndoSavedFact
 from .update_asset_tags import UpdateAssetTags
 from .update_style_kit import UpdateStyleKit
 from .user_asset_imports import UserAssetImports
+from .watch_account_region import WatchAccountRegion
 from .watch_active_pipeline_runs import WatchActivePipelineRuns
 from .watch_billing_updates import WatchBillingUpdates
 from .watch_chat_plans import WatchChatPlans
@@ -260,6 +266,65 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return ChangeAvatar.model_validate(data)
+
+    async def watch_account_region(
+        self, **kwargs: Any
+    ) -> AsyncIterator[WatchAccountRegion]:
+        query = gql("""
+            subscription WatchAccountRegion {
+              users(limit: 1) {
+                country
+                country_source
+                locale
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        async for data in self.execute_ws(
+            query=query,
+            operation_name="WatchAccountRegion",
+            variables=variables,
+            **kwargs,
+        ):
+            yield WatchAccountRegion.model_validate(data)
+
+    async def set_account_country(
+        self, country: str, **kwargs: Any
+    ) -> SetAccountCountry:
+        query = gql("""
+            mutation SetAccountCountry($country: String!) {
+              update_users(where: {}, _set: {country: $country}) {
+                affected_rows
+              }
+            }
+            """)
+        variables: dict[str, object] = {"country": country}
+        response = await self.execute(
+            query=query,
+            operation_name="SetAccountCountry",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return SetAccountCountry.model_validate(data)
+
+    async def set_account_locale(self, locale: str, **kwargs: Any) -> SetAccountLocale:
+        query = gql("""
+            mutation SetAccountLocale($locale: String!) {
+              update_users(where: {}, _set: {locale: $locale}) {
+                affected_rows
+              }
+            }
+            """)
+        variables: dict[str, object] = {"locale": locale}
+        response = await self.execute(
+            query=query,
+            operation_name="SetAccountLocale",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return SetAccountLocale.model_validate(data)
 
     async def request_account_deletion(self, **kwargs: Any) -> RequestAccountDeletion:
         query = gql("""
@@ -1412,6 +1477,22 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return GetLatestTurn.model_validate(data)
+
+    async def get_failed_turns(self, ids: list[Any], **kwargs: Any) -> GetFailedTurns:
+        query = gql("""
+            query GetFailedTurns($ids: [uuid!]!) {
+              turns(where: {id: {_in: $ids}, status: {_eq: "failed"}}) {
+                id
+                error
+              }
+            }
+            """)
+        variables: dict[str, object] = {"ids": ids}
+        response = await self.execute(
+            query=query, operation_name="GetFailedTurns", variables=variables, **kwargs
+        )
+        data = self.get_data(response)
+        return GetFailedTurns.model_validate(data)
 
     async def watch_latest_turn(
         self, conversation_id: Any, **kwargs: Any
@@ -2601,40 +2682,6 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return Login.model_validate(data)
 
-    async def register(
-        self,
-        email: str,
-        password: str,
-        name: str,
-        referral_code: Union[Optional[str], UnsetType] = UNSET,
-        **kwargs: Any,
-    ) -> Register:
-        query = gql("""
-            mutation Register($email: String!, $password: String!, $name: String!, $referral_code: String) {
-              register(
-                email: $email
-                password: $password
-                name: $name
-                referral_code: $referral_code
-              ) {
-                success
-                message
-                token
-              }
-            }
-            """)
-        variables: dict[str, object] = {
-            "email": email,
-            "password": password,
-            "name": name,
-            "referral_code": referral_code,
-        }
-        response = await self.execute(
-            query=query, operation_name="Register", variables=variables, **kwargs
-        )
-        data = self.get_data(response)
-        return Register.model_validate(data)
-
     async def create_auth_handoff_code(
         self, redirect_uri: str, code_challenge: str, **kwargs: Any
     ) -> CreateAuthHandoffCode:
@@ -2958,6 +3005,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 deposit_address
                 expected_usdt
                 credits
+                bonus_credits
                 network
                 currency_id
                 expires_at
@@ -3050,6 +3098,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 provider
                 status
                 credits
+                bonus_credits
                 expected_usdt
                 amount_paid_usdt
                 deposit_address
@@ -4835,3 +4884,52 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return GetCurrentUser.model_validate(data)
+
+    async def get_my_audit_events(
+        self,
+        limit: int,
+        offset: int,
+        where: Union[Optional[user_audit_events_bool_exp], UnsetType] = UNSET,
+        order_by: Union[Optional[list[user_audit_events_order_by]], UnsetType] = UNSET,
+        **kwargs: Any,
+    ) -> GetMyAuditEvents:
+        query = gql("""
+            query GetMyAuditEvents($where: user_audit_events_bool_exp, $order_by: [user_audit_events_order_by!], $limit: Int!, $offset: Int!) {
+              user_audit_events(
+                where: $where
+                order_by: $order_by
+                limit: $limit
+                offset: $offset
+              ) {
+                id
+                category
+                action
+                actor_kind
+                actor_id
+                ip_address
+                country_code
+                user_agent
+                metadata
+                created_at
+              }
+              user_audit_events_aggregate(where: $where) {
+                aggregate {
+                  count
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {
+            "where": where,
+            "order_by": order_by,
+            "limit": limit,
+            "offset": offset,
+        }
+        response = await self.execute(
+            query=query,
+            operation_name="GetMyAuditEvents",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetMyAuditEvents.model_validate(data)

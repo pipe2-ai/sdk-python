@@ -16,6 +16,7 @@ class CreatePaymentCreatePayment(BaseModel):
     deposit_address: Optional[str]
     expected_usdt: Optional[float]
     credits: float
+    bonus_credits: Optional[int]
     network: Optional[str]
     currency_id: Optional[str]
     expires_at: str
