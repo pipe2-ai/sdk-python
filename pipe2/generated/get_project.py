@@ -12,7 +12,7 @@ class GetProject(BaseModel):
 
 class GetProjectProjectsByPk(BaseModel):
     id: Any
-    chat_id: Optional[Any]
+    conversation_id: Optional[Any]
     size_bytes: Any
     created_at: Any
     updated_at: Any

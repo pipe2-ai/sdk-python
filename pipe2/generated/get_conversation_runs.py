@@ -8,11 +8,11 @@ from pydantic import Field
 from .base_model import BaseModel
 
 
-class GetChatRuns(BaseModel):
-    pipeline_runs: list["GetChatRunsPipelineRuns"]
+class GetConversationRuns(BaseModel):
+    pipeline_runs: list["GetConversationRunsPipelineRuns"]
 
 
-class GetChatRunsPipelineRuns(BaseModel):
+class GetConversationRunsPipelineRuns(BaseModel):
     id: Any
     status: str
     parent_run_id: Optional[Any]
@@ -35,17 +35,17 @@ class GetChatRunsPipelineRuns(BaseModel):
     review_kept: Optional[Any]
     review_why: Optional[Any]
     notice: Optional[Any]
-    pipeline: "GetChatRunsPipelineRunsPipeline"
-    assets: Optional[list["GetChatRunsPipelineRunsAssets"]]
+    pipeline: "GetConversationRunsPipelineRunsPipeline"
+    assets: Optional[list["GetConversationRunsPipelineRunsAssets"]]
 
 
-class GetChatRunsPipelineRunsPipeline(BaseModel):
+class GetConversationRunsPipelineRunsPipeline(BaseModel):
     slug: str
     name: str
     cancellable: bool
 
 
-class GetChatRunsPipelineRunsAssets(BaseModel):
+class GetConversationRunsPipelineRunsAssets(BaseModel):
     id: Any
     type_: str = Field(alias="type")
     url: str
@@ -54,5 +54,5 @@ class GetChatRunsPipelineRunsAssets(BaseModel):
     meta: Optional[Any]
 
 
-GetChatRuns.model_rebuild()
-GetChatRunsPipelineRuns.model_rebuild()
+GetConversationRuns.model_rebuild()
+GetConversationRunsPipelineRuns.model_rebuild()

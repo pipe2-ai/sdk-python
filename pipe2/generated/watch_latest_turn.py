@@ -4,14 +4,14 @@
 from typing import Any, Optional
 
 from .base_model import BaseModel
-from .fragments import ChatTurnState
+from .fragments import ConversationTurnState
 
 
 class WatchLatestTurn(BaseModel):
     turns: list["WatchLatestTurnTurns"]
 
 
-class WatchLatestTurnTurns(ChatTurnState):
+class WatchLatestTurnTurns(ConversationTurnState):
     finished_at: Optional[Any]
 
 

@@ -27,7 +27,7 @@ class AssistantScheduleRow(BaseModel):
     last_status: Optional[str]
 
 
-class ChatMessage(BaseModel):
+class ConversationMessage(BaseModel):
     id: Any
     conversation_id: Any
     turn_id: Optional[Any]
@@ -40,7 +40,7 @@ class ChatMessage(BaseModel):
     created_at: Any
 
 
-class ChatTurnState(BaseModel):
+class ConversationTurnState(BaseModel):
     id: Any
     status: str
     stop_reason: Optional[str]
@@ -50,5 +50,5 @@ class ChatTurnState(BaseModel):
 
 
 AssistantScheduleRow.model_rebuild()
-ChatMessage.model_rebuild()
-ChatTurnState.model_rebuild()
+ConversationMessage.model_rebuild()
+ConversationTurnState.model_rebuild()

@@ -13,11 +13,12 @@ from .enums import (
     cursor_ordering,
     message_ratings_constraint,
     message_ratings_update_column,
-    messages_select_column,
     order_by,
+    pipeline_runs_select_column,
+    pipeline_runs_select_column_pipeline_runs_aggregate_bool_exp_bool_and_arguments_columns,
+    pipeline_runs_select_column_pipeline_runs_aggregate_bool_exp_bool_or_arguments_columns,
     style_kits_constraint,
     style_kits_update_column,
-    turns_select_column,
 )
 
 
@@ -730,7 +731,6 @@ class assistant_schedules_bool_exp(BaseModel):
     timezone: Optional["String_comparison_exp"] = None
     title: Optional["String_comparison_exp"] = None
     turns: Optional["turns_bool_exp"] = None
-    turns_aggregate: Optional["turns_aggregate_bool_exp"] = None
     updated_at: Optional["timestamptz_comparison_exp"] = None
     user: Optional["users_bool_exp"] = None
     weekday: Optional["smallint_comparison_exp"] = None
@@ -971,11 +971,12 @@ class conversations_bool_exp(BaseModel):
     last_message_at: Optional["timestamptz_comparison_exp"] = None
     last_seen_at: Optional["timestamptz_comparison_exp"] = None
     messages: Optional["messages_bool_exp"] = None
-    messages_aggregate: Optional["messages_aggregate_bool_exp"] = None
+    projects: Optional["projects_bool_exp"] = None
+    runs: Optional["pipeline_runs_bool_exp"] = None
+    runs_aggregate: Optional["pipeline_runs_aggregate_bool_exp"] = None
     status: Optional["String_comparison_exp"] = None
     title: Optional["String_comparison_exp"] = None
     turns: Optional["turns_bool_exp"] = None
-    turns_aggregate: Optional["turns_aggregate_bool_exp"] = None
     updated_at: Optional["timestamptz_comparison_exp"] = None
 
 
@@ -991,6 +992,8 @@ class conversations_order_by(BaseModel):
     last_message_at: Optional[order_by] = None
     last_seen_at: Optional[order_by] = None
     messages_aggregate: Optional["messages_aggregate_order_by"] = None
+    projects_aggregate: Optional["projects_aggregate_order_by"] = None
+    runs_aggregate: Optional["pipeline_runs_aggregate_order_by"] = None
     status: Optional[order_by] = None
     title: Optional[order_by] = None
     turns_aggregate: Optional["turns_aggregate_order_by"] = None
@@ -1791,17 +1794,6 @@ class message_ratings_updates(BaseModel):
     "sets the columns of the filtered rows to the given values"
     where: "message_ratings_bool_exp"
     "filter the rows which have to be updated"
-
-
-class messages_aggregate_bool_exp(BaseModel):
-    count: Optional["messages_aggregate_bool_exp_count"] = None
-
-
-class messages_aggregate_bool_exp_count(BaseModel):
-    arguments: Optional[list[messages_select_column]] = None
-    distinct: Optional[bool] = None
-    filter_: Optional["messages_bool_exp"] = Field(alias="filter", default=None)
-    predicate: "Int_comparison_exp"
 
 
 class messages_aggregate_order_by(BaseModel):
@@ -2791,6 +2783,56 @@ class pipeline_parameter_aliases_variance_order_by(BaseModel):
     number_scale: Optional[order_by] = None
 
 
+class pipeline_runs_aggregate_bool_exp(BaseModel):
+    bool_and: Optional["pipeline_runs_aggregate_bool_exp_bool_and"] = None
+    bool_or: Optional["pipeline_runs_aggregate_bool_exp_bool_or"] = None
+    count: Optional["pipeline_runs_aggregate_bool_exp_count"] = None
+
+
+class pipeline_runs_aggregate_bool_exp_bool_and(BaseModel):
+    arguments: pipeline_runs_select_column_pipeline_runs_aggregate_bool_exp_bool_and_arguments_columns
+    distinct: Optional[bool] = None
+    filter_: Optional["pipeline_runs_bool_exp"] = Field(alias="filter", default=None)
+    predicate: "Boolean_comparison_exp"
+
+
+class pipeline_runs_aggregate_bool_exp_bool_or(BaseModel):
+    arguments: pipeline_runs_select_column_pipeline_runs_aggregate_bool_exp_bool_or_arguments_columns
+    distinct: Optional[bool] = None
+    filter_: Optional["pipeline_runs_bool_exp"] = Field(alias="filter", default=None)
+    predicate: "Boolean_comparison_exp"
+
+
+class pipeline_runs_aggregate_bool_exp_count(BaseModel):
+    arguments: Optional[list[pipeline_runs_select_column]] = None
+    distinct: Optional[bool] = None
+    filter_: Optional["pipeline_runs_bool_exp"] = Field(alias="filter", default=None)
+    predicate: "Int_comparison_exp"
+
+
+class pipeline_runs_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "pipeline_runs"'''
+
+    avg: Optional["pipeline_runs_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["pipeline_runs_max_order_by"] = None
+    min: Optional["pipeline_runs_min_order_by"] = None
+    stddev: Optional["pipeline_runs_stddev_order_by"] = None
+    stddev_pop: Optional["pipeline_runs_stddev_pop_order_by"] = None
+    stddev_samp: Optional["pipeline_runs_stddev_samp_order_by"] = None
+    sum: Optional["pipeline_runs_sum_order_by"] = None
+    var_pop: Optional["pipeline_runs_var_pop_order_by"] = None
+    var_samp: Optional["pipeline_runs_var_samp_order_by"] = None
+    variance: Optional["pipeline_runs_variance_order_by"] = None
+
+
+class pipeline_runs_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
 class pipeline_runs_bool_exp(BaseModel):
     """Boolean expression to filter rows from the table "pipeline_runs". All fields are combined with a logical 'AND'."""
 
@@ -2824,6 +2866,50 @@ class pipeline_runs_bool_exp(BaseModel):
     temporal_workflow_id: Optional["String_comparison_exp"] = None
     turn_id: Optional["uuid_comparison_exp"] = None
     user: Optional["users_bool_exp"] = None
+
+
+class pipeline_runs_max_order_by(BaseModel):
+    '''order by max() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    completed_at: Optional[order_by] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+    envelope_checkpoint_stage: Optional[order_by] = None
+    error_message: Optional[order_by] = None
+    id: Optional[order_by] = None
+    parent_run_id: Optional[order_by] = None
+    pipeline_id: Optional[order_by] = None
+    plan_message_id: Optional[order_by] = None
+    plan_step: Optional[order_by] = None
+    share_token: Optional[order_by] = None
+    started_at: Optional[order_by] = None
+    status: Optional[order_by] = None
+    temporal_workflow_id: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
+
+
+class pipeline_runs_min_order_by(BaseModel):
+    '''order by min() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    completed_at: Optional[order_by] = None
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+    envelope_checkpoint_stage: Optional[order_by] = None
+    error_message: Optional[order_by] = None
+    id: Optional[order_by] = None
+    parent_run_id: Optional[order_by] = None
+    pipeline_id: Optional[order_by] = None
+    plan_message_id: Optional[order_by] = None
+    plan_step: Optional[order_by] = None
+    share_token: Optional[order_by] = None
+    started_at: Optional[order_by] = None
+    status: Optional[order_by] = None
+    temporal_workflow_id: Optional[order_by] = None
+    turn_id: Optional[order_by] = None
 
 
 class pipeline_runs_order_by(BaseModel):
@@ -2871,6 +2957,27 @@ class pipeline_runs_set_input(BaseModel):
     share_watermark: Optional[bool] = None
 
 
+class pipeline_runs_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
+class pipeline_runs_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
+class pipeline_runs_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
 class pipeline_runs_stream_cursor_input(BaseModel):
     '''Streaming cursor of the table "pipeline_runs"'''
 
@@ -2906,11 +3013,39 @@ class pipeline_runs_stream_cursor_value_input(BaseModel):
     turn_id: Optional[Any] = None
 
 
+class pipeline_runs_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
 class pipeline_runs_updates(BaseModel):
     set_: Optional["pipeline_runs_set_input"] = Field(alias="_set", default=None)
     "sets the columns of the filtered rows to the given values"
     where: "pipeline_runs_bool_exp"
     "filter the rows which have to be updated"
+
+
+class pipeline_runs_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
+class pipeline_runs_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
+
+
+class pipeline_runs_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "pipeline_runs"'''
+
+    agent_actual_credits_mc: Optional[order_by] = None
+    credits_charged: Optional[order_by] = None
 
 
 class pipeline_slug_aliases_bool_exp(BaseModel):
@@ -3144,14 +3279,36 @@ class pipelines_stream_cursor_value_input(BaseModel):
     ui_schema: Optional[Any] = None
 
 
+class projects_aggregate_order_by(BaseModel):
+    '''order by aggregate values of table "projects"'''
+
+    avg: Optional["projects_avg_order_by"] = None
+    count: Optional[order_by] = None
+    max: Optional["projects_max_order_by"] = None
+    min: Optional["projects_min_order_by"] = None
+    stddev: Optional["projects_stddev_order_by"] = None
+    stddev_pop: Optional["projects_stddev_pop_order_by"] = None
+    stddev_samp: Optional["projects_stddev_samp_order_by"] = None
+    sum: Optional["projects_sum_order_by"] = None
+    var_pop: Optional["projects_var_pop_order_by"] = None
+    var_samp: Optional["projects_var_samp_order_by"] = None
+    variance: Optional["projects_variance_order_by"] = None
+
+
+class projects_avg_order_by(BaseModel):
+    '''order by avg() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
+
+
 class projects_bool_exp(BaseModel):
     """Boolean expression to filter rows from the table "projects". All fields are combined with a logical 'AND'."""
 
     and_: Optional[list["projects_bool_exp"]] = Field(alias="_and", default=None)
     not_: Optional["projects_bool_exp"] = Field(alias="_not", default=None)
     or_: Optional[list["projects_bool_exp"]] = Field(alias="_or", default=None)
-    chat: Optional["conversations_bool_exp"] = None
-    chat_id: Optional["uuid_comparison_exp"] = None
+    conversation: Optional["conversations_bool_exp"] = None
+    conversation_id: Optional["uuid_comparison_exp"] = None
     created_at: Optional["timestamptz_comparison_exp"] = None
     id: Optional["uuid_comparison_exp"] = None
     size_bytes: Optional["bigint_comparison_exp"] = None
@@ -3159,16 +3316,54 @@ class projects_bool_exp(BaseModel):
     view: Optional["jsonb_comparison_exp"] = None
 
 
+class projects_max_order_by(BaseModel):
+    '''order by max() on columns of table "projects"'''
+
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    size_bytes: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
+class projects_min_order_by(BaseModel):
+    '''order by min() on columns of table "projects"'''
+
+    conversation_id: Optional[order_by] = None
+    created_at: Optional[order_by] = None
+    id: Optional[order_by] = None
+    size_bytes: Optional[order_by] = None
+    updated_at: Optional[order_by] = None
+
+
 class projects_order_by(BaseModel):
     """Ordering options when selecting data from "projects"."""
 
-    chat: Optional["conversations_order_by"] = None
-    chat_id: Optional[order_by] = None
+    conversation: Optional["conversations_order_by"] = None
+    conversation_id: Optional[order_by] = None
     created_at: Optional[order_by] = None
     id: Optional[order_by] = None
     size_bytes: Optional[order_by] = None
     updated_at: Optional[order_by] = None
     view: Optional[order_by] = None
+
+
+class projects_stddev_order_by(BaseModel):
+    '''order by stddev() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
+
+
+class projects_stddev_pop_order_by(BaseModel):
+    '''order by stddev_pop() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
+
+
+class projects_stddev_samp_order_by(BaseModel):
+    '''order by stddev_samp() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
 
 
 class projects_stream_cursor_input(BaseModel):
@@ -3183,11 +3378,35 @@ class projects_stream_cursor_input(BaseModel):
 class projects_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
-    chat_id: Optional[Any] = None
+    conversation_id: Optional[Any] = None
     created_at: Optional[Any] = None
     id: Optional[Any] = None
     size_bytes: Optional[Any] = None
     updated_at: Optional[Any] = None
+
+
+class projects_sum_order_by(BaseModel):
+    '''order by sum() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
+
+
+class projects_var_pop_order_by(BaseModel):
+    '''order by var_pop() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
+
+
+class projects_var_samp_order_by(BaseModel):
+    '''order by var_samp() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
+
+
+class projects_variance_order_by(BaseModel):
+    '''order by variance() on columns of table "projects"'''
+
+    size_bytes: Optional[order_by] = None
 
 
 class providers_bool_exp(BaseModel):
@@ -3971,17 +4190,6 @@ class timestamptz_comparison_exp(BaseModel):
     nin: Optional[list[Any]] = Field(alias="_nin", default=None)
 
 
-class turns_aggregate_bool_exp(BaseModel):
-    count: Optional["turns_aggregate_bool_exp_count"] = None
-
-
-class turns_aggregate_bool_exp_count(BaseModel):
-    arguments: Optional[list[turns_select_column]] = None
-    distinct: Optional[bool] = None
-    filter_: Optional["turns_bool_exp"] = Field(alias="filter", default=None)
-    predicate: "Int_comparison_exp"
-
-
 class turns_aggregate_order_by(BaseModel):
     '''order by aggregate values of table "turns"'''
 
@@ -4001,6 +4209,7 @@ class turns_aggregate_order_by(BaseModel):
 class turns_avg_order_by(BaseModel):
     '''order by avg() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4015,6 +4224,7 @@ class turns_bool_exp(BaseModel):
     and_: Optional[list["turns_bool_exp"]] = Field(alias="_and", default=None)
     not_: Optional["turns_bool_exp"] = Field(alias="_not", default=None)
     or_: Optional[list["turns_bool_exp"]] = Field(alias="_or", default=None)
+    auto_approve_max_mc: Optional["Int_comparison_exp"] = None
     cache_read_tokens: Optional["Int_comparison_exp"] = None
     cache_write_tokens: Optional["Int_comparison_exp"] = None
     charged_mc: Optional["bigint_comparison_exp"] = None
@@ -4039,6 +4249,7 @@ class turns_bool_exp(BaseModel):
 class turns_max_order_by(BaseModel):
     '''order by max() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4062,6 +4273,7 @@ class turns_max_order_by(BaseModel):
 class turns_min_order_by(BaseModel):
     '''order by min() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4085,6 +4297,7 @@ class turns_min_order_by(BaseModel):
 class turns_order_by(BaseModel):
     """Ordering options when selecting data from "turns"."""
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4109,6 +4322,7 @@ class turns_order_by(BaseModel):
 class turns_stddev_order_by(BaseModel):
     '''order by stddev() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4120,6 +4334,7 @@ class turns_stddev_order_by(BaseModel):
 class turns_stddev_pop_order_by(BaseModel):
     '''order by stddev_pop() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4131,6 +4346,7 @@ class turns_stddev_pop_order_by(BaseModel):
 class turns_stddev_samp_order_by(BaseModel):
     '''order by stddev_samp() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4151,6 +4367,7 @@ class turns_stream_cursor_input(BaseModel):
 class turns_stream_cursor_value_input(BaseModel):
     """Initial value of the column from where the streaming should start"""
 
+    auto_approve_max_mc: Optional[int] = None
     cache_read_tokens: Optional[int] = None
     cache_write_tokens: Optional[int] = None
     charged_mc: Optional[Any] = None
@@ -4174,6 +4391,7 @@ class turns_stream_cursor_value_input(BaseModel):
 class turns_sum_order_by(BaseModel):
     '''order by sum() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4185,6 +4403,7 @@ class turns_sum_order_by(BaseModel):
 class turns_var_pop_order_by(BaseModel):
     '''order by var_pop() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4196,6 +4415,7 @@ class turns_var_pop_order_by(BaseModel):
 class turns_var_samp_order_by(BaseModel):
     '''order by var_samp() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4207,6 +4427,7 @@ class turns_var_samp_order_by(BaseModel):
 class turns_variance_order_by(BaseModel):
     '''order by variance() on columns of table "turns"'''
 
+    auto_approve_max_mc: Optional[order_by] = None
     cache_read_tokens: Optional[order_by] = None
     cache_write_tokens: Optional[order_by] = None
     charged_mc: Optional[order_by] = None
@@ -4336,6 +4557,7 @@ class user_storage_quotas_bool_exp(BaseModel):
     max_upload_bytes: Optional["jsonb_comparison_exp"] = None
     next_tier_purchased_mc: Optional["bigint_comparison_exp"] = None
     next_tier_storage_bytes: Optional["bigint_comparison_exp"] = None
+    projects_bytes: Optional["bigint_comparison_exp"] = None
     purchased_mc: Optional["bigint_comparison_exp"] = None
     tier_slug: Optional["String_comparison_exp"] = None
     tier_storage_bytes: Optional["bigint_comparison_exp"] = None
@@ -4351,6 +4573,7 @@ class user_storage_quotas_order_by(BaseModel):
     max_upload_bytes: Optional[order_by] = None
     next_tier_purchased_mc: Optional[order_by] = None
     next_tier_storage_bytes: Optional[order_by] = None
+    projects_bytes: Optional[order_by] = None
     purchased_mc: Optional[order_by] = None
     tier_slug: Optional[order_by] = None
     tier_storage_bytes: Optional[order_by] = None
@@ -4375,6 +4598,7 @@ class user_storage_quotas_stream_cursor_value_input(BaseModel):
     max_upload_bytes: Optional[Any] = None
     next_tier_purchased_mc: Optional[Any] = None
     next_tier_storage_bytes: Optional[Any] = None
+    projects_bytes: Optional[Any] = None
     purchased_mc: Optional[Any] = None
     tier_slug: Optional[str] = None
     tier_storage_bytes: Optional[Any] = None
@@ -4559,8 +4783,6 @@ message_ratings_on_conflict.model_rebuild()
 message_ratings_order_by.model_rebuild()
 message_ratings_stream_cursor_input.model_rebuild()
 message_ratings_updates.model_rebuild()
-messages_aggregate_bool_exp.model_rebuild()
-messages_aggregate_bool_exp_count.model_rebuild()
 messages_aggregate_order_by.model_rebuild()
 messages_bool_exp.model_rebuild()
 messages_order_by.model_rebuild()
@@ -4598,6 +4820,11 @@ pipeline_parameter_aliases_aggregate_order_by.model_rebuild()
 pipeline_parameter_aliases_bool_exp.model_rebuild()
 pipeline_parameter_aliases_order_by.model_rebuild()
 pipeline_parameter_aliases_stream_cursor_input.model_rebuild()
+pipeline_runs_aggregate_bool_exp.model_rebuild()
+pipeline_runs_aggregate_bool_exp_bool_and.model_rebuild()
+pipeline_runs_aggregate_bool_exp_bool_or.model_rebuild()
+pipeline_runs_aggregate_bool_exp_count.model_rebuild()
+pipeline_runs_aggregate_order_by.model_rebuild()
 pipeline_runs_bool_exp.model_rebuild()
 pipeline_runs_order_by.model_rebuild()
 pipeline_runs_stream_cursor_input.model_rebuild()
@@ -4612,6 +4839,7 @@ pipeline_translations_stream_cursor_input.model_rebuild()
 pipelines_bool_exp.model_rebuild()
 pipelines_order_by.model_rebuild()
 pipelines_stream_cursor_input.model_rebuild()
+projects_aggregate_order_by.model_rebuild()
 projects_bool_exp.model_rebuild()
 projects_order_by.model_rebuild()
 projects_stream_cursor_input.model_rebuild()
@@ -4635,8 +4863,6 @@ style_kits_bool_exp.model_rebuild()
 style_kits_on_conflict.model_rebuild()
 style_kits_stream_cursor_input.model_rebuild()
 style_kits_updates.model_rebuild()
-turns_aggregate_bool_exp.model_rebuild()
-turns_aggregate_bool_exp_count.model_rebuild()
 turns_aggregate_order_by.model_rebuild()
 turns_bool_exp.model_rebuild()
 turns_order_by.model_rebuild()

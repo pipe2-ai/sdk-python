@@ -388,6 +388,18 @@ class pipeline_runs_select_column(str, Enum):
     turn_id = "turn_id"
 
 
+class pipeline_runs_select_column_pipeline_runs_aggregate_bool_exp_bool_and_arguments_columns(
+    str, Enum
+):
+    share_watermark = "share_watermark"
+
+
+class pipeline_runs_select_column_pipeline_runs_aggregate_bool_exp_bool_or_arguments_columns(
+    str, Enum
+):
+    share_watermark = "share_watermark"
+
+
 class pipeline_slug_aliases_select_column(str, Enum):
     pipeline_slug = "pipeline_slug"
     slug = "slug"
@@ -430,7 +442,7 @@ class pipelines_select_column(str, Enum):
 
 
 class projects_select_column(str, Enum):
-    chat_id = "chat_id"
+    conversation_id = "conversation_id"
     created_at = "created_at"
     id = "id"
     size_bytes = "size_bytes"
@@ -541,6 +553,7 @@ class style_kits_update_column(str, Enum):
 
 
 class turns_select_column(str, Enum):
+    auto_approve_max_mc = "auto_approve_max_mc"
     cache_read_tokens = "cache_read_tokens"
     cache_write_tokens = "cache_write_tokens"
     charged_mc = "charged_mc"
@@ -587,6 +600,7 @@ class user_storage_quotas_select_column(str, Enum):
     max_upload_bytes = "max_upload_bytes"
     next_tier_purchased_mc = "next_tier_purchased_mc"
     next_tier_storage_bytes = "next_tier_storage_bytes"
+    projects_bytes = "projects_bytes"
     purchased_mc = "purchased_mc"
     tier_slug = "tier_slug"
     tier_storage_bytes = "tier_storage_bytes"

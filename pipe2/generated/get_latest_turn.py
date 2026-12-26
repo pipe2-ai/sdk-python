@@ -2,12 +2,12 @@
 # Source: ../graphql/operations/
 
 from .base_model import BaseModel
-from .fragments import ChatTurnState
+from .fragments import ConversationTurnState
 
 
 class GetLatestTurn(BaseModel):
     turns: list["GetLatestTurnTurns"]
 
 
-GetLatestTurnTurns = ChatTurnState
+GetLatestTurnTurns = ConversationTurnState
 GetLatestTurn.model_rebuild()

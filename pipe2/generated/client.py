@@ -59,16 +59,17 @@ from .get_asset_tag_counts import GetAssetTagCounts
 from .get_asset_tags import GetAssetTags
 from .get_asset_thumbnail import GetAssetThumbnail
 from .get_asset_thumbnails_by_ids import GetAssetThumbnailsByIds
-from .get_assistant_schedule_of_chat import GetAssistantScheduleOfChat
+from .get_assistant_schedule_of_conversation import GetAssistantScheduleOfConversation
 from .get_assistant_schedules import GetAssistantSchedules
 from .get_assistant_settings import GetAssistantSettings
 from .get_available_style_kits import GetAvailableStyleKits
 from .get_builtin_style_presets import GetBuiltinStylePresets
-from .get_chat_file_messages import GetChatFileMessages
-from .get_chat_projects import GetChatProjects
-from .get_chat_runs import GetChatRuns
 from .get_checkout_providers import GetCheckoutProviders
 from .get_conversation import GetConversation
+from .get_conversation_file_messages import GetConversationFileMessages
+from .get_conversation_projects import GetConversationProjects
+from .get_conversation_runs import GetConversationRuns
+from .get_conversation_state import GetConversationState
 from .get_conversations import GetConversations
 from .get_credit_balance import GetCreditBalance
 from .get_credit_history import GetCreditHistory
@@ -162,10 +163,10 @@ from .user_asset_imports import UserAssetImports
 from .watch_account_region import WatchAccountRegion
 from .watch_active_pipeline_runs import WatchActivePipelineRuns
 from .watch_billing_updates import WatchBillingUpdates
-from .watch_chat_plans import WatchChatPlans
-from .watch_chat_runs import WatchChatRuns
 from .watch_conversation import WatchConversation
 from .watch_conversation_list import WatchConversationList
+from .watch_conversation_plans import WatchConversationPlans
+from .watch_conversation_runs import WatchConversationRuns
 from .watch_latest_turn import WatchLatestTurn
 from .watch_message_updates import WatchMessageUpdates
 from .watch_messages import WatchMessages
@@ -528,19 +529,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                   count
                 }
               }
-              projects_aggregate {
-                aggregate {
-                  sum {
-                    size_bytes
-                  }
-                }
-              }
               user_storage_quotas {
                 tier_slug
                 purchased_mc
                 tier_until
                 tier_storage_bytes
                 extra_storage_bytes
+                projects_bytes
                 max_storage_bytes
                 max_upload_bytes
                 next_tier_purchased_mc
@@ -1172,11 +1167,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 order_by: [{seq: desc}]
                 limit: $limit
               ) {
-                ...ChatMessage
+                ...ConversationMessage
               }
             }
 
-            fragment ChatMessage on messages {
+            fragment ConversationMessage on messages {
               id
               conversation_id
               turn_id
@@ -1200,25 +1195,25 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return GetMessages.model_validate(data)
 
-    async def get_chat_file_messages(
+    async def get_conversation_file_messages(
         self,
         conversation_id: Any,
         matches: list[messages_bool_exp],
         limit: int,
         **kwargs: Any,
-    ) -> GetChatFileMessages:
+    ) -> GetConversationFileMessages:
         query = gql("""
-            query GetChatFileMessages($conversation_id: uuid!, $matches: [messages_bool_exp!]!, $limit: Int!) {
+            query GetConversationFileMessages($conversation_id: uuid!, $matches: [messages_bool_exp!]!, $limit: Int!) {
               messages(
                 where: {conversation_id: {_eq: $conversation_id}, role: {_eq: "user"}, _or: $matches}
                 order_by: [{seq: asc}]
                 limit: $limit
               ) {
-                ...ChatMessage
+                ...ConversationMessage
               }
             }
 
-            fragment ChatMessage on messages {
+            fragment ConversationMessage on messages {
               id
               conversation_id
               turn_id
@@ -1238,12 +1233,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         }
         response = await self.execute(
             query=query,
-            operation_name="GetChatFileMessages",
+            operation_name="GetConversationFileMessages",
             variables=variables,
             **kwargs,
         )
         data = self.get_data(response)
-        return GetChatFileMessages.model_validate(data)
+        return GetConversationFileMessages.model_validate(data)
 
     async def watch_messages(
         self, conversation_id: Any, after_seq: Any, **kwargs: Any
@@ -1255,11 +1250,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 batch_size: 20
                 where: {conversation_id: {_eq: $conversation_id}}
               ) {
-                ...ChatMessage
+                ...ConversationMessage
               }
             }
 
-            fragment ChatMessage on messages {
+            fragment ConversationMessage on messages {
               id
               conversation_id
               turn_id
@@ -1281,20 +1276,20 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         ):
             yield WatchMessages.model_validate(data)
 
-    async def watch_chat_plans(
+    async def watch_conversation_plans(
         self, conversation_id: Any, **kwargs: Any
-    ) -> AsyncIterator[WatchChatPlans]:
+    ) -> AsyncIterator[WatchConversationPlans]:
         query = gql("""
-            subscription WatchChatPlans($conversation_id: uuid!) {
+            subscription WatchConversationPlans($conversation_id: uuid!) {
               messages(
                 where: {conversation_id: {_eq: $conversation_id}, kind: {_eq: "plan"}}
                 order_by: [{seq: asc}]
               ) {
-                ...ChatMessage
+                ...ConversationMessage
               }
             }
 
-            fragment ChatMessage on messages {
+            fragment ConversationMessage on messages {
               id
               conversation_id
               turn_id
@@ -1309,9 +1304,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             """)
         variables: dict[str, object] = {"conversation_id": conversation_id}
         async for data in self.execute_ws(
-            query=query, operation_name="WatchChatPlans", variables=variables, **kwargs
+            query=query,
+            operation_name="WatchConversationPlans",
+            variables=variables,
+            **kwargs,
         ):
-            yield WatchChatPlans.model_validate(data)
+            yield WatchConversationPlans.model_validate(data)
 
     async def assistant_answer_schedule(
         self, message_id: Any, approve: bool, **kwargs: Any
@@ -1344,11 +1342,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 where: {id: {_in: $ids}, parts: {_contains: [{type: "schedule_request"}]}}
                 order_by: [{seq: asc}]
               ) {
-                ...ChatMessage
+                ...ConversationMessage
               }
             }
 
-            fragment ChatMessage on messages {
+            fragment ConversationMessage on messages {
               id
               conversation_id
               turn_id
@@ -1376,11 +1374,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         query = gql("""
             subscription WatchMessageUpdates($ids: [uuid!]!) {
               messages(where: {id: {_in: $ids}}, order_by: [{seq: asc}]) {
-                ...ChatMessage
+                ...ConversationMessage
               }
             }
 
-            fragment ChatMessage on messages {
+            fragment ConversationMessage on messages {
               id
               conversation_id
               turn_id
@@ -1458,11 +1456,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 order_by: [{created_at: desc}]
                 limit: 1
               ) {
-                ...ChatTurnState
+                ...ConversationTurnState
               }
             }
 
-            fragment ChatTurnState on turns {
+            fragment ConversationTurnState on turns {
               id
               status
               stop_reason
@@ -1504,12 +1502,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 order_by: [{created_at: desc}]
                 limit: 1
               ) {
-                ...ChatTurnState
+                ...ConversationTurnState
                 finished_at
               }
             }
 
-            fragment ChatTurnState on turns {
+            fragment ConversationTurnState on turns {
               id
               status
               stop_reason
@@ -1532,10 +1530,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         asset_ids: Union[Optional[list[Any]], UnsetType] = UNSET,
         style_kit_id: Union[Optional[Any], UnsetType] = UNSET,
         references: Union[Optional[Any], UnsetType] = UNSET,
+        unattended: Union[Optional[bool], UnsetType] = UNSET,
+        auto_approve_max_mc: Union[Optional[int], UnsetType] = UNSET,
         **kwargs: Any,
     ) -> AssistantSendMessage:
         query = gql("""
-            mutation AssistantSendMessage($conversation_id: uuid, $text: String!, $asset_ids: [uuid!], $style_kit_id: uuid, $references: jsonb, $idempotency_key: String!) {
+            mutation AssistantSendMessage($conversation_id: uuid, $text: String!, $asset_ids: [uuid!], $style_kit_id: uuid, $references: jsonb, $idempotency_key: String!, $unattended: Boolean, $auto_approve_max_mc: Int) {
               assistant_send_message(
                 conversation_id: $conversation_id
                 text: $text
@@ -1543,6 +1543,8 @@ class Pipe2GraphQLClient(AsyncBaseClient):
                 style_kit_id: $style_kit_id
                 references: $references
                 idempotency_key: $idempotency_key
+                unattended: $unattended
+                auto_approve_max_mc: $auto_approve_max_mc
               ) {
                 conversation_id
                 message_id
@@ -1557,6 +1559,8 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             "style_kit_id": style_kit_id,
             "references": references,
             "idempotency_key": idempotency_key,
+            "unattended": unattended,
+            "auto_approve_max_mc": auto_approve_max_mc,
         }
         response = await self.execute(
             query=query,
@@ -1765,6 +1769,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
               ) {
                 run_id
                 project_id
+                conversation_id
                 audio_only
                 status
               }
@@ -1800,6 +1805,7 @@ class Pipe2GraphQLClient(AsyncBaseClient):
               ) {
                 run_id
                 project_id
+                conversation_id
                 version
                 status
               }
@@ -1818,6 +1824,100 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return AssistantRollbackProject.model_validate(data)
+
+    async def get_conversation_state(
+        self, id: Any, **kwargs: Any
+    ) -> GetConversationState:
+        query = gql("""
+            query GetConversationState($id: uuid!) {
+              conversations_by_pk(id: $id) {
+                id
+                title
+                created_at
+                archived_at
+                last_seen_at
+                turns(order_by: [{created_at: desc}], limit: 1) {
+                  id
+                  status
+                  stop_reason
+                  error
+                  charged_mc
+                  auto_approve_max_mc
+                  created_at
+                  finished_at
+                }
+                messages(order_by: [{seq: desc}], limit: 30) {
+                  ...ConversationMessage
+                }
+                plans: messages(where: {kind: {_eq: "plan"}}, order_by: [{seq: desc}], limit: 5) {
+                  ...ConversationMessage
+                }
+                pending_notices: messages(
+                  where: {kind: {_eq: "notice"}, status: {_eq: "pending"}}
+                  order_by: [{seq: asc}]
+                  limit: 20
+                ) {
+                  ...ConversationMessage
+                }
+                projects(order_by: [{updated_at: desc}], limit: 10) {
+                  id
+                  conversation_id
+                  size_bytes
+                  created_at
+                  updated_at
+                  view
+                }
+                runs(order_by: [{created_at: desc}], limit: 30) {
+                  id
+                  status
+                  parent_run_id
+                  plan_message_id
+                  plan_step
+                  error_message
+                  credits_charged
+                  agent_actual_credits_mc
+                  envelope_checkpoint_stage
+                  input
+                  output
+                  created_at
+                  completed_at
+                  pipeline {
+                    slug
+                    name
+                  }
+                  assets {
+                    id
+                    type
+                    url
+                    thumbnail_url
+                    duration_sec
+                  }
+                }
+              }
+            }
+
+            fragment ConversationMessage on messages {
+              id
+              conversation_id
+              turn_id
+              seq
+              role
+              kind
+              status
+              parts
+              text
+              created_at
+            }
+            """)
+        variables: dict[str, object] = {"id": id}
+        response = await self.execute(
+            query=query,
+            operation_name="GetConversationState",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetConversationState.model_validate(data)
 
     async def assistant_change_step_files(
         self, plan_message_id: Any, step: str, numbers: list[int], **kwargs: Any
@@ -1921,11 +2021,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return AssistantChangeStepModel.model_validate(data)
 
-    async def watch_chat_runs(
+    async def watch_conversation_runs(
         self, conversation_id: Any, **kwargs: Any
-    ) -> AsyncIterator[WatchChatRuns]:
+    ) -> AsyncIterator[WatchConversationRuns]:
         query = gql("""
-            subscription WatchChatRuns($conversation_id: uuid!) {
+            subscription WatchConversationRuns($conversation_id: uuid!) {
               pipeline_runs(
                 where: {conversation_id: {_eq: $conversation_id}}
                 order_by: [{created_at: asc}]
@@ -1970,13 +2070,18 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             """)
         variables: dict[str, object] = {"conversation_id": conversation_id}
         async for data in self.execute_ws(
-            query=query, operation_name="WatchChatRuns", variables=variables, **kwargs
+            query=query,
+            operation_name="WatchConversationRuns",
+            variables=variables,
+            **kwargs,
         ):
-            yield WatchChatRuns.model_validate(data)
+            yield WatchConversationRuns.model_validate(data)
 
-    async def get_chat_runs(self, conversation_id: Any, **kwargs: Any) -> GetChatRuns:
+    async def get_conversation_runs(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> GetConversationRuns:
         query = gql("""
-            query GetChatRuns($conversation_id: uuid!) {
+            query GetConversationRuns($conversation_id: uuid!) {
               pipeline_runs(
                 where: {conversation_id: {_eq: $conversation_id}}
                 order_by: [{created_at: asc}]
@@ -2021,10 +2126,13 @@ class Pipe2GraphQLClient(AsyncBaseClient):
             """)
         variables: dict[str, object] = {"conversation_id": conversation_id}
         response = await self.execute(
-            query=query, operation_name="GetChatRuns", variables=variables, **kwargs
+            query=query,
+            operation_name="GetConversationRuns",
+            variables=variables,
+            **kwargs,
         )
         data = self.get_data(response)
-        return GetChatRuns.model_validate(data)
+        return GetConversationRuns.model_validate(data)
 
     async def assistant_transcribe(
         self, audio: str, mime_type: str, **kwargs: Any
@@ -2321,11 +2429,11 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return GetAssistantSchedules.model_validate(data)
 
-    async def get_assistant_schedule_of_chat(
+    async def get_assistant_schedule_of_conversation(
         self, conversation_id: Any, **kwargs: Any
-    ) -> GetAssistantScheduleOfChat:
+    ) -> GetAssistantScheduleOfConversation:
         query = gql("""
-            query GetAssistantScheduleOfChat($conversation_id: uuid!) {
+            query GetAssistantScheduleOfConversation($conversation_id: uuid!) {
               assistant_schedules(where: {conversation_id: {_eq: $conversation_id}}, limit: 1) {
                 ...AssistantScheduleRow
               }
@@ -2355,12 +2463,12 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         variables: dict[str, object] = {"conversation_id": conversation_id}
         response = await self.execute(
             query=query,
-            operation_name="GetAssistantScheduleOfChat",
+            operation_name="GetAssistantScheduleOfConversation",
             variables=variables,
             **kwargs,
         )
         data = self.get_data(response)
-        return GetAssistantScheduleOfChat.model_validate(data)
+        return GetAssistantScheduleOfConversation.model_validate(data)
 
     async def assistant_save_schedule(
         self,
@@ -2600,12 +2708,17 @@ class Pipe2GraphQLClient(AsyncBaseClient):
         data = self.get_data(response)
         return ClearMessageRating.model_validate(data)
 
-    async def get_chat_projects(self, chat_id: Any, **kwargs: Any) -> GetChatProjects:
+    async def get_conversation_projects(
+        self, conversation_id: Any, **kwargs: Any
+    ) -> GetConversationProjects:
         query = gql("""
-            query GetChatProjects($chat_id: uuid!) {
-              projects(where: {chat_id: {_eq: $chat_id}}, order_by: [{created_at: asc}]) {
+            query GetConversationProjects($conversation_id: uuid!) {
+              projects(
+                where: {conversation_id: {_eq: $conversation_id}}
+                order_by: [{created_at: asc}]
+              ) {
                 id
-                chat_id
+                conversation_id
                 size_bytes
                 created_at
                 updated_at
@@ -2613,19 +2726,22 @@ class Pipe2GraphQLClient(AsyncBaseClient):
               }
             }
             """)
-        variables: dict[str, object] = {"chat_id": chat_id}
+        variables: dict[str, object] = {"conversation_id": conversation_id}
         response = await self.execute(
-            query=query, operation_name="GetChatProjects", variables=variables, **kwargs
+            query=query,
+            operation_name="GetConversationProjects",
+            variables=variables,
+            **kwargs,
         )
         data = self.get_data(response)
-        return GetChatProjects.model_validate(data)
+        return GetConversationProjects.model_validate(data)
 
     async def get_project(self, id: Any, **kwargs: Any) -> GetProject:
         query = gql("""
             query GetProject($id: uuid!) {
               projects_by_pk(id: $id) {
                 id
-                chat_id
+                conversation_id
                 size_bytes
                 created_at
                 updated_at

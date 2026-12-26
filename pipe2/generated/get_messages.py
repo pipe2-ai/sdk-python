@@ -2,12 +2,12 @@
 # Source: ../graphql/operations/
 
 from .base_model import BaseModel
-from .fragments import ChatMessage
+from .fragments import ConversationMessage
 
 
 class GetMessages(BaseModel):
     messages: list["GetMessagesMessages"]
 
 
-GetMessagesMessages = ChatMessage
+GetMessagesMessages = ConversationMessage
 GetMessages.model_rebuild()

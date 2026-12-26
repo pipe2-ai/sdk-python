@@ -2,12 +2,12 @@
 # Source: ../graphql/operations/
 
 from .base_model import BaseModel
-from .fragments import ChatMessage
+from .fragments import ConversationMessage
 
 
 class WatchMessageUpdates(BaseModel):
     messages: list["WatchMessageUpdatesMessages"]
 
 
-WatchMessageUpdatesMessages = ChatMessage
+WatchMessageUpdatesMessages = ConversationMessage
 WatchMessageUpdates.model_rebuild()

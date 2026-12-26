@@ -1,6 +1,6 @@
 [project]
 name = "pipe2"
-version = "2026.12.2"
+version = "2026.12.3"
 description = "Pipe2.ai Python SDK for the AI Video Editor & media API — async typed client for video editing, captions, dubbing, and generative models"
 readme = "README.md"
 license = "Apache-2.0"

@@ -76,6 +76,7 @@ pipelines = await client.get_pipelines()
 ## Related
 
 - [Pipe2.ai](https://pipe2.ai) — pipeline catalog, pricing, and docs
+- [Pipe2.ai Chrome Extension](https://pipe2.ai/chrome-extension) — edit videos, burn captions, and run AI pipelines from Chrome's side panel
 - [pipe2-cli](https://github.com/pipe2-ai/pipe2-cli) — agent-native command line tool
 - [sdk-go](https://github.com/pipe2-ai/sdk-go) — Go client
 

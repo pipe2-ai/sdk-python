@@ -6,17 +6,17 @@ from typing import Any, Optional
 from .base_model import BaseModel
 
 
-class GetChatProjects(BaseModel):
-    projects: list["GetChatProjectsProjects"]
+class GetConversationProjects(BaseModel):
+    projects: list["GetConversationProjectsProjects"]
 
 
-class GetChatProjectsProjects(BaseModel):
+class GetConversationProjectsProjects(BaseModel):
     id: Any
-    chat_id: Optional[Any]
+    conversation_id: Optional[Any]
     size_bytes: Any
     created_at: Any
     updated_at: Any
     view: Optional[Any]
 
 
-GetChatProjects.model_rebuild()
+GetConversationProjects.model_rebuild()
